@@ -48,7 +48,7 @@ window.CandidateFinder=(()=>{
    for(let i=0;i<buckets.length;i+=6)loaded.push(...await Promise.all(buckets.slice(i,i+6).map(n=>get(base+'properties-'+String(n).padStart(2,'0')+'.json'))));
    const byPin=Object.assign({},...loaded);
    const licenses=new Map();for(const license of registry.records){const p=pin(license.sagis_pin||license.parcel_pin);if(p){if(!licenses.has(p))licenses.set(p,[]);licenses.get(p).push(license)}}
-   const listing=details[aid]||{},host=listing.host||record.host_name,bed=num(listing.bedrooms??record.bedrooms),bath=num(listing.bathrooms);
+   const listing=details[aid]||{},host=listing.host||record.host_name,bed=num(listing.bedrooms??record.bedrooms),bath=num(listing.bathrooms??record.bathrooms);
    rows.forEach((row,i)=>{
     const p=row.f.properties||{},data=byPin[pin(p.PIN)]||{},assessor=data.assessor||{},real=data.realtor||[],matchedLicenses=licenses.get(pin(p.PIN))||[];
     const rb=real.map(x=>num(x.bed)).filter(x=>x!==null),rba=real.map(x=>num(x.bath)).filter(x=>x!==null);
@@ -57,13 +57,21 @@ window.CandidateFinder=(()=>{
     const bothMatch=bed!==null&&bath!==null&&((ab===bed&&assBath===bath)||real.some(x=>num(x.bed)===bed&&num(x.bath)===bath));
     const nameMatches=matchedOwnerNames(host,assessor.owner||p.Owner,nick),nameMatch=nameMatches.size>0,nearest=record.radius_meters===0&&i===0;
     row.signals=[nameMatch&&'Host / owner name',bathMatch&&'Bathrooms',nearest&&'Nearest parcel (0 m radius)',bedMatch&&'Bedrooms',bothMatch&&'Bedrooms and bathrooms'].filter(Boolean);
-    row.score=row.signals.length;row.assessor=assessor;row.real=real;row.licenses=matchedLicenses;row.bed=ab;row.bath=assBath;row.nameMatches=nameMatches;
+    row.score=row.signals.length;row.assessor=assessor;row.real=real;row.licenses=matchedLicenses;row.bed=ab;row.bath=assBath;row.nameMatches=nameMatches;row.bedMatch=bedMatch;row.bathMatch=bathMatch;row.nameMatch=nameMatch;
     row.exactLicensed=record.radius_meters===0&&row.dist<0.01&&matchedLicenses.some(x=>['licensed','source_listed'].includes(x.license_state));
    });
    rows.sort((a,b)=>(record.radius_meters===0?a.dist-b.dist:0)||Number(b.exactLicensed)-Number(a.exactLicensed)||b.score-a.score||a.dist-b.dist);
    const card=(r)=>{const p=r.f.properties||{},address=p.PropAddress_Full||'Address unavailable',city=p.PropAddress_City||'',url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([address,city,'GA'].join(', ')),first=r.f.geometry.type==='Polygon'?r.f.geometry.coordinates[0][0]:r.f.geometry.coordinates[0][0][0],street='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(first[1]+','+first[0]);
     return `<article class="candidate-card"><b>${esc(address)}${city?', '+esc(city):''}</b><br><b>Listing jurisdiction:</b> ${esc(jurisdiction||'Unknown')}<br><b>Host:</b> ${esc(host||'Unavailable')}<br>${r.exactLicensed?'<b>0 m center inside a licensed parcel</b><br>':''}<span aria-label="${r.score} matching signals">${'🟩'.repeat(r.score)||'No matching signals'}</span> · ${Math.round(r.dist)} m to parcel<br>${r.signals.length?esc(r.signals.join(' · '))+'<br>':''}Airbnb: ${bed??'Not recorded'} bedrooms · ${bath??'Not recorded'} bathrooms<br>Parcel: ${esc(p.PIN||'Unavailable')}<br>Owner: ${highlightOwner(r.assessor.owner||p.Owner,r.nameMatches)}<br>Assessor: ${r.bed??'?'} bedrooms · ${r.bath??'?'} bathrooms<br>${r.real.length?'Realtor: '+r.real.map(x=>esc(x.bed??'?')+' bedrooms / '+esc(x.bath??'?')+' bathrooms').join('; ')+'<br>':''}${r.licenses.length?'Licenses: '+esc([...new Set(r.licenses.map(x=>x.permit||'number unavailable'))].join(', '))+'<br>':'No license record linked to parcel<br>'}<a href="${url}" target="_blank" rel="noopener">Google Maps</a> · <a href="${street}" target="_blank" rel="noopener">Street View</a>${r.real.filter(x=>/^https:\/\/www\.realtor\.com\//i.test(x.url||'')).map(x=>' · <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Realtor</a>').join('')}</article>`};
-   container.innerHTML=`<h4>Nearby property / license candidates (${rows.length})</h4><p>Within 550 m of the saved map center. Green squares mark matching clues, not a probability or verified address. Room counts can describe a whole parcel or building.</p><p>Listing: host ${esc(host||'unavailable')} · ${bed??'?'} bedrooms · ${bath??'?'} bathrooms</p>`+(rows.length?rows.slice(0,20).map(card).join('')+(rows.length>20?`<details><summary>Show remaining ${rows.length-20} candidates</summary>${rows.slice(20).map(card).join('')}</details>`:''):'<p>No parcels found within 550 m.</p>');
+   container.innerHTML=`<h4>Nearby property / license candidates (${rows.length})</h4><p>Within 550 m of the saved map center. Green squares mark matching clues, not a probability or verified address. Room counts can describe a whole parcel or building.</p><p>Listing: host ${esc(host||'unavailable')} · ${bed??'?'} bedrooms · ${bath??'?'} bathrooms</p><fieldset class="candidate-filters"><legend>Show only candidates with:</legend><label><input type="checkbox" value="bathMatch"> Matching bathrooms</label><label><input type="checkbox" value="bedMatch"> Matching bedrooms</label><label><input type="checkbox" value="nameMatch"> Host name or nickname match</label></fieldset><p class="candidate-count" aria-live="polite"></p><div class="candidate-results"></div>`;
+   const filters=[...container.querySelectorAll('.candidate-filters input')],results=container.querySelector('.candidate-results'),count=container.querySelector('.candidate-count');
+   function update(){
+    const selected=filters.filter(input=>input.checked),visible=rows.filter(row=>selected.every(input=>row[input.value]));
+    count.textContent=`Showing ${visible.length} of ${rows.length} candidates`;
+    results.innerHTML=visible.length?visible.slice(0,20).map(card).join('')+(visible.length>20?`<details><summary>Show remaining ${visible.length-20} candidates</summary>${visible.slice(20).map(card).join('')}</details>`:''):`<p>${rows.length?'No candidates match the selected criteria.':'No parcels found within 550 m.'}</p>`;
+    container.dispatchEvent(new Event('candidate-results-updated',{bubbles:true}));
+   }
+   filters.forEach(input=>input.addEventListener('change',update));update();
   }catch(error){container.textContent='Candidates unavailable: '+(error.name==='AbortError'?'loading timed out; close and reopen this listing to retry':error.message)}
  }
  async function highlightOwnerName(owner,host){const nick=await get(base+'nicknames.json');return highlightOwner(owner,matchedOwnerNames(host,owner,nick))}
