@@ -7,8 +7,10 @@ ROOT=Path(__file__).resolve().parents[1]
 def read(name):return json.loads((ROOT/name).read_text(encoding='utf8'))
 rows={}
 manual=read('manual_matches.json')
+excluded=set(read('licenses/excluded_listing_ids.json')['ids'])
 overrides={str(x['airbnb']) for x in manual if x.get('override_previous')}
 def add(airbnb,address,url,property_url,property_source,verified,source,evidence='',photo_pairs=None,additional_links=None):
+    if str(airbnb) in excluded:return
     key=(str(airbnb),str(property_url or '').rstrip('/').lower())
     if key not in rows:
         rows[key]={'airbnb_id':str(airbnb),'address':address,'airbnb_url':url,'property_url':property_url,
