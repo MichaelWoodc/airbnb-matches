@@ -512,6 +512,9 @@ async function renderMap(listings,permitMatches={}){
  overlays['Savannah outside the STVR overlay']=L.layerGroup([zoningFill,zoningOutline]).addTo(map);
  map.createPane('licensed-parcels');
  map.getPane('licensed-parcels').style.zIndex=370;
+ // The map's other canvas layers can cover this pane. Route map clicks to the
+ // visible parcel geometry so empty canvas pixels never swallow parcel clicks.
+ map.getPane('licensed-parcels').style.pointerEvents='none';
  const normalizeParcelPin=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  const parcelHouseNumber=address=>String(address||'').trim().match(/^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\b/)?.[0]||'';
  const licensesByParcel=new Map();
@@ -532,16 +535,17 @@ async function renderMap(listings,permitMatches={}){
  }
  function appendLicensedDetails(layer,pinValue,records,initial){
   const rawRecords=records.map(row=>'<dl>'+Object.entries(row).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('')+'</dl>').join('');
-  layer.bindPopup(initial+(rawRecords?'<h4>All saved license record fields</h4>'+rawRecords:'')+'<div class="licensed-parcel-extra">Loading property details…</div>',popupOptions());
+  const content=document.createElement('div');content.innerHTML=initial+(rawRecords?'<h4>All saved license record fields</h4>'+rawRecords:'')+'<div class="licensed-parcel-extra">Loading property details…</div>';
+  layer.bindPopup(content,popupOptions());
   layer.on('popupopen',event=>{
-   const popup=event.popup,node=popup.getElement()?.querySelector('.licensed-parcel-extra');if(!node)return;
+   const popup=event.popup;
    licensedParcelDetails(pinValue).then(result=>{
-    if(!node.isConnected)return;
+    const node=popup.isOpen()?popup.getElement()?.querySelector('.licensed-parcel-extra'):null;if(!node)return;
     const details=result?.data||{},digest=result?.digest,assessor=details.assessor||{},realtor=details.realtor||[];
     const fields=(object)=>Object.entries(object||{}).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('');
     node.innerHTML=(digest?'<h4>Parcel details</h4><dl>'+fields(digest)+'</dl>':'')+(Object.keys(assessor).length?'<h4>Assessor details</h4><dl>'+fields(assessor)+'</dl>':'')+(realtor.length?'<h4>Realtor records</h4>'+realtor.map(r=>'<dl>'+fields(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='url')))+'</dl>'+(/^https:\/\/www\.realtor\.com\//i.test(r.url||'')?link(r.url,'Realtor listing'):'')).join(''):'')+(!digest&&!Object.keys(assessor).length&&!realtor.length?'<p>No additional property details are available in the saved data.</p>':'');
     if(popup.isOpen())popup.update();
-   }).catch(()=>{if(node.isConnected)node.textContent='Property details could not be loaded.'});
+   }).catch(()=>{const node=popup.isOpen()?popup.getElement()?.querySelector('.licensed-parcel-extra'):null;if(node)node.textContent='Property details could not be loaded.'});
   });
  }
  const parcelRenderer=L.canvas({pane:'licensed-parcels'});
@@ -569,6 +573,16 @@ async function renderMap(listings,permitMatches={}){
  map.on('moveend zoomend overlayadd overlayremove',refreshLicensedLabels);refreshLicensedLabels();
  // Load only tiles visible at street-level zoom; the digest fields remain intact.
  const nearbyLayer=L.layerGroup().addTo(map), nearbyRenderer=parcelRenderer;
+ map.on('click',event=>{
+  const point=map.latLngToLayerPoint(event.latlng);let hit=null;
+  if(map.hasLayer(nearbyLayer))nearbyLayer.eachLayer(group=>group.eachLayer(layer=>{
+   if(layer._containsPoint?.(point))hit=layer;
+  }));
+  if(!hit&&map.hasLayer(licensedParcels))licensedParcels.eachLayer(layer=>{
+   if(layer._containsPoint?.(point))hit=layer;
+  });
+  if(hit)hit.fire('click',{latlng:event.latlng,layerPoint:point,originalEvent:event.originalEvent});
+ });
  overlays['Parcels within 550 m of a saved Airbnb center']=nearbyLayer;
  const loadedTiles=new Map();
  let manifest=null;
