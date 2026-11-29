@@ -516,25 +516,23 @@ async function renderMap(listings,permitMatches={}){
  const parcelHouseNumber=address=>String(address||'').trim().match(/^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\b/)?.[0]||'';
  const licensesByParcel=new Map();
  for(const feature of parcels.features||[]){const id=normalizeParcelPin(feature.properties?.pin);if(id)licensesByParcel.set(id,(feature.properties.license_source_ids||[]).map(id=>registryById.get(id)).filter(Boolean))}
- let parcelDetailsIndex;
+ let licensedDigestPromise;
  const parcelDetailCache=new Map();
  async function licensedParcelDetails(pinValue){
   const id=normalizeParcelPin(pinValue);if(!id)return null;
   if(!parcelDetailCache.has(id))parcelDetailCache.set(id,(async()=>{
    const bucket=[...id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%64;
-   const [properties,index]=await Promise.all([
+   const [properties,digests]=await Promise.all([
     fetch('candidate_data/properties-'+String(bucket).padStart(2,'0')+'.json').then(r=>r.ok?r.json():{}),
-    parcelDetailsIndex||(parcelDetailsIndex=fetch('candidate_data/parcel_search_index.json?v=2').then(r=>{if(!r.ok)throw Error('Parcel index unavailable');return r.json()}).catch(()=>[]))
+    licensedDigestPromise||(licensedDigestPromise=fetch('candidate_data/licensed_parcel_details.json?v=1').then(r=>{if(!r.ok)throw Error('Licensed parcel details unavailable');return r.json()}).catch(error=>{licensedDigestPromise=null;throw error}))
    ]);
-   const entry=index.find(row=>normalizeParcelPin(row[2])===id);let digest=null;
-   if(entry?.[10]){const response=await fetch('nearby_parcels/'+entry[10]);if(response.ok){const tile=await response.json();digest=tile.features.find(f=>normalizeParcelPin(f.properties?.PIN)===id)?.properties||null}}
-   return {data:properties[id]||{},digest};
+   return {data:properties[id]||{},digest:digests[id]||null};
   })().catch(error=>{parcelDetailCache.delete(id);throw error}));
   return parcelDetailCache.get(id);
  }
  function appendLicensedDetails(layer,pinValue,records,initial){
   const rawRecords=records.map(row=>'<dl>'+Object.entries(row).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('')+'</dl>').join('');
-  layer.bindPopup(initial+(rawRecords?'<details><summary>All saved license record fields</summary>'+rawRecords+'</details>':'')+'<div class="licensed-parcel-extra">Loading property details…</div>',popupOptions());
+  layer.bindPopup(initial+(rawRecords?'<h4>All saved license record fields</h4>'+rawRecords:'')+'<div class="licensed-parcel-extra">Loading property details…</div>',popupOptions());
   layer.on('popupopen',event=>{
    const popup=event.popup,node=popup.getElement()?.querySelector('.licensed-parcel-extra');if(!node)return;
    licensedParcelDetails(pinValue).then(result=>{
@@ -570,9 +568,7 @@ async function renderMap(listings,permitMatches={}){
  }
  map.on('moveend zoomend overlayadd overlayremove',refreshLicensedLabels);refreshLicensedLabels();
  // Load only tiles visible at street-level zoom; the digest fields remain intact.
- const nearbyPane=map.createPane('nearby-parcels');
- nearbyPane.style.zIndex=375;
- const nearbyLayer=L.layerGroup().addTo(map), nearbyRenderer=L.canvas({pane:'nearby-parcels'});
+ const nearbyLayer=L.layerGroup().addTo(map), nearbyRenderer=parcelRenderer;
  overlays['Parcels within 550 m of a saved Airbnb center']=nearbyLayer;
  const loadedTiles=new Map();
  let manifest=null;
@@ -608,7 +604,7 @@ async function renderMap(listings,permitMatches={}){
    const id=feature.properties?.OBJECTID??JSON.stringify(feature.geometry);
    if(seen.has(id))continue;seen.add(id);const parcelPin=String(feature.properties?.PIN||'').replace(/[^a-z0-9]/gi,'').toUpperCase();if((searchParcelPins===null||searchParcelPins.has(parcelPin))&&inView(feature.geometry))visible.push(feature);
   }}
-  L.geoJSON({type:'FeatureCollection',features:visible},{pane:'nearby-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
+  L.geoJSON({type:'FeatureCollection',features:visible},{pane:'licensed-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
    const associated=licensesByParcel.get(normalizeParcelPin(f.properties?.PIN));
    if(associated?.length)appendLicensedDetails(l,f.properties.PIN,associated,parcelPopup(f)+'<h4>License records</h4>'+registryInfo(associated));
    else l.bindPopup(parcelPopup(f),popupOptions());
