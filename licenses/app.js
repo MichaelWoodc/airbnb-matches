@@ -318,8 +318,13 @@ async function renderMap(listings,permitMatches={}){
     content.innerHTML=html+(property?'':'<div class="nearby-candidates">Loading nearby property candidates…</div>');
     const popup=L.popup({...popupOptions(),listingId:String(aid)}).setLatLng(center).setContent(content).openOn(map);
     const target=content.querySelector('.nearby-candidates');
-    if(target)target.addEventListener('candidate-results-updated',()=>{if(popup.isOpen())popup.update()});
-    if(target&&window.CandidateFinder)window.CandidateFinder.render(target,aid,record,registry,listingJurisdictions[aid]?.jurisdiction).catch(()=>{target.textContent='Property candidates could not be loaded. Close and reopen the listing to retry.'}).finally(()=>{if(popup.isOpen())popup.update()});
+    if(target)target.addEventListener('candidate-results-updated',()=>{
+     if(!popup.isOpen())return;
+     const content=popup.getElement()?.querySelector('.leaflet-popup-content'),scrollTop=content?.scrollTop;
+     popup._updateLayout();popup._updatePosition();
+     if(content&&scrollTop!=null)content.scrollTop=scrollTop;
+    });
+    if(target&&window.CandidateFinder)window.CandidateFinder.render(target,aid,record,registry,listingJurisdictions[aid]?.jurisdiction).catch(()=>{target.textContent='Property candidates could not be loaded. Close and reopen the listing to retry.'});
     else if(target)target.textContent='Property candidates are unavailable. Reload the page and try again.';
    }
   }).addTo(layer);
