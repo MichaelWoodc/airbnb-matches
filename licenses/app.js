@@ -10,6 +10,8 @@ const privacyRadiusText=radius=>!Number.isFinite(radius)?'Unavailable':
  radius===0?'0 m (Airbnb marks this location as exact)':radius+' m';
 const privacyRadiusField=radius=>'<b>Airbnb privacy radius:</b> '+esc(privacyRadiusText(radius));
 const airbnbRooms=row=>'<b>Airbnb bedrooms:</b> '+esc(row.bedrooms??'Not recorded')+'<br><b>Airbnb bathrooms:</b> '+esc(row.bathrooms??'Not recorded');
+const normalizeSearch=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+const searchQuery=value=>{const raw=String(value??'').trim(),match=raw.match(/(?:https?:\/\/)?(?:www\.)?airbnb\.[^/\s]+\/rooms\/(\d+)/i);return match?match[1]:normalizeSearch(raw)};
 function propertyJurisdiction(row,features){
  if(!row.coordinate_basis||!row.latitude||!row.longitude)return null;
  const x=Number(row.longitude),y=Number(row.latitude);if(!Number.isFinite(x)||!Number.isFinite(y))return null;
@@ -54,7 +56,7 @@ async function main(){const response=await fetch('license_audit.json'),data=awai
  }
  const selected=document.body.dataset.category||'all';let records=data.records.filter(r=>selected==='all'||r.category===selected||(selected==='license_not_shown'&&r.category==='review'&&missingNumberWithPermit(r)));document.getElementById('summary').textContent=`${records.length} user-confirmed listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
 const links=r=>`<a href="${escHtml(r.airbnb_url)}" target="_blank" rel="noopener">Airbnb listing</a> · <a href="${escHtml(r.realtor_url)}" target="_blank" rel="noopener">${escHtml(r.property_label==='Google Maps'?'Google Maps address search':(r.property_label||'Realtor')+' listing')}</a>${(r.additional_property_links||[]).map(x=>` · <a href="${escHtml(x.url)}" target="_blank" rel="noopener">${escHtml(x.label)} listing</a>`).join('')}`;
-function render(){const query=(document.getElementById('search')?.value||'').toLowerCase(),rows=records.filter(r=>(r.airbnb+' '+r.address+' '+r.jurisdiction).toLowerCase().includes(query));document.getElementById('rows').innerHTML=rows.map(r=>`<tr data-airbnb="${escHtml(r.airbnb)}"><td><a href="${escHtml(r.airbnb_url)}">${esc(r.airbnb)}</a><br>${esc(r.address)} ${esc(r.unit)}<br>${esc(r.address_label||(r.address_only?'User-corrected address':r.conflicting_property_matches?'Conflicting verified address matches':'Photo-verified address'))}</td><td>${esc(listingStatus(r))}<br>${esc(r.jurisdiction)}</td><td>${esc(r.matched_permits||'No active record matched')}<br>${esc(r.source_status)}</td><td>${esc(r.license_display)}<br>${esc(r.displayed_numbers)}</td><td>${links(r)}<br>${esc(r.classification_note)}${r.rental_term_note?'<br>'+esc(r.rental_term_note):''}</td></tr>`).join('');if(window.applyMapIssueTableFilter)window.applyMapIssueTableFilter()}
+function render(){const query=searchQuery(document.getElementById('search')?.value||''),rows=records.filter(r=>normalizeSearch([r.airbnb,r.address,r.jurisdiction,r.host_name,r.listing_title,r.airbnb_url].join(' ')).includes(query));document.getElementById('rows').innerHTML=rows.map(r=>`<tr data-airbnb="${escHtml(r.airbnb)}"><td><a href="${escHtml(r.airbnb_url)}">${esc(r.airbnb)}</a><br>${esc(r.address)} ${esc(r.unit)}<br>${esc(r.address_label||(r.address_only?'User-corrected address':r.conflicting_property_matches?'Conflicting verified address matches':'Photo-verified address'))}</td><td>${esc(listingStatus(r))}<br>${esc(r.jurisdiction)}</td><td>${esc(r.matched_permits||'No active record matched')}<br>${esc(r.source_status)}</td><td>${esc(r.license_display)}<br>${esc(r.displayed_numbers)}</td><td>${links(r)}<br>${esc(r.classification_note)}${r.rental_term_note?'<br>'+esc(r.rental_term_note):''}</td></tr>`).join('');if(window.applyMapIssueTableFilter)window.applyMapIssueTableFilter()}
 render();if(document.getElementById('search'))document.getElementById('search').oninput=render;
 if(document.getElementById('map')){
  const rejected=await renderMap(records);
@@ -169,6 +171,8 @@ async function renderMap(listings){
  try{const response=await fetch('candidate_data/listing_jurisdictions.json?v=2');if(response.ok)listingJurisdictions=await response.json()}catch{}
  let zeroRadiusUnclaimed=null;
  try{const response=await fetch('candidate_data/zero_radius_unclaimed_license.json?v=1');if(response.ok)zeroRadiusUnclaimed=await response.json()}catch{}
+ let zeroRadiusNear10=null;
+ try{const response=await fetch('candidate_data/zero_radius_near_licensed_10m.json?v=1');if(response.ok)zeroRadiusNear10=(await response.json()).listings}catch{}
  let roomDetails={};
  try{const response=await fetch('candidate_data/listing_details.json?v=rooms-20261128');if(response.ok)roomDetails=await response.json()}catch{}
  for(const [aid,detail] of Object.entries(roomDetails))if(scrapes[aid]){
@@ -555,27 +559,30 @@ async function renderMap(listings){
    const audited=auditById.get(String(row.airbnb));
    if(!audited?.matched_permits&&!audited?.licensed_exact_unit&&!audited?.licensed_parcel_association)add(row.airbnb,'unlicensed');
   }
-  const checks=[...issueBox.querySelectorAll('.issue-options input[type=checkbox]')],jurisdictionChecks=[...issueBox.querySelectorAll('.jurisdiction-options input[type=checkbox]')],unmatched=document.getElementById('only-unmatched'),zeroRadius=document.getElementById('only-zero-radius'),excludeUnclaimed=document.getElementById('exclude-unclaimed-license'),button=document.getElementById('issue-toggle'),message=document.getElementById('issue-filter-count');
+  const checks=[...issueBox.querySelectorAll('.issue-options input[type=checkbox]')],jurisdictionChecks=[...issueBox.querySelectorAll('.jurisdiction-options input[type=checkbox]')],unmatched=document.getElementById('only-unmatched'),zeroRadius=document.getElementById('only-zero-radius'),excludeUnclaimed=document.getElementById('exclude-unclaimed-license'),zeroFar=document.getElementById('zero-far-licensed'),button=document.getElementById('issue-toggle'),message=document.getElementById('issue-filter-count');
   if(!zeroRadiusUnclaimed){excludeUnclaimed.disabled=true;document.getElementById('exclude-unclaimed-status').textContent='Filter data unavailable';}
   else document.getElementById('exclude-unclaimed-status').textContent='('+Object.keys(zeroRadiusUnclaimed).length.toLocaleString()+')';
+  if(!zeroRadiusNear10){zeroFar.disabled=true;document.getElementById('zero-far-status').textContent='Filter data unavailable';}
   for(const checkbox of checks){const n=[...tags.values()].filter(t=>t.has(checkbox.value)).length;document.getElementById('issue-count-'+checkbox.value).textContent=n.toLocaleString()}
   const saved=window.mapFilterMemory?.read(),issueValues=new Set(checks.map(x=>x.value)),jurisdictionValues=new Set(jurisdictionChecks.map(x=>x.value));
   const allListingIds=new Set([...Object.keys(scrapes),...sources.county_likely_unlicensed.map(row=>String(row.airbnb)),...sources.manual_locations.map(row=>String(row.airbnb)),...listings.map(row=>String(row.airbnb))]);
+  let searchIds=null;
   if(saved&&Array.isArray(saved.issues)&&Array.isArray(saved.jurisdictions)){
    for(const checkbox of checks)checkbox.checked=saved.issues.includes(checkbox.value);
    for(const checkbox of jurisdictionChecks)checkbox.checked=saved.jurisdictions.includes(checkbox.value);
    unmatched.checked=saved.unmatched===true;
    zeroRadius.checked=saved.zeroRadius===true;
    excludeUnclaimed.checked=Boolean(zeroRadiusUnclaimed)&&saved.excludeUnclaimed===true;
+   zeroFar.checked=Boolean(zeroRadiusNear10)&&saved.zeroFar===true;
   }
   let active=saved?.active===true,priorLayers=new Map();
-  const saveFilters=()=>window.mapFilterMemory?.write({active,issues:checks.filter(x=>x.checked&&issueValues.has(x.value)).map(x=>x.value),jurisdictions:jurisdictionChecks.filter(x=>x.checked&&jurisdictionValues.has(x.value)).map(x=>x.value),unmatched:unmatched.checked,zeroRadius:zeroRadius.checked,excludeUnclaimed:excludeUnclaimed.checked});
+  const saveFilters=()=>window.mapFilterMemory?.write({active,issues:checks.filter(x=>x.checked&&issueValues.has(x.value)).map(x=>x.value),jurisdictions:jurisdictionChecks.filter(x=>x.checked&&jurisdictionValues.has(x.value)).map(x=>x.value),unmatched:unmatched.checked,zeroRadius:zeroRadius.checked,excludeUnclaimed:excludeUnclaimed.checked,zeroFar:zeroFar.checked});
   window.addEventListener('map-memory-consent-changed',saveFilters);
   function applyIssues(){
    const selected=new Set(checks.filter(x=>x.checked).map(x=>x.value));
    const areas=new Set(jurisdictionChecks.filter(x=>x.checked).map(x=>x.value));
-   const restricted=active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||jurisdictionChecks.some(x=>!x.checked);
-   const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)&&(!excludeUnclaimed.checked||!zeroRadiusUnclaimed?.[id])};
+   const restricted=active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||searchIds!==null||jurisdictionChecks.some(x=>!x.checked);
+   const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)&&(!excludeUnclaimed.checked||!zeroRadiusUnclaimed?.[id])&&(!zeroFar.checked||(scrapes[id]?.radius_meters===0&&!zeroRadiusNear10?.[id]))&&(searchIds===null||searchIds.has(id))};
    if(restricted){
     for(const entry of issueLayers)if(entry.ids.some(matches)&&!priorLayers.has(entry.owner)){
      priorLayers.set(entry.owner,map.hasLayer(entry.owner));if(!map.hasLayer(entry.owner))map.addLayer(entry.owner);
@@ -584,7 +591,7 @@ async function renderMap(listings){
    for(const entry of issueLayers){const show=!restricted||entry.ids.some(matches);if(show&&!entry.owner.hasLayer(entry.item))entry.owner.addLayer(entry.item);else if(!show&&entry.owner.hasLayer(entry.item))entry.owner.removeLayer(entry.item)}
    if(!restricted){for(const [owner,wasVisible] of priorLayers)if(!wasVisible&&map.hasLayer(owner))map.removeLayer(owner);priorLayers=new Map()}
    const total=[...allListingIds].filter(matches).length;
-   message.textContent=restricted?`${total.toLocaleString()} listings match the current filters. Listings can match more than one issue.`:'Showing all map layers. Select issues and use the button to filter.';
+   message.textContent=restricted?`${total.toLocaleString()} ${total===1?'listing matches':'listings match'} the current filters. Listings can match more than one issue.`:'Showing all map layers. Select issues and use the button to filter.';
    window.applyMapIssueTableFilter=()=>document.querySelectorAll('#rows tr[data-airbnb]').forEach(tr=>{tr.hidden=restricted&&!matches(tr.dataset.airbnb)});
    window.applyMapIssueTableFilter();
    button.textContent=active?'Clear issue filter':'Show only selected issues';button.setAttribute('aria-pressed',String(active));
@@ -592,8 +599,61 @@ async function renderMap(listings){
    map.closePopup();
   }
   button.onclick=()=>{active=!active;applyIssues()};checks.forEach(checkbox=>checkbox.onchange=()=>{if(active)applyIssues();else saveFilters()});
-  [...jurisdictionChecks,unmatched,zeroRadius,excludeUnclaimed].forEach(checkbox=>checkbox.onchange=applyIssues);
-  if(active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||jurisdictionChecks.some(x=>!x.checked))applyIssues();
+  [...jurisdictionChecks,unmatched,zeroRadius,excludeUnclaimed,zeroFar].forEach(checkbox=>checkbox.onchange=applyIssues);
+  if(active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||jurisdictionChecks.some(x=>!x.checked))applyIssues();
+  const mapSearch=document.getElementById('map-search'),suggestions=document.getElementById('map-search-suggestions'),searchStatus=document.getElementById('map-search-status'),tableSearch=document.getElementById('search');
+  const searchable=[];const byCell=new Map();
+  for(const id of allListingIds){
+   const row=auditById.get(id)||{},record=scrapes[id]||{},flag=flags.get(id)||{},detail=roomDetails[id]||{};
+   const permits=(record.pooler_permits||[]).map(x=>registryById.get(x)).filter(Boolean);
+   const entry={id,title:record.title||row.listing_title||'',host:detail.host||record.host_name||row.host_name||'',address:row.address||flag.address||permits.map(x=>x.normalized_address).join(' / '),center:record.center};
+   entry.text=normalizeSearch([id,entry.title,entry.host,entry.address,row.normalized_address,flag.street,permits.map(x=>x.permit).join(' ')].join(' '));searchable.push(entry);
+   if(Array.isArray(entry.center)&&entry.center.length===2){const cell=Math.floor(entry.center[0]*100)+','+Math.floor(entry.center[1]*100);if(!byCell.has(cell))byCell.set(cell,[]);byCell.get(cell).push(entry)}
+  }
+  let parcelIndex=null,parcelPromise=null,searchTimer=null,searchVersion=0;
+  function ensureParcelIndex(){
+   if(parcelIndex)return Promise.resolve(parcelIndex);
+   if(!parcelPromise){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);parcelPromise=fetch('candidate_data/parcel_search_index.json?v=1',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Address index unavailable');return r.json()}).then(rows=>parcelIndex=rows.map(r=>({address:r[0],city:r[1],pin:r[2],bounds:r.slice(3),text:normalizeSearch(r[0]+' '+r[1])}))).catch(error=>{parcelPromise=null;throw error}).finally(()=>clearTimeout(timeout))}
+   return parcelPromise;
+  }
+  function closeSuggestions(){suggestions.hidden=true;mapSearch.setAttribute('aria-expanded','false')}
+  function showSuggestions(items,all=false){
+   suggestions.replaceChildren();if(!items.length){closeSuggestions();return}
+   const shown=all?items:items.slice(0,80);
+   for(const item of shown){const el=document.createElement('button');el.type='button';el.className='map-search-suggestion';el.setAttribute('role','option');el.textContent=item.label;
+    el.onclick=async()=>{clearTimeout(searchTimer);mapSearch.value=item.value;closeSuggestions();await updateSearch(true);if(item.center){map.setView(item.center,17,{animate:false});if(item.id){const marker=propertyMarkers.get(item.id)||issueLayers.find(x=>x.ids.includes(item.id)&&x.item instanceof L.Marker)?.item;if(marker&&map.hasLayer(marker))marker.fire('click')}}};
+    suggestions.append(el)}
+   if(!all&&items.length>shown.length){const more=document.createElement('button');more.type='button';more.className='map-search-more';more.textContent=`Show all ${items.length.toLocaleString()} suggestions`;more.onclick=()=>showSuggestions(items,true);suggestions.append(more)}
+   suggestions.hidden=false;mapSearch.setAttribute('aria-expanded','true');
+  }
+  async function updateSearch(closeAfter=false){
+   const version=++searchVersion,raw=mapSearch.value,query=searchQuery(raw),isUrl=/(?:https?:\/\/)?(?:www\.)?airbnb\.[^/\s]+\/rooms\//i.test(raw);
+   if(tableSearch&&tableSearch.value!==raw){tableSearch.value=raw;tableSearch.dispatchEvent(new Event('input'))}
+   if(!query){searchIds=null;searchStatus.textContent='';closeSuggestions();applyIssues();return}
+   const found=searchable.filter(x=>x.text.includes(query)),ids=new Set(found.map(x=>x.id)),items=[];
+   for(const item of found){const description=[item.title,item.host?'Host: '+item.host:'',item.address].filter(Boolean).join(' · ');items.push({label:'Airbnb '+item.id+(description?' · '+description:''),value:item.id,id:item.id,center:item.center})}
+   let parcels=[];let indexError=false;
+   if(!isUrl&&query.length>=3&&!/^\d{6,}$/.test(query)){
+    if(!parcelIndex){searchIds=ids;searchStatus.textContent='Loading address suggestions…';if(!closeAfter)showSuggestions(items);applyIssues()}
+    try{const index=await ensureParcelIndex();if(version!==searchVersion)return;parcels=index.filter(x=>x.text.includes(query));}catch{indexError=true}
+   }
+   if(version!==searchVersion)return;
+   const seen=new Set();
+   for(const parcel of parcels){
+    const [west,south,east,north]=parcel.bounds,label=[parcel.address,parcel.city].filter(Boolean).join(', '),normal=normalizeSearch(label);
+    if(!seen.has(normal)){seen.add(normal);items.push({label:label+' · parcel',value:label,center:[(south+north)/2,(west+east)/2]})}
+    const dy=550/110574,dx=550/(111320*Math.cos(((south+north)/2)*Math.PI/180));
+    for(let y=Math.floor((south-dy)*100);y<=Math.floor((north+dy)*100);y++)for(let x=Math.floor((west-dx)*100);x<=Math.floor((east+dx)*100);x++){
+     for(const entry of byCell.get(y+','+x)||[]){const [lat,lon]=entry.center,deltaY=Math.max(south-lat,0,lat-north)*110574,deltaX=Math.max(west-lon,0,lon-east)*111320*Math.cos(lat*Math.PI/180);if(Math.hypot(deltaX,deltaY)<=550)ids.add(entry.id)}
+    }
+   }
+   searchIds=ids;searchStatus.textContent=indexError?'Address suggestions are unavailable; listing ID, name, and saved address search still works.':parcels.length?'Address results include listings near matching parcel bounds; proximity is not a confirmed match.':'';
+   if(closeAfter)closeSuggestions();else showSuggestions(items);applyIssues();
+  }
+  function scheduleSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(()=>updateSearch(),180)}
+  mapSearch.addEventListener('input',scheduleSearch);
+  mapSearch.addEventListener('keydown',event=>{if(event.key==='Escape')closeSuggestions();else if(event.key==='ArrowDown'&&!suggestions.hidden){event.preventDefault();suggestions.querySelector('button')?.focus()}});
+  if(tableSearch)tableSearch.addEventListener('input',()=>{if(mapSearch.value!==tableSearch.value){mapSearch.value=tableSearch.value;scheduleSearch()}});
  }
  if(requestedPin&&map.hasLayer(requestedPin)&&!(restoredView&&performance.getEntriesByType('navigation')[0]?.type==='reload')){map.setView(requestedPin.getLatLng(),17,{animate:false});requestedPin.fire('click')}
  return rejected;
