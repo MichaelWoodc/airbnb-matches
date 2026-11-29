@@ -513,6 +513,7 @@ async function renderMap(listings,permitMatches={}){
  map.createPane('licensed-parcels');
  map.getPane('licensed-parcels').style.zIndex=370;
  const normalizeParcelPin=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ const parcelHouseNumber=address=>String(address||'').trim().match(/^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\b/)?.[0]||'';
  const licensesByParcel=new Map();
  for(const feature of parcels.features||[]){const id=normalizeParcelPin(feature.properties?.pin);if(id)licensesByParcel.set(id,(feature.properties.license_source_ids||[]).map(id=>registryById.get(id)).filter(Boolean))}
  let parcelDetailsIndex;
@@ -563,7 +564,7 @@ async function renderMap(listings,permitMatches={}){
    if(!visible){if(layer.getTooltip())layer.unbindTooltip();continue}
    if(!layer.getTooltip()){
     const address=(licensesByParcel.get(normalizeParcelPin(layer.feature.properties.pin))||[]).map(r=>r.normalized_address).find(Boolean);
-    if(address)layer.bindTooltip(esc(address),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
+    const number=parcelHouseNumber(address);if(number)layer.bindTooltip(esc(number),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
    }
   }
  }
@@ -611,7 +612,8 @@ async function renderMap(listings,permitMatches={}){
    const associated=licensesByParcel.get(normalizeParcelPin(f.properties?.PIN));
    if(associated?.length)appendLicensedDetails(l,f.properties.PIN,associated,parcelPopup(f)+'<h4>License records</h4>'+registryInfo(associated));
    else l.bindPopup(parcelPopup(f),popupOptions());
-   if(map.getZoom()>=18&&f.properties?.PropAddress_Full&&(!associated?.length||!map.hasLayer(licensedParcels)))l.bindTooltip(esc(f.properties.PropAddress_Full),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
+   const number=parcelHouseNumber(f.properties?.PropAddress_Full);
+   if(map.getZoom()>=18&&number&&(!associated?.length||!map.hasLayer(licensedParcels)))l.bindTooltip(esc(number),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
    l.on('popupopen',event=>{
     if(!selectedHost||!window.CandidateFinder)return;
     for(const node of event.popup.getElement().querySelectorAll('[data-parcel-owner]')){
