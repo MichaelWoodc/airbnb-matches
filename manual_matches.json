@@ -387,5 +387,20 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "User-provided address recovered from editor history; no property listing link was recorded."
+  },
+  {
+    "key": "user-confirmed-1806773037548194672",
+    "airbnb": "1806773037548194672",
+    "address": "11 Norwood Pl, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1806773037548194672",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/11-Norwood-Pl_Savannah_GA_31406_M67887-05693",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795995019.7164261,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]
