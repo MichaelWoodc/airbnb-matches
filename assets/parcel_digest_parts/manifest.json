@@ -1,0 +1,56 @@
+{
+  "original": "Parcel_Digest_2025.geojson",
+  "size": 262909993,
+  "sha256": "5b0d8d45109801bfea0741fbd4b717da8c87a0e83e222c9ec745e881ca9d6883",
+  "parts": [
+    {
+      "name": "parcel_digest_2025.part001.gz",
+      "size": 6639043,
+      "sha256": "92bce93540a188206a575d33c22b666633d01f71f8035d5b5066bf6431cf603d",
+      "uncompressed_size": 41943040,
+      "uncompressed_sha256": "8eaf6e88cd5ea1b66230b0d1a45544b562bf15a16f197966ebf1235ae99caab1"
+    },
+    {
+      "name": "parcel_digest_2025.part002.gz",
+      "size": 6960618,
+      "sha256": "842628d3f94841fa558fdd5bef045a7f66fafac7f8a6d43094d8e7b705ce43b9",
+      "uncompressed_size": 41943040,
+      "uncompressed_sha256": "d0792ee6ec6358b34954052380e7f1fcd336f5b3145a7dfa6a5c3cc8930c5f00"
+    },
+    {
+      "name": "parcel_digest_2025.part003.gz",
+      "size": 4200030,
+      "sha256": "d07079ce12a142100acab2f078a49aad1fb10c3ead7da9d4fdcfa21fbe821c5d",
+      "uncompressed_size": 41943040,
+      "uncompressed_sha256": "bd1980efbf5375320c29a1cf081301f0163d62588ebd51c8750e82e384333582"
+    },
+    {
+      "name": "parcel_digest_2025.part004.gz",
+      "size": 4828311,
+      "sha256": "6a1daed823435b973d501478ba7083f650810ebb37107db38d6fe05decdf279c",
+      "uncompressed_size": 41943040,
+      "uncompressed_sha256": "d06285d3b1c753e3ee640ba8a3667de657765716775166237e2f828fa51dd0c9"
+    },
+    {
+      "name": "parcel_digest_2025.part005.gz",
+      "size": 5098604,
+      "sha256": "b5f9b8f7e7e8338048abf94eeaebe309e95d3c848e84765b8a03273a8cca53fd",
+      "uncompressed_size": 41943040,
+      "uncompressed_sha256": "5f6688f7604a5b25aad78fb29ea0d11901e7497a71fcf96aa4c6cc7cf3e90278"
+    },
+    {
+      "name": "parcel_digest_2025.part006.gz",
+      "size": 7281930,
+      "sha256": "ed82937e1fcf452d8414db84ba875e6f437b86d02d47cdeb96f83f4c36bcdff8",
+      "uncompressed_size": 41943040,
+      "uncompressed_sha256": "2f153b524591f6ada6277f788891d08ec3dcc571b5008f63ade504b216d391cd"
+    },
+    {
+      "name": "parcel_digest_2025.part007.gz",
+      "size": 1710135,
+      "sha256": "53a816a1b246f58c069292c56565c5fa2f5ceb4a0ed5090abbd8623667ff12e4",
+      "uncompressed_size": 11251753,
+      "uncompressed_sha256": "b786ee954eb385ee2c9288f993605a8184e3904de9747a4b06e2a27cfd3009f2"
+    }
+  ]
+}
