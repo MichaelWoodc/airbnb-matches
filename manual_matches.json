@@ -342,5 +342,50 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1802361683594377709",
+    "airbnb": "1802361683594377709",
+    "address": "109 Marian Cir, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1802361683594377709",
+    "realtor_url": "https://www.redfin.com/GA/Savannah/109-Marian-Cir-31406/home/121924437",
+    "property_label": "Redfin",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795994039.386852,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1602163090158746442",
+    "airbnb": "1602163090158746442",
+    "address": "9 Cross Bow Ct, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1602163090158746442",
+    "realtor_url": "https://www.redfin.com/GA/Savannah/9-Cross-Bow-Ct-31406/home/122234551",
+    "property_label": "Redfin",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795994039.3869085,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1787246870407678364",
+    "airbnb": "1787246870407678364",
+    "address": "217 E 56th St, Savannah, GA",
+    "airbnb_url": "https://www.airbnb.com/rooms/1787246870407678364",
+    "realtor_url": "https://www.google.com/maps/search/?api=1&query=217%20E%2056th%20St%2C%20Savannah%2C%20GA",
+    "property_label": "Google Maps",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795994153.3985882,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "User-provided address recovered from editor history; no property listing link was recorded."
   }
 ]

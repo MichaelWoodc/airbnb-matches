@@ -1,0 +1,6 @@
+# Match data workflow
+
+- `matches.csv` in the repository root is the user's editable working file. Never regenerate or replace it from other data. Preserve concurrent user edits and any incomplete rows.
+- When asked to finalize new matches, incorporate the user's entries into `manual_matches.json` and `licenses/manual_license_audit.json`, then edit only the specific working CSV rows being finalized. Keep original URLs and preserve a backup before changing user-supplied rows.
+- `python tools/build_matches_csv.py` writes the generated site download to `bin/matches_export.csv`. It must never write to the root working CSV.
+- Do not infer a property match from proximity alone. Preserve address corrections and mark address-only entries clearly.

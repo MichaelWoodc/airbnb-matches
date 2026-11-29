@@ -32,7 +32,9 @@ for row in read('photo_catalog.json'):
 for row in manual:
     add(row['airbnb'],row['address'],row['airbnb_url'],row['realtor_url'],row.get('property_label','Realtor'),
         row['verified'],'User-confirmed',row.get('verification_note',''),additional_links=row.get('additional_property_links'))
-with (ROOT/'matches.csv').open('w',encoding='utf-8-sig',newline='') as f:
+output=ROOT/'bin'/'matches_export.csv'
+output.parent.mkdir(parents=True,exist_ok=True)
+with output.open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.DictWriter(f,fieldnames=['airbnb_id','address','airbnb_url','property_url','property_source','user_verified','evidence','photo_pairs','sources','additional_property_links'],lineterminator='\n')
     writer.writeheader();writer.writerows(sorted(rows.values(),key=lambda x:(not x['user_verified'],x['airbnb_id'],x['property_url'])))
-print('Wrote',len(rows),'listing-pair matches')
+print('Wrote',len(rows),'listing-pair matches to',output)

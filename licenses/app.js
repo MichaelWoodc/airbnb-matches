@@ -65,7 +65,7 @@ async function main(){const response=await fetch('license_audit.json'),data=awai
   if(actual!==row.jurisdiction){row.jurisdiction=actual;row.agency='';row.category='review';row.matched_permits='';row.numeric_license_matches='';row.licensed_exact_unit=false;row.licensed_parcel_association=false;row.legal_limit='';row.advertised_over_capacity=null;row.combined_license_capacity=null;row.capacity_permits=[];row.classification_note='Property jurisdiction corrected from the real property coordinates; license coverage needs review.'}
   row.jurisdiction_basis='Real property coordinates and SAGIS municipal boundaries';
  }
- const registryResponse=await fetch('registry/licensed_locations.json');if(!registryResponse.ok)throw Error('License registry unavailable');
+ const registryResponse=await fetch('registry/licensed_locations.json?v=renewals-2026-1');if(!registryResponse.ok)throw Error('License registry unavailable');
  const registryRecords=(await registryResponse.json()).records,normalizePin=value=>String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  const activePins=new Set(),activeAddresses=new Set();
  for(const license of registryRecords)if(['licensed','source_listed'].includes(license.license_state)){
@@ -218,7 +218,7 @@ async function renderMap(listings,permitMatches={}){
   });
   return marker;
  }
- const [registry,sources,boundaries,parcels,outsideOverlay]=await Promise.all(['registry/licensed_locations.json','map_sources.json','municipalities.geojson','licensed_parcels.geojson','savannah_outside_stvr_overlay.geojson'].map(async path=>{
+ const [registry,sources,boundaries,parcels,outsideOverlay]=await Promise.all(['registry/licensed_locations.json?v=renewals-2026-1','map_sources.json','municipalities.geojson','licensed_parcels.geojson?v=renewals-2026-1','savannah_outside_stvr_overlay.geojson'].map(async path=>{
   const response=await fetch(path);if(!response.ok)throw Error('Map source unavailable: '+path);return response.json();
  }));
  const scrapes=sources.airbnb_scrapes?.listings||{};
@@ -227,11 +227,11 @@ async function renderMap(listings,permitMatches={}){
  try{const response=await fetch('candidate_data/listing_jurisdictions.json?v=2');if(response.ok)listingJurisdictions=await response.json()}catch{}
  for(const [aid,result] of Object.entries(permitMatches))if(result.status==='linked'&&!listingJurisdictions[aid]?.matched)listingJurisdictions[aid]={jurisdiction:result.jurisdiction,basis:'permit',matched:true};
  let zeroRadiusUnclaimed=null;
- try{const response=await fetch('candidate_data/zero_radius_unclaimed_license.json?v=1');if(response.ok)zeroRadiusUnclaimed=await response.json()}catch{}
+ try{const response=await fetch('candidate_data/zero_radius_unclaimed_license.json?v=renewals-2026-1');if(response.ok)zeroRadiusUnclaimed=await response.json()}catch{}
  let zeroRadiusNear10=null;
- try{const response=await fetch('candidate_data/zero_radius_near_licensed_10m.json?v=1');if(response.ok)zeroRadiusNear10=(await response.json()).listings}catch{}
+ try{const response=await fetch('candidate_data/zero_radius_near_licensed_10m.json?v=renewals-2026-1');if(response.ok)zeroRadiusNear10=(await response.json()).listings}catch{}
  let privacyLicenseCoverage=null;
- try{const response=await fetch('candidate_data/privacy_radius_license_coverage.json?v=1');if(response.ok){const data=await response.json();privacyLicenseCoverage={assessed:new Set(data.assessed),covered:new Set(data.covered)}}}catch{}
+ try{const response=await fetch('candidate_data/privacy_radius_license_coverage.json?v=renewals-2026-1');if(response.ok){const data=await response.json();privacyLicenseCoverage={assessed:new Set(data.assessed),covered:new Set(data.covered)}}}catch{}
  let roomDetails={};
  try{const response=await fetch('candidate_data/listing_details.json?v=rooms-20261128');if(response.ok)roomDetails=await response.json()}catch{}
  for(const [aid,detail] of Object.entries(roomDetails))if(scrapes[aid]){
@@ -347,17 +347,14 @@ async function renderMap(listings,permitMatches={}){
  const flags=new Map(sources.county_likely_unlicensed.map(row=>[row.airbnb,row]));
  function registryInfo(rows){
   if(!rows.length)return '';
-  const entries=new Map();
-  for(const row of rows){
-   const key=JSON.stringify([row.jurisdiction,row.unit,row.permit,row.expiration,row.status,row.license_state,row.source_file]);
-   if(!entries.has(key))entries.set(key,{row,count:0});
-   entries.get(key).count++;
-  }
-  return '<h4>License lists</h4><ul>'+Array.from(entries.values(),({row,count})=>
-   '<li>'+esc(row.jurisdiction)+' · '+esc(licensed(row)?'Listed as licensed':row.license_state==='expired_in_source'?'Expired in source':'Source status requires review')+
-   ' · '+esc(row.permit||'permit number not supplied')+(row.unit?' · unit '+esc(row.unit):'')+
-  (row.approved_capacity?' · listed capacity '+esc(row.approved_capacity):'')+(row.expiration?' · expires '+esc(row.expiration):'')+
-   '<br>'+esc(row.source_file)+(count>1?' · '+count+' source rows with the same listed details':'')+'</li>').join('')+'</ul>';
+  const seen=new Set(),unique=rows.filter(row=>{const key=row.source_id||JSON.stringify([row.jurisdiction,row.permit,row.unit,row.source_file]);if(seen.has(key))return false;seen.add(key);return true});
+  return '<h4>License records</h4>'+unique.map(row=>{
+   const fields=row.renewal_fields||{},hasFields=Object.keys(fields).some(k=>fields[k]!==''&&fields[k]!=null);
+   const details=Object.entries(fields).filter(([key,value])=>value!==''&&value!=null).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value)+'</dd>').join('');
+   return '<section class="parcel-license-record"><b>'+esc(row.permit||'Permit number unavailable')+'</b> · '+esc(row.jurisdiction)+' · '+esc(licensed(row)?'Listed as licensed':row.license_state==='expired_in_source'?'Expired in source':'Source status requires review')+
+    (row.unit?' · unit '+esc(row.unit):'')+(row.approved_capacity?' · capacity '+esc(row.approved_capacity):'')+(row.expiration?' · expires '+esc(row.expiration):'')+
+    '<br><small>Source: '+esc(row.renewal_source||row.source_file||'saved registry')+'</small>'+(row.renewal_match_note?'<p>'+esc(row.renewal_match_note)+'</p>':'')+(hasFields?'<dl>'+details+'</dl>':'')+'</section>';
+  }).join('');
  }
  const arcInfo=row=>row?'<h4>Chatham County ArcGIS</h4><ul>'+row.records.map(r=>
   '<li>'+esc(r.status||'Status not supplied')+(r.permit?' · '+esc(r.permit):'')+' · '+link(r.source_url,'Layer '+r.layer)+'</li>').join('')+'</ul>':'';
@@ -583,32 +580,36 @@ async function renderMap(listings,permitMatches={}){
  const normalizeParcelPin=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  const parcelHouseNumber=address=>String(address||'').trim().match(/^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\b/)?.[0]||'';
  const licensesByParcel=new Map();
- for(const feature of parcels.features||[]){const id=normalizeParcelPin(feature.properties?.pin);if(id)licensesByParcel.set(id,(feature.properties.license_source_ids||[]).map(id=>registryById.get(id)).filter(Boolean))}
+ for(const row of registry.records){const id=normalizeParcelPin(row.sagis_pin||row.parcel_pin);if(id&&row.map_status==='mapped'){if(!licensesByParcel.has(id))licensesByParcel.set(id,[]);licensesByParcel.get(id).push(row)}}
  let licensedDigestPromise;
  const parcelDetailCache=new Map();
- async function licensedParcelDetails(pinValue){
+ async function licensedParcelDetails(pinValue,knownDigest=null){
   const id=normalizeParcelPin(pinValue);if(!id)return null;
+  if(knownDigest){const bucket=[...id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%64;const response=await fetch('candidate_data/properties-'+String(bucket).padStart(2,'0')+'.json');const properties=response.ok?await response.json():{};return {data:properties[id]||{},digest:knownDigest}}
   if(!parcelDetailCache.has(id))parcelDetailCache.set(id,(async()=>{
    const bucket=[...id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%64;
    const [properties,digests]=await Promise.all([
     fetch('candidate_data/properties-'+String(bucket).padStart(2,'0')+'.json').then(r=>r.ok?r.json():{}),
-    licensedDigestPromise||(licensedDigestPromise=fetch('candidate_data/licensed_parcel_details.json?v=1').then(r=>{if(!r.ok)throw Error('Licensed parcel details unavailable');return r.json()}).catch(error=>{licensedDigestPromise=null;throw error}))
+    licensedDigestPromise||(licensedDigestPromise=fetch('candidate_data/licensed_parcel_details.json?v=renewals-2026-1').then(r=>{if(!r.ok)throw Error('Licensed parcel details unavailable');return r.json()}).catch(error=>{licensedDigestPromise=null;throw error}))
    ]);
    return {data:properties[id]||{},digest:digests[id]||null};
   })().catch(error=>{parcelDetailCache.delete(id);throw error}));
   return parcelDetailCache.get(id);
  }
- function appendLicensedDetails(layer,pinValue,records,initial){
-  const rawRecords=records.map(row=>'<dl>'+Object.entries(row).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('')+'</dl>').join('');
-  const content=document.createElement('div');content.innerHTML=initial+(rawRecords?'<h4>All saved license record fields</h4>'+rawRecords:'')+'<div class="licensed-parcel-extra">Loading property details…</div>';
+ function appendLicensedDetails(layer,pinValue,records,initial,knownDigest=null){
+  const content=document.createElement('div');content.innerHTML=initial+registryInfo(records)+'<div class="licensed-parcel-extra">Loading property details…</div>';
   layer.bindPopup(content,{...popupOptions(),parcelPin:normalizeParcelPin(pinValue)});
   layer.on('popupopen',event=>{
    const popup=event.popup;
-   licensedParcelDetails(pinValue).then(result=>{
+   licensedParcelDetails(pinValue,knownDigest).then(result=>{
     const node=popup.isOpen()?popup.getElement()?.querySelector('.licensed-parcel-extra'):null;if(!node)return;
     const details=result?.data||{},digest=result?.digest,assessor=details.assessor||{},realtor=details.realtor||[];
-    const fields=(object)=>Object.entries(object||{}).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('');
-    node.innerHTML=(digest?'<h4>Parcel details</h4><dl>'+fields(digest)+'</dl>':'')+(Object.keys(assessor).length?'<h4>Assessor details</h4><dl>'+fields(assessor)+'</dl>':'')+(realtor.length?'<h4>Realtor records</h4>'+realtor.map(r=>'<dl>'+fields(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='url')))+'</dl>'+(/^https:\/\/www\.realtor\.com\//i.test(r.url||'')?link(r.url,'Realtor listing'):'')).join(''):'')+(!digest&&!Object.keys(assessor).length&&!realtor.length?'<p>No additional property details are available in the saved data.</p>':'');
+    const parts=[];
+    if(digest){const owners=[digest.Owner,digest.Owner2].filter(Boolean);parts.push('<p><b>Parcel:</b> '+esc(digest.PIN||pinValue)+(owners.length?'<br><b>Owner:</b> '+owners.map(owner=>'<span data-parcel-owner="1">'+esc(owner)+'</span>').join(' / '):'')+(digest.Property_Use?'<br><b>Property use code:</b> '+esc(digest.Property_Use):'')+(digest.YearBuilt?'<br><b>Year built:</b> '+esc(digest.YearBuilt):'')+'</p>')}
+    if(Object.keys(assessor).length){const total=assessor.full!=null&&assessor.half!=null&&assessor.full!==''&&assessor.half!==''&&Number.isFinite(Number(assessor.full))&&Number.isFinite(Number(assessor.half))?Number(assessor.full)+Number(assessor.half)*.5:null;parts.push('<p><b>Assessor'+(assessor.year?' ('+esc(assessor.year)+')':'')+':</b> '+esc(assessor.bed??'?')+' bedrooms · '+esc(total??'?')+' bathrooms · '+esc(assessor.full??'?')+' full baths · '+esc(assessor.half??'?')+' half baths</p>')}
+    if(realtor.length)parts.push('<p><b>Realtor:</b><br>'+realtor.map(r=>esc(r.bed??'?')+' bedrooms · '+esc(r.bath??'?')+' bathrooms'+(r.full!=null?' · '+esc(r.full)+' full':'')+(r.half!=null?' · '+esc(r.half)+' half':'')+(/^https:\/\/www\.realtor\.com\//i.test(r.url||'')?' · '+link(r.url,'Realtor listing'):'')).join('<br>')+'</p>');
+    node.innerHTML=parts.join('')||'<p>No additional property details are available in the saved data.</p>';
+    if(selectedHost&&window.CandidateFinder)for(const owner of node.querySelectorAll('[data-parcel-owner]'))window.CandidateFinder.highlightOwnerName(owner.textContent,selectedHost).then(html=>{if(owner.isConnected)owner.innerHTML=html}).catch(()=>{});
     if(popup.isOpen())popup.update();
    }).catch(()=>{const node=popup.isOpen()?popup.getElement()?.querySelector('.licensed-parcel-extra'):null;if(node)node.textContent='Property details could not be loaded.'});
   });
@@ -617,10 +618,9 @@ async function renderMap(listings,permitMatches={}){
  const licensedParcels=L.geoJSON(parcels,{pane:'licensed-parcels',renderer:parcelRenderer,
   style:{color:'#08713b',weight:1.4,opacity:.85,fillColor:'#28a856',fillOpacity:.3},
   onEachFeature:(feature,layer)=>{
-   const records=feature.properties.license_source_ids.map(id=>registryById.get(id)).filter(Boolean);
+   const records=licensesByParcel.get(normalizeParcelPin(feature.properties.pin))||[];
    const addresses=[...new Set(records.map(row=>row.normalized_address))];
-   appendLicensedDetails(layer,feature.properties.pin,records,'<h3>'+esc(addresses.join(' / ')||'Licensed parcel')+'</h3><p>SAGIS parcel '+esc(feature.properties.pin)+
-    '</p>'+registryInfo(records));
+   appendLicensedDetails(layer,feature.properties.pin,records,'<h3>'+esc(addresses.join(' / ')||'Licensed parcel')+'</h3>');
   }}).addTo(map);
  overlays['Licensed parcels (green fill)']=licensedParcels;
  const licensedParcelLayers=[];licensedParcels.eachLayer(layer=>licensedParcelLayers.push(layer));
@@ -651,7 +651,7 @@ async function renderMap(listings,permitMatches={}){
  overlays['Parcels within 550 m of a saved Airbnb center']=nearbyLayer;
  const loadedTiles=new Map();
  let manifest=null;
- const parcelPopup=feature=>'<h3>Parcel details</h3><p>Within 550 m of at least one saved Airbnb map center. Proximity alone does not identify the listing.</p><dl>'+Object.entries(feature.properties||{}).map(([k,v])=>'<dt><b>'+esc(k)+'</b></dt><dd'+(/^owner\d*$/i.test(k)?' data-parcel-owner="1"':'')+'>'+esc(v==null?'Not recorded':typeof v==='object'?JSON.stringify(v):v)+'</dd>').join('')+'</dl>';
+ const parcelPopup=feature=>'<h3>'+esc(feature.properties?.PropAddress_Full||'Parcel details')+'</h3><p>Proximity alone does not identify a listing.</p>';
  let nearbyGeneration=0;
  async function refreshNearby(){
   const generation=++nearbyGeneration;
@@ -685,8 +685,7 @@ async function renderMap(listings,permitMatches={}){
   }}
   L.geoJSON({type:'FeatureCollection',features:visible},{pane:'licensed-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
    const associated=licensesByParcel.get(normalizeParcelPin(f.properties?.PIN));
-   if(associated?.length)appendLicensedDetails(l,f.properties.PIN,associated,parcelPopup(f)+'<h4>License records</h4>'+registryInfo(associated));
-   else l.bindPopup(parcelPopup(f),{...popupOptions(),parcelPin:normalizeParcelPin(f.properties?.PIN)});
+   appendLicensedDetails(l,f.properties.PIN,associated||[],parcelPopup(f),f.properties);
    const number=parcelHouseNumber(f.properties?.PropAddress_Full);
    if(map.getZoom()>=18&&number&&(!associated?.length||!map.hasLayer(licensedParcels)))l.bindTooltip(esc(number),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
    l.on('popupopen',event=>{
@@ -857,7 +856,7 @@ async function renderMap(listings,permitMatches={}){
     if(entry?.[10]){
      const tileResponse=await fetch('nearby_parcels/'+entry[10]);if(!tileResponse.ok)throw Error('Parcel data unavailable');
      const tile=await tileResponse.json(),feature=tile.features.find(f=>normalizeParcelPin(f.properties?.PIN)===requestedParcel);
-     if(feature){const layer=L.geoJSON(feature,{pane:'licensed-parcels',renderer:parcelRenderer,style:{color:'#6c5592',weight:2,fillOpacity:.15}}).addTo(map);target=layer.getLayers()[0];target.bindPopup(parcelPopup(feature),{...popupOptions(),parcelPin:requestedParcel});map.setView(target.getBounds().getCenter(),Math.max(17,map.getZoom()),{animate:false});target.openPopup()}
+     if(feature){const layer=L.geoJSON(feature,{pane:'licensed-parcels',renderer:parcelRenderer,style:{color:'#6c5592',weight:2,fillOpacity:.15}}).addTo(map);target=layer.getLayers()[0];appendLicensedDetails(target,requestedParcel,licensesByParcel.get(requestedParcel)||[],parcelPopup(feature),feature.properties);map.setView(target.getBounds().getCenter(),Math.max(17,map.getZoom()),{animate:false});target.openPopup()}
     }
    }catch(error){console.error('Shared parcel unavailable',error)}
   }
