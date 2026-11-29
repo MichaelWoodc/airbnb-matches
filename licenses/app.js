@@ -79,19 +79,25 @@ async function main(){const response=await fetch('license_audit.json'),data=awai
    !row.matched_permits&&!row.licensed_exact_unit&&!row.licensed_parcel_association&&(pin||address)&&
    !(pin&&activePins.has(jurisdiction+'|'+pin))&&!(address&&activeAddresses.has(jurisdiction+'|'+address)));
  }
+ let roomDetails={};
+ try{const response=await fetch('candidate_data/listing_details.json?v=truenas-missing-details-1');if(response.ok)roomDetails=await response.json()}catch{}
+ for(const row of data.records){const detail=roomDetails[String(row.airbnb)]||{};
+  row.host_name=row.host_name||detail.host;row.bedrooms=row.bedrooms??detail.bedrooms;row.bathrooms=row.bathrooms??detail.bathrooms;
+  row.advertised_capacity=row.advertised_capacity??detail.occupancy;row.listing_title=row.listing_title||detail.title;
+ }
  const selected=document.body.dataset.category||'all';let records=data.records.filter(r=>selected==='all'||(r.category===selected&&!(selected==='license_not_shown'&&r.license_display==='shown'))||(selected==='license_not_shown'&&r.category==='review'&&missingNumberWithPermit(r)));document.getElementById('summary').textContent=`${records.length} user-confirmed listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
 const links=r=>`<a href="${escHtml(r.airbnb_url)}" target="_blank" rel="noopener">Airbnb listing</a> · <a href="${escHtml(r.realtor_url)}" target="_blank" rel="noopener">${escHtml(r.property_label==='Google Maps'?'Google Maps address search':(r.property_label||'Realtor')+' listing')}</a>${(r.additional_property_links||[]).map(x=>` · <a href="${escHtml(x.url)}" target="_blank" rel="noopener">${escHtml(x.label)} listing</a>`).join('')}`;
 function render(){const query=searchQuery(document.getElementById('search')?.value||''),rows=records.filter(r=>normalizeSearch([r.airbnb,r.address,r.jurisdiction,r.host_name,r.listing_title,r.airbnb_url].join(' ')).includes(query));document.getElementById('rows').innerHTML=rows.map(r=>`<tr data-airbnb="${escHtml(r.airbnb)}"><td><a href="${escHtml(r.airbnb_url)}">${esc(r.airbnb)}</a><br>${esc(r.address)} ${esc(r.unit)}<br>${esc(r.address_label||(r.address_only?'User-corrected address':r.conflicting_property_matches?'Conflicting verified address matches':'Photo-verified address'))}</td><td>${esc(listingStatus(r))}<br>${esc(r.jurisdiction)}</td><td>${esc(r.matched_permits||'No active record matched')}<br>${esc(r.source_status)}</td><td>${esc(r.license_display)}<br>${esc(r.displayed_numbers)}</td><td>${links(r)}<br>${esc(r.classification_note)}${r.rental_term_note?'<br>'+esc(r.rental_term_note):''}</td></tr>`).join('');if(window.applyMapIssueTableFilter)window.applyMapIssueTableFilter()}
 render();if(document.getElementById('search'))document.getElementById('search').oninput=render;
 if(document.getElementById('map')){
- const rejected=await renderMap(records,permitMatches);
+ const rejected=await renderMap(records,permitMatches,roomDetails);
  records=records.filter(row=>!rejected.has(row));
  document.getElementById('summary').textContent=`${records.length} listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
  render();
 }
 }
 
-async function renderMap(listings,permitMatches={}){
+async function renderMap(listings,permitMatches={},roomDetails={}){
  const map=L.map('map',{preferCanvas:true,zoomControl:false}).setView([32.03,-81.1],11);
  const urlParams=new URLSearchParams(location.search);
  L.control.zoom({position:'topright'}).addTo(map);
@@ -232,11 +238,10 @@ async function renderMap(listings,permitMatches={}){
  try{const response=await fetch('candidate_data/zero_radius_near_licensed_10m.json?v=renewals-2026-1');if(response.ok)zeroRadiusNear10=(await response.json()).listings}catch{}
  let privacyLicenseCoverage=null;
  try{const response=await fetch('candidate_data/privacy_radius_license_coverage.json?v=renewals-2026-1');if(response.ok){const data=await response.json();privacyLicenseCoverage={assessed:new Set(data.assessed),covered:new Set(data.covered)}}}catch{}
- let roomDetails={};
- try{const response=await fetch('candidate_data/listing_details.json?v=rooms-20261128');if(response.ok)roomDetails=await response.json()}catch{}
  for(const [aid,detail] of Object.entries(roomDetails))if(scrapes[aid]){
   scrapes[aid]={...scrapes[aid],host_name:detail.host||scrapes[aid].host_name,
-   bedrooms:detail.bedrooms??scrapes[aid].bedrooms,bathrooms:detail.bathrooms??scrapes[aid].bathrooms};
+   bedrooms:detail.bedrooms??scrapes[aid].bedrooms,bathrooms:detail.bathrooms??scrapes[aid].bathrooms,
+   occupancy:scrapes[aid].occupancy??detail.occupancy,title:scrapes[aid].title||detail.title};
  }
  const propertyPoint=row=>row.latitude!==''&&row.longitude!==''&&
   row.latitude!=null&&row.longitude!=null&&[Number(row.latitude),Number(row.longitude)].every(Number.isFinite)
@@ -252,8 +257,10 @@ async function renderMap(listings,permitMatches={}){
  listings=listings.filter(row=>!rejected.has(row))
   .map(row=>({...row,removed_reason:scrapes[row.airbnb]?.removed_reason,
    privacy_radius_meters:scrapes[row.airbnb]?.radius_meters,
-   host_name:scrapes[row.airbnb]?.host_name||row.host_name,
-   bedrooms:scrapes[row.airbnb]?.bedrooms??row.bedrooms,bathrooms:scrapes[row.airbnb]?.bathrooms??row.bathrooms,
+   host_name:scrapes[row.airbnb]?.host_name||roomDetails[row.airbnb]?.host||row.host_name,
+   bedrooms:scrapes[row.airbnb]?.bedrooms??roomDetails[row.airbnb]?.bedrooms??row.bedrooms,bathrooms:scrapes[row.airbnb]?.bathrooms??roomDetails[row.airbnb]?.bathrooms??row.bathrooms,
+   advertised_capacity:row.advertised_capacity??scrapes[row.airbnb]?.occupancy??roomDetails[row.airbnb]?.occupancy,
+   listing_title:row.listing_title||scrapes[row.airbnb]?.title||roomDetails[row.airbnb]?.title,
    host_profile_url:scrapes[row.airbnb]?.host_profile_url,host_details:scrapes[row.airbnb]?.host_details}));
  const geometryLayer=L.layerGroup().addTo(map);
  const scrapeLayer=L.layerGroup();

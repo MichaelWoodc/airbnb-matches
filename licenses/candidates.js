@@ -37,7 +37,7 @@ window.CandidateFinder=(()=>{
  async function render(container,aid,record,registry,jurisdiction){
   container.textContent='Loading nearby property candidates…';
   try{
-   const [manifest,details,nick]=await Promise.all([get('nearby_parcels/manifest.json'),get(base+'listing_details.json?v=rooms-20261128'),get(base+'nicknames.json')]);
+   const [manifest,details,nick]=await Promise.all([get('nearby_parcels/manifest.json'),get(base+'listing_details.json?v=truenas-missing-details-1'),get(base+'nicknames.json')]);
    const lat=record.center[0],lon=record.center[1],dlat=550/110574,dlon=550/(111320*Math.cos(lat*Math.PI/180)),wanted=[];
    for(let x=Math.floor((lon-dlon)*50);x<=Math.floor((lon+dlon)*50);x++)for(let y=Math.floor((lat-dlat)*50);y<=Math.floor((lat+dlat)*50);y++){
     const file=manifest.tiles[`${x},${y}`];if(file){if(!tileCache.has(file))tileCache.set(file,get('nearby_parcels/'+file).catch(error=>{tileCache.delete(file);throw error}));wanted.push(tileCache.get(file))}
