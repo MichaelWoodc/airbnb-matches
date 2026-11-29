@@ -356,7 +356,13 @@
     "discovered_unix": 1795994039.386852,
     "correspondence": [],
     "photos": [],
-    "verification_note": "Property association confirmed by user."
+    "verification_note": "Property association confirmed by user.",
+    "additional_property_links": [
+      {
+        "label": "Zillow",
+        "url": "https://www.zillow.com/homedetails/109-Marian-Cir-Savannah-GA-31406/14140100_zpid/"
+      }
+    ]
   },
   {
     "key": "user-confirmed-1602163090158746442",
@@ -399,6 +405,21 @@
     "score": null,
     "inliers": null,
     "discovered_unix": 1795995019.7164261,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-45398819",
+    "airbnb": "45398819",
+    "address": "7339 Leghorn St, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/45398819",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/7339-Leghorn-St_Savannah_GA_31406_M67522-22336",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795995271.322649,
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
