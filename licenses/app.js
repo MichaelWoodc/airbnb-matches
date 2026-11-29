@@ -512,17 +512,62 @@ async function renderMap(listings,permitMatches={}){
  overlays['Savannah outside the STVR overlay']=L.layerGroup([zoningFill,zoningOutline]).addTo(map);
  map.createPane('licensed-parcels');
  map.getPane('licensed-parcels').style.zIndex=370;
+ const normalizeParcelPin=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ const licensesByParcel=new Map();
+ for(const feature of parcels.features||[]){const id=normalizeParcelPin(feature.properties?.pin);if(id)licensesByParcel.set(id,(feature.properties.license_source_ids||[]).map(id=>registryById.get(id)).filter(Boolean))}
+ let parcelDetailsIndex;
+ const parcelDetailCache=new Map();
+ async function licensedParcelDetails(pinValue){
+  const id=normalizeParcelPin(pinValue);if(!id)return null;
+  if(!parcelDetailCache.has(id))parcelDetailCache.set(id,(async()=>{
+   const bucket=[...id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%64;
+   const [properties,index]=await Promise.all([
+    fetch('candidate_data/properties-'+String(bucket).padStart(2,'0')+'.json').then(r=>r.ok?r.json():{}),
+    parcelDetailsIndex||(parcelDetailsIndex=fetch('candidate_data/parcel_search_index.json?v=2').then(r=>{if(!r.ok)throw Error('Parcel index unavailable');return r.json()}).catch(()=>[]))
+   ]);
+   const entry=index.find(row=>normalizeParcelPin(row[2])===id);let digest=null;
+   if(entry?.[10]){const response=await fetch('nearby_parcels/'+entry[10]);if(response.ok){const tile=await response.json();digest=tile.features.find(f=>normalizeParcelPin(f.properties?.PIN)===id)?.properties||null}}
+   return {data:properties[id]||{},digest};
+  })().catch(error=>{parcelDetailCache.delete(id);throw error}));
+  return parcelDetailCache.get(id);
+ }
+ function appendLicensedDetails(layer,pinValue,records,initial){
+  const rawRecords=records.map(row=>'<dl>'+Object.entries(row).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('')+'</dl>').join('');
+  layer.bindPopup(initial+(rawRecords?'<details><summary>All saved license record fields</summary>'+rawRecords+'</details>':'')+'<div class="licensed-parcel-extra">Loading property details…</div>',popupOptions());
+  layer.on('popupopen',event=>{
+   const popup=event.popup,node=popup.getElement()?.querySelector('.licensed-parcel-extra');if(!node)return;
+   licensedParcelDetails(pinValue).then(result=>{
+    if(!node.isConnected)return;
+    const details=result?.data||{},digest=result?.digest,assessor=details.assessor||{},realtor=details.realtor||[];
+    const fields=(object)=>Object.entries(object||{}).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('');
+    node.innerHTML=(digest?'<h4>Parcel details</h4><dl>'+fields(digest)+'</dl>':'')+(Object.keys(assessor).length?'<h4>Assessor details</h4><dl>'+fields(assessor)+'</dl>':'')+(realtor.length?'<h4>Realtor records</h4>'+realtor.map(r=>'<dl>'+fields(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='url')))+'</dl>'+(/^https:\/\/www\.realtor\.com\//i.test(r.url||'')?link(r.url,'Realtor listing'):'')).join(''):'')+(!digest&&!Object.keys(assessor).length&&!realtor.length?'<p>No additional property details are available in the saved data.</p>':'');
+    if(popup.isOpen())popup.update();
+   }).catch(()=>{if(node.isConnected)node.textContent='Property details could not be loaded.'});
+  });
+ }
  const parcelRenderer=L.canvas({pane:'licensed-parcels'});
  const licensedParcels=L.geoJSON(parcels,{pane:'licensed-parcels',renderer:parcelRenderer,
   style:{color:'#08713b',weight:1.4,opacity:.85,fillColor:'#28a856',fillOpacity:.3},
   onEachFeature:(feature,layer)=>{
    const records=feature.properties.license_source_ids.map(id=>registryById.get(id)).filter(Boolean);
    const addresses=[...new Set(records.map(row=>row.normalized_address))];
-   layer.bindPopup('<h3>'+esc(addresses.join(' / ')||'Licensed parcel')+'</h3><p>SAGIS parcel '+esc(feature.properties.pin)+
-    '</p>'+registryInfo(records),popupOptions());
+   appendLicensedDetails(layer,feature.properties.pin,records,'<h3>'+esc(addresses.join(' / ')||'Licensed parcel')+'</h3><p>SAGIS parcel '+esc(feature.properties.pin)+
+    '</p>'+registryInfo(records));
   }}).addTo(map);
  overlays['Licensed parcels (green fill)']=licensedParcels;
  const licensedParcelLayers=[];licensedParcels.eachLayer(layer=>licensedParcelLayers.push(layer));
+ function refreshLicensedLabels(){
+  const show=map.getZoom()>=18&&map.hasLayer(licensedParcels),bounds=map.getBounds();
+  for(const layer of licensedParcelLayers){
+   const visible=show&&licensedParcels.hasLayer(layer)&&bounds.intersects(layer.getBounds());
+   if(!visible){if(layer.getTooltip())layer.unbindTooltip();continue}
+   if(!layer.getTooltip()){
+    const address=(licensesByParcel.get(normalizeParcelPin(layer.feature.properties.pin))||[]).map(r=>r.normalized_address).find(Boolean);
+    if(address)layer.bindTooltip(esc(address),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
+   }
+  }
+ }
+ map.on('moveend zoomend overlayadd overlayremove',refreshLicensedLabels);refreshLicensedLabels();
  // Load only tiles visible at street-level zoom; the digest fields remain intact.
  const nearbyPane=map.createPane('nearby-parcels');
  nearbyPane.style.zIndex=375;
@@ -563,7 +608,11 @@ async function renderMap(listings,permitMatches={}){
    if(seen.has(id))continue;seen.add(id);const parcelPin=String(feature.properties?.PIN||'').replace(/[^a-z0-9]/gi,'').toUpperCase();if((searchParcelPins===null||searchParcelPins.has(parcelPin))&&inView(feature.geometry))visible.push(feature);
   }}
   L.geoJSON({type:'FeatureCollection',features:visible},{pane:'nearby-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
-   l.bindPopup(parcelPopup(f),popupOptions());l.on('popupopen',event=>{
+   const associated=licensesByParcel.get(normalizeParcelPin(f.properties?.PIN));
+   if(associated?.length)appendLicensedDetails(l,f.properties.PIN,associated,parcelPopup(f)+'<h4>License records</h4>'+registryInfo(associated));
+   else l.bindPopup(parcelPopup(f),popupOptions());
+   if(map.getZoom()>=18&&f.properties?.PropAddress_Full&&(!associated?.length||!map.hasLayer(licensedParcels)))l.bindTooltip(esc(f.properties.PropAddress_Full),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
+   l.on('popupopen',event=>{
     if(!selectedHost||!window.CandidateFinder)return;
     for(const node of event.popup.getElement().querySelectorAll('[data-parcel-owner]')){
      const original=node.textContent;window.CandidateFinder.highlightOwnerName(original,selectedHost).then(html=>{if(event.popup.isOpen()&&node.isConnected)node.innerHTML=html}).catch(()=>{});
