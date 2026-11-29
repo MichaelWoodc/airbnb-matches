@@ -170,7 +170,7 @@ async function renderMap(listings,permitMatches={}){
    const neighbors=markers.filter(other=>other!==entry&&map.hasLayer(other.layer)&&other.layer.hasLayer(other.marker)&&
     center.distanceTo(map.latLngToLayerPoint(other.marker.getLatLng()))<=radius+other.radius);
    const nearby=neighbors.map(other=>'<details><summary>'+esc(other.content.title)+'</summary>'+other.content.html+'</details>').join('');
-   L.popup(popupOptions()).setLatLng(marker.getLatLng())
+   L.popup({...popupOptions(),listingId:row.airbnb?String(row.airbnb):null}).setLatLng(marker.getLatLng())
     .setContent(content.html+(nearby?'<hr><h4>Other markers here</h4>'+nearby:'')).openOn(map);
   });
   return marker;
@@ -220,6 +220,23 @@ async function renderMap(listings,permitMatches={}){
  const privacyPane=map.createPane('privacy-circles');
  privacyPane.style.zIndex=405;privacyPane.style.opacity='.3';privacyPane.style.pointerEvents='none';
  const privacyRenderer=L.canvas({padding:.25,pane:'privacy-circles'});
+ const selectedPrivacyPane=map.createPane('selected-privacy-circle');
+ selectedPrivacyPane.style.zIndex=410;selectedPrivacyPane.style.pointerEvents='none';
+ const selectedPrivacyRenderer=L.canvas({padding:.25,pane:'selected-privacy-circle'});
+ let selectedPrivacyCircle=null;
+ function clearSelectedPrivacy(){
+  if(selectedPrivacyCircle){map.removeLayer(selectedPrivacyCircle);selectedPrivacyCircle=null}
+  privacyPane.style.visibility='';
+ }
+ map.on('popupopen',({popup})=>{
+  clearSelectedPrivacy();
+  const aid=popup.options.listingId;if(!aid)return;
+  const record=scrapes[String(aid)];if(!record?.center)return;
+  privacyPane.style.visibility='hidden';
+  if(Number.isFinite(record.radius_meters)&&record.radius_meters>0&&!record.removed_reason)
+   selectedPrivacyCircle=L.circle(record.center,{radius:record.radius_meters,color:centerColor,weight:2,opacity:.9,fillOpacity:.08,interactive:false,pane:'selected-privacy-circle',renderer:selectedPrivacyRenderer}).addTo(map);
+ });
+ map.on('popupclose',clearSelectedPrivacy);
  const centerPane=map.createPane('airbnb-centers');
  centerPane.style.zIndex=625;
  const centerIcon=L.divIcon({className:'airbnb-center-marker',iconSize:[14,14],iconAnchor:[7,7],
@@ -256,7 +273,7 @@ async function renderMap(listings,permitMatches={}){
    else {
     const content=document.createElement('div');
     content.innerHTML=html+(property?'':'<div class="nearby-candidates">Loading nearby property candidates…</div>');
-    const popup=L.popup(popupOptions()).setLatLng(center).setContent(content).openOn(map);
+    const popup=L.popup({...popupOptions(),listingId:String(aid)}).setLatLng(center).setContent(content).openOn(map);
     const target=content.querySelector('.nearby-candidates');
     if(target)target.addEventListener('candidate-results-updated',()=>{if(popup.isOpen())popup.update()});
     if(target&&window.CandidateFinder)window.CandidateFinder.render(target,aid,record,registry,listingJurisdictions[aid]?.jurisdiction).catch(()=>{target.textContent='Property candidates could not be loaded. Close and reopen the listing to retry.'}).finally(()=>{if(popup.isOpen())popup.update()});

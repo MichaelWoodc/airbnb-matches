@@ -282,5 +282,20 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1737117699719954752",
+    "airbnb": "1737117699719954752",
+    "address": "28 Norwood Ct, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1737117699719954752",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/M6695093646",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795986855.6931608,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]
