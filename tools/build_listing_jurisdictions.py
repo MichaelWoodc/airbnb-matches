@@ -9,6 +9,9 @@ root=Path(__file__).resolve().parents[1]/'licenses'
 sources=json.loads((root/'map_sources.json').read_text(encoding='utf8'))
 scrapes=sources['airbnb_scrapes']['listings']
 audit=json.loads((root/'license_audit.json').read_text(encoding='utf8'))['records']
+manual=root/'manual_license_audit.json'
+if manual.exists():
+    audit.extend(json.loads(manual.read_text(encoding='utf8')))
 registry=json.loads((root/'registry/licensed_locations.json').read_text(encoding='utf8'))['records']
 permits={r['source_id']:r for r in registry}
 boundaries=[(f['properties']['NAME'],prep(shape(f['geometry']))) for f in json.loads((root/'municipalities.geojson').read_text(encoding='utf8'))['features']]
