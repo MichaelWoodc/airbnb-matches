@@ -327,5 +327,20 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-651554671571141680",
+    "airbnb": "651554671571141680",
+    "address": "2218 Cinder Landing Ct, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/651554671571141680",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/M6656635193",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795993018.5543134,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]

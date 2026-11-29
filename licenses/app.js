@@ -5,7 +5,7 @@ const labels={license_not_shown:'License number not detected in listing',unlicen
 const midTermLabel='Mid-term rental · conditional STVR exemption';
 const midTermColor='#7939a8';
 const missingNumberWithPermit=r=>!r.conflicting_property_matches&&r.license_display==='not_shown_in_saved_text'&&Boolean(r.matched_permits);
-const listingStatus=r=>r.rental_term_note?midTermLabel:r.category==='license_not_shown'&&r.license_display==='shown'?'License number detected · registry match unresolved':(r.category==='license_not_shown'||(r.category==='review'&&missingNumberWithPermit(r)))?labels.license_not_shown:r.license_marker_status||labels[r.category];
+const listingStatus=r=>(r.no_license_warning?'⚠️ No active license record found at verified address · ':'')+(r.rental_term_note?midTermLabel:r.category==='license_not_shown'&&r.license_display==='shown'?'License number detected · registry match unresolved':(r.category==='license_not_shown'||(r.category==='review'&&missingNumberWithPermit(r)))?labels.license_not_shown:r.license_marker_status||labels[r.category]);
 const privacyRadiusText=radius=>!Number.isFinite(radius)?'Unavailable':
  radius===0?'0 m (Airbnb marks this location as exact)':radius+' m';
 const privacyRadiusField=radius=>'<b>Airbnb privacy radius:</b> '+esc(privacyRadiusText(radius));
@@ -64,6 +64,20 @@ async function main(){const response=await fetch('license_audit.json'),data=awai
  for(const row of data.records){const actual=propertyJurisdiction(row,boundaries.features);if(!actual)continue;
   if(actual!==row.jurisdiction){row.jurisdiction=actual;row.agency='';row.category='review';row.matched_permits='';row.numeric_license_matches='';row.licensed_exact_unit=false;row.licensed_parcel_association=false;row.legal_limit='';row.advertised_over_capacity=null;row.combined_license_capacity=null;row.capacity_permits=[];row.classification_note='Property jurisdiction corrected from the real property coordinates; license coverage needs review.'}
   row.jurisdiction_basis='Real property coordinates and SAGIS municipal boundaries';
+ }
+ const registryResponse=await fetch('registry/licensed_locations.json');if(!registryResponse.ok)throw Error('License registry unavailable');
+ const registryRecords=(await registryResponse.json()).records,normalizePin=value=>String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ const activePins=new Set(),activeAddresses=new Set();
+ for(const license of registryRecords)if(['licensed','source_listed'].includes(license.license_state)){
+  const jurisdiction=String(license.jurisdiction||'').toUpperCase(),pin=normalizePin(license.sagis_pin||license.parcel_pin);
+  if(pin)activePins.add(jurisdiction+'|'+pin);
+  if(license.normalized_address)activeAddresses.add(jurisdiction+'|'+normalizeSearch(license.normalized_address));
+ }
+ for(const row of data.records){
+  const jurisdiction=String(row.jurisdiction||'').toUpperCase(),pin=normalizePin(row.assessor_pin),address=normalizeSearch(row.normalized_address);
+  row.no_license_warning=Boolean(row.coordinate_basis&&!row.conflicting_property_matches&&row.category!=='outside_scope'&&jurisdiction&&jurisdiction!=='UNKNOWN'&&
+   !row.matched_permits&&!row.licensed_exact_unit&&!row.licensed_parcel_association&&(pin||address)&&
+   !(pin&&activePins.has(jurisdiction+'|'+pin))&&!(address&&activeAddresses.has(jurisdiction+'|'+address)));
  }
  const selected=document.body.dataset.category||'all';let records=data.records.filter(r=>selected==='all'||(r.category===selected&&!(selected==='license_not_shown'&&r.license_display==='shown'))||(selected==='license_not_shown'&&r.category==='review'&&missingNumberWithPermit(r)));document.getElementById('summary').textContent=`${records.length} user-confirmed listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
 const links=r=>`<a href="${escHtml(r.airbnb_url)}" target="_blank" rel="noopener">Airbnb listing</a> · <a href="${escHtml(r.realtor_url)}" target="_blank" rel="noopener">${escHtml(r.property_label==='Google Maps'?'Google Maps address search':(r.property_label||'Realtor')+' listing')}</a>${(r.additional_property_links||[]).map(x=>` · <a href="${escHtml(x.url)}" target="_blank" rel="noopener">${escHtml(x.label)} listing</a>`).join('')}`;
@@ -174,7 +188,7 @@ async function renderMap(listings,permitMatches={}){
   if(row.latitude==null||row.longitude==null||row.latitude===''||row.longitude==='')return;
   const coords=[Number(row.latitude),Number(row.longitude)];
   if(!coords.every(Number.isFinite))return;
-  const removed=Boolean(row.removed_on||row.removed_reason),reported=Boolean(row.reported_on);
+  const removed=Boolean(row.removed_on||row.removed_reason),reported=Boolean(row.reported_on),warning=Boolean(row.no_license_warning);
   const over=Number(row.advertised_over_capacity)||0;
   const iconShape=over>0
    ?`<circle cx="11" cy="11" r="9" fill="#c81724" stroke="#8d111b" stroke-width="2"/><text x="11" y="15" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">${over}</text>`
@@ -182,10 +196,10 @@ async function renderMap(listings,permitMatches={}){
    ?`<path d="M11 2 L20 19 H2 Z" fill="${midTermColor}" stroke="${ring}" stroke-width="2"/>`
    :`<circle cx="11" cy="11" r="8" fill="${fill}" stroke="${ring}" stroke-width="2.5"/>`;
   const slash=reported?reportSlash:'';
-  const marker=(triangle||reported||removed||over>0?L.marker(coords,{title:visibleText(content.title),icon:removed&&!reported?skullIcon():L.divIcon({
+  const marker=(triangle||reported||removed||over>0||warning?L.marker(coords,{title:visibleText(content.title),icon:removed&&!reported?skullIcon():L.divIcon({
    className:removed?'removed-marker':over>0?'over-capacity-marker':reported?'reported-marker':'mid-term-marker',
    iconSize:[22,22],iconAnchor:[11,11],
-   html:renderMarker(removed?'<text x="11" y="17" text-anchor="middle" font-size="16">☠️</text>'+slash:
+   html:renderMarker(removed?'<text x="11" y="17" text-anchor="middle" font-size="16">☠️</text>'+slash:warning?'<text x="11" y="17" text-anchor="middle" font-size="18">⚠️</text>'+slash:
     over>0&&reported?'<circle cx="11" cy="11" r="9" fill="#fff" stroke="#c81724" stroke-width="2"/>'+slash+
      `<text x="11" y="15" text-anchor="middle" fill="#181818" font-size="13" font-weight="bold">${over}</text>`:
     iconShape+slash)
