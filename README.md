@@ -16,4 +16,6 @@ Listing and candidate cards display the Airbnb bedroom and bathroom counts separ
 
 User-confirmed associations can be maintained separately in `manual_matches.json` and `licenses/manual_license_audit.json`, so they remain available alongside generated snapshots. The matched-property/no-license-record filter is separate from the missing displayed-number filter. A missing record is a screening result from the available snapshot, not an agency determination.
 
+`matches.csv` combines the available gallery snapshots and user-confirmed associations. `python tools/build_matches_csv.py` refreshes the export; its `user_verified` field distinguishes confirmed pairs from candidates requiring review.
+
 `python tools/match_registry_parcels.py` audits registry addresses against the entire split parcel digest with `usaddress-scourgify`. It fills missing parcel links only for unique, jurisdiction-consistent matches, permitting a missing directional prefix when there is no conflicting direction. Existing parcel links are preserved, and `licenses/registry/address_match_audit.csv` records the audit. Listing jurisdiction is evaluated from saved real-property coordinates against the SAGIS municipal polygons; an Airbnb's approximate center is not used for this determination. A changed jurisdiction causes its old license association to be marked for review.

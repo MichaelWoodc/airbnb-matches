@@ -12,5 +12,20 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1194150967510094301-402-cardinal",
+    "airbnb": "1194150967510094301",
+    "address": "402 Cardinal Street, Pooler, GA 31322",
+    "airbnb_url": "https://www.airbnb.com/rooms/1194150967510094301",
+    "realtor_url": "https://www.booking.com/hotel/us/spacious-house-near-savannah-airport-7-beds.html",
+    "property_label": "Booking.com",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795916787.4781015,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Address and Booking.com association supplied by user."
   }
 ]
