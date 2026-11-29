@@ -28,7 +28,7 @@ confirmed={}
 for row in audit:
     center=scrapes.get(str(row['airbnb']),{});p=location(row.get('latitude'),row.get('longitude'))
     source=center.get('center');radius=center.get('radius_meters')
-    if p and not row.get('conflicting_property_matches') and (not source or not isinstance(radius,(int,float)) or meters(source,p)<=radius+50):confirmed[str(row['airbnb'])]=p
+    if p and not row.get('conflicting_property_matches') and (row.get('override_out_of_range') or not source or not isinstance(radius,(int,float)) or meters(source,p)<=radius+50):confirmed[str(row['airbnb'])]=p
 for row in sources.get('manual_locations',[]):
     p=location(row.get('latitude'),row.get('longitude'));saved=scrapes.get(str(row['airbnb']),{});center=saved.get('center');radius=saved.get('radius_meters')
     if p and (not center or not isinstance(radius,(int,float)) or meters(center,p)<=radius+50):confirmed.setdefault(str(row['airbnb']),p)
