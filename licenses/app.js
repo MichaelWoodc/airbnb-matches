@@ -552,7 +552,7 @@ async function renderMap(listings){
    const audited=auditById.get(String(row.airbnb));
    if(!audited?.matched_permits&&!audited?.licensed_exact_unit&&!audited?.licensed_parcel_association)add(row.airbnb,'unlicensed');
   }
-  const checks=[...issueBox.querySelectorAll('.issue-options input[type=checkbox]')],jurisdictionChecks=[...issueBox.querySelectorAll('.jurisdiction-options input[type=checkbox]')],unmatched=document.getElementById('only-unmatched'),button=document.getElementById('issue-toggle'),message=document.getElementById('issue-filter-count');
+  const checks=[...issueBox.querySelectorAll('.issue-options input[type=checkbox]')],jurisdictionChecks=[...issueBox.querySelectorAll('.jurisdiction-options input[type=checkbox]')],unmatched=document.getElementById('only-unmatched'),zeroRadius=document.getElementById('only-zero-radius'),button=document.getElementById('issue-toggle'),message=document.getElementById('issue-filter-count');
   for(const checkbox of checks){const n=[...tags.values()].filter(t=>t.has(checkbox.value)).length;document.getElementById('issue-count-'+checkbox.value).textContent=n.toLocaleString()}
   const saved=window.mapFilterMemory?.read(),issueValues=new Set(checks.map(x=>x.value)),jurisdictionValues=new Set(jurisdictionChecks.map(x=>x.value));
   const allListingIds=new Set([...Object.keys(scrapes),...sources.county_likely_unlicensed.map(row=>String(row.airbnb)),...sources.manual_locations.map(row=>String(row.airbnb)),...listings.map(row=>String(row.airbnb))]);
@@ -560,15 +560,16 @@ async function renderMap(listings){
    for(const checkbox of checks)checkbox.checked=saved.issues.includes(checkbox.value);
    for(const checkbox of jurisdictionChecks)checkbox.checked=saved.jurisdictions.includes(checkbox.value);
    unmatched.checked=saved.unmatched===true;
+   zeroRadius.checked=saved.zeroRadius===true;
   }
   let active=saved?.active===true,priorLayers=new Map();
-  const saveFilters=()=>window.mapFilterMemory?.write({active,issues:checks.filter(x=>x.checked&&issueValues.has(x.value)).map(x=>x.value),jurisdictions:jurisdictionChecks.filter(x=>x.checked&&jurisdictionValues.has(x.value)).map(x=>x.value),unmatched:unmatched.checked});
+  const saveFilters=()=>window.mapFilterMemory?.write({active,issues:checks.filter(x=>x.checked&&issueValues.has(x.value)).map(x=>x.value),jurisdictions:jurisdictionChecks.filter(x=>x.checked&&jurisdictionValues.has(x.value)).map(x=>x.value),unmatched:unmatched.checked,zeroRadius:zeroRadius.checked});
   window.addEventListener('map-memory-consent-changed',saveFilters);
   function applyIssues(){
    const selected=new Set(checks.filter(x=>x.checked).map(x=>x.value));
    const areas=new Set(jurisdictionChecks.filter(x=>x.checked).map(x=>x.value));
-   const restricted=active||unmatched.checked||jurisdictionChecks.some(x=>!x.checked);
-   const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&(!unmatched.checked||!place.matched)};
+   const restricted=active||unmatched.checked||zeroRadius.checked||jurisdictionChecks.some(x=>!x.checked);
+   const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)};
    if(restricted){
     for(const entry of issueLayers)if(entry.ids.some(matches)&&!priorLayers.has(entry.owner)){
      priorLayers.set(entry.owner,map.hasLayer(entry.owner));if(!map.hasLayer(entry.owner))map.addLayer(entry.owner);
@@ -585,8 +586,8 @@ async function renderMap(listings){
    map.closePopup();
   }
   button.onclick=()=>{active=!active;applyIssues()};checks.forEach(checkbox=>checkbox.onchange=()=>{if(active)applyIssues();else saveFilters()});
-  [...jurisdictionChecks,unmatched].forEach(checkbox=>checkbox.onchange=applyIssues);
-  if(active||unmatched.checked||jurisdictionChecks.some(x=>!x.checked))applyIssues();
+  [...jurisdictionChecks,unmatched,zeroRadius].forEach(checkbox=>checkbox.onchange=applyIssues);
+  if(active||unmatched.checked||zeroRadius.checked||jurisdictionChecks.some(x=>!x.checked))applyIssues();
  }
  if(requestedPin&&map.hasLayer(requestedPin)&&!(restoredView&&performance.getEntriesByType('navigation')[0]?.type==='reload')){map.setView(requestedPin.getLatLng(),17,{animate:false});requestedPin.fire('click')}
  return rejected;
