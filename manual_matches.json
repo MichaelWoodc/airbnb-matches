@@ -297,5 +297,20 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-587633562795200453",
+    "airbnb": "587633562795200453",
+    "address": "7416 Hemlock Ave, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/587633562795200453",
+    "realtor_url": "https://giggster.com/listing/enchanting-and-lush-backyard",
+    "property_label": "Giggster",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795987146.4902692,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]
