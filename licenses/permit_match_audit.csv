@@ -1,0 +1,855 @@
+﻿airbnb_id,displayed,normalized,scope,matched_source_ids,status,reason,parcel_pin,distance_to_parcel_m,outside_saved_radius
+13416670,STR2021-00204,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+52837945,SVR-02328,SVR-02328,listing_or_unspecified,c40a69c8e6e013583974,linked,Permit number matches a unique saved registry parcel,2003261003,32.8,False
+1074018054839976789,SVR 02733,SVR-02733,listing_or_unspecified,898c718a5372cd6a961f,linked,Permit number matches a unique saved registry parcel,2001533004,3.9,False
+985375822663552941,SVR-02752,SVR-02752,listing_or_unspecified,5ac9d44f0e59d94456d6,linked,Permit number matches a unique saved registry parcel,2003307005,0.0,False
+565311972787013292,SVR-02393,SVR-02393,listing_or_unspecified,8aea9ab8fc7e4de6f55e,linked,Permit number matches a unique saved registry parcel,2000457003,48.3,False
+1191278127505459484,STR-024858,STR-024858,listing_or_unspecified,dbdf983c947794ff8afd,linked,Permit number matches a unique saved registry parcel,10115D03002,82.6,False
+1009469686678735726,SVR-02810,SVR-02810,listing_or_unspecified,b6e4a150f1a8b18a0b70,linked,Permit number matches a unique saved registry parcel,2001418012,0.0,False
+819252761111661204,SVR-02968,SVR-02968,listing_or_unspecified,11b2ddfb38661ecbcde6,linked,Permit number matches a unique saved registry parcel,2004526007,58.0,True
+1564507872432765921,SVR-03176,SVR-03176,listing_or_unspecified,fe875845e3637bfb3563,linked,Permit number matches a unique saved registry parcel,2003302005,84.7,False
+1386218004412866351,SVR-02048,SVR-02048,listing_or_unspecified,15f0ebc0a4354e441299,linked,Permit number matches a unique saved registry parcel,2001616011,82.9,False
+810874743615450943,STR2026-00272,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1105795478383155768,SVR-01605,SVR-01605,listing_or_unspecified,8cca7ece8437d542fd3a,linked,Permit number matches a unique saved registry parcel,2004422011,103.7,False
+564556726842265439,SVR 02704,SVR-02704,listing_or_unspecified,ab005ffeae72733da24e,linked,Permit number matches a unique saved registry parcel,2004401001,0.0,False
+1674873317546475436,STR2024-00007,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1447331076737864681,SVR-02904,SVR-02904,listing_or_unspecified,1ccc8ad96b6d1a2e50f9,linked,Permit number matches a unique saved registry parcel,2005215011,0.0,False
+1447331076737864681,SVR-02905,SVR-02905,listing_or_unspecified,782af36f07618d585ac2,linked,Permit number matches a unique saved registry parcel,2005215011,0.0,False
+691437358952335527,SVR 01661,SVR-01661,listing_or_unspecified,a2ab1bcb8bf210b828ea,linked,Permit number matches a unique saved registry parcel,2004430004,105.4,False
+19343931,STR2025-1111,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1629232689588786427,STR # 2026-0576,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+704172767414500134,STR2021-01849,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+29037617,SVR-02641,SVR-02641,listing_or_unspecified,580d2f252755c95633b2,linked,Permit number matches a unique saved registry parcel,2004529021,0.0,False
+1093047448331903805,SVR-02953,SVR-02953,listing_or_unspecified,1165c8829254e5b90025,linked,Permit number matches a unique saved registry parcel,2000443026,10.3,False
+19855961,STR2021-00420,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+20194881,SVR- 00925,SVR-00925,listing_or_unspecified,58302024ecc334f1977f,linked,Permit number matches a unique saved registry parcel,2004526019,51.5,False
+1283498846259952372,SVR-03242,SVR-03242,listing_or_unspecified,d98ba3655442634691fa,linked,Permit number matches a unique saved registry parcel,2001507007,0.0,False
+1298081213196170558,STR2026-0499,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+984260374677093760,SVR-02729,SVR-02729,listing_or_unspecified,ab7873e285d6e9596b1f,linked,Permit number matches a unique saved registry parcel,2004529010,0.0,False
+1015073607025963957,SVR-02615,SVR-02615,listing_or_unspecified,9ec39e7c7f344f289a51,review,No unique mapped primary permit parcel,,,
+1015073607025963957,SVR-02614,SVR-02614,listing_or_unspecified,992b249c3738d480579d,review,No unique mapped primary permit parcel,,,
+1015073607025963957,SVR-02616,SVR-02616,listing_or_unspecified,90e035d6ad37479609dd,review,No unique mapped primary permit parcel,,,
+848409086047669771,STR2026-0953,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+573988479004796279,SVR-01911,SVR-01911,listing_or_unspecified,784ffedefe1087623f56,linked,Permit number matches a unique saved registry parcel,2001411013,133.3,False
+1029593172743947161,STVR 2026-0316,2026-0316,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1270257849775099732,SVR-03048,SVR-03048,listing_or_unspecified,0ca3e54c10836ec19537,linked,Permit number matches a unique saved registry parcel,2001615025,1.5,False
+972496509569040867,SVR 02754,SVR-02754,listing_or_unspecified,46df714bd2eaace770cc,linked,Permit number matches a unique saved registry parcel,2000523001,0.0,False
+1167568997823133885,SVR-02996,SVR-02996,listing_or_unspecified,a6c012ebb9b0b6de36b7,linked,Permit number matches a unique saved registry parcel,2000410031,8.2,False
+38456700,SVR 02098,SVR-02098,listing_or_unspecified,8b42d6cf4f86810ecd76,linked,Permit number matches a unique saved registry parcel,2001413030,0.0,False
+1000924249105492404,SVR-03102,SVR-03102,listing_or_unspecified,599b50f6788e42043c61,linked,Permit number matches a unique saved registry parcel,2004314021,20.0,False
+48028830,STVR 2026-0341,2026-0341,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810877388523765347,STR2025-00278,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+18756974,STR2021-00419,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10267946,STR2025-1303,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1378939403529518300,SVR-03092,SVR-03092,listing_or_unspecified,d947d63ba051340231cb,linked,Permit number matches a unique saved registry parcel,2001506028,100.7,False
+1085751154082695607,SVR-02589,SVR-02589,listing_or_unspecified,375d0f1d29d20fd65fe2,linked,Permit number matches a unique saved registry parcel,2004521007,22.1,False
+1085751154082695607,SVR-02838,SVR-02838,listing_or_unspecified,5ebf28225e6a206a126a,linked,Permit number matches a unique saved registry parcel,2004521007,22.1,False
+1085751154082695607,SVR-02839,SVR-02839,listing_or_unspecified,470b0bc55c3bf34cb147,linked,Permit number matches a unique saved registry parcel,2004521007,22.1,False
+23609036,STR2025-0739,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1706569970693535816,STR-02937,STR-002937,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1706569970693535816,STR-02938,STR-002938,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+37677829,STR 25649,STR-025649,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+40865696,SVR-02063,SVR-02063,listing_or_unspecified,934b23025a79b48c8a7a,linked,Permit number matches a unique saved registry parcel,2001413031,13.0,False
+679682817025237057,STR2021-01792,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+50148939,STR2025-1110,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+899491928609165154,STR2022-00362,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+894375787770289304,SVR-02658,SVR-02658,listing_or_unspecified,5798f0cf8af49b355b57,linked,Permit number matches a unique saved registry parcel,2005217014,150.9,True
+598529688547923505,STR2026-0621,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1278991057763713945,STVR-02405,SVR-02405,listing_or_unspecified,2fa85144f75458aa3630,linked,Permit number matches a unique saved registry parcel,2004530010,0.0,False
+12607135,STR 2026-0236,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+598535632960610240,STR2021-00399,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48400317,SVR-02297,SVR-02297,listing_or_unspecified,62ad304cf9e303e22e30,linked,Permit number matches a unique saved registry parcel,2000516009,121.2,False
+947906197866376633,SVR-02615,SVR-02615,separate,9ec39e7c7f344f289a51,review,No unique mapped primary permit parcel,,,
+863769329473498693,SVR-02838,SVR-02838,listing_or_unspecified,5ebf28225e6a206a126a,linked,Permit number matches a unique saved registry parcel,2004521007,22.8,False
+1237769732648286442,SVR-03030,SVR-03030,listing_or_unspecified,e1aa6915a6ff6fdb831c,linked,Permit number matches a unique saved registry parcel,20006A01031,7.9,False
+19122531,SVR-00683,SVR-00683,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+874454273019959822,SVR-02763,SVR-02763,listing_or_unspecified,024b5629ea77ec4c7389,linked,Permit number matches a unique saved registry parcel,2001505015,22.2,False
+1492193587797970172,STVR 2026-1245,2026-1245,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+555144291313764980,STR2022-00067,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1184021883939697482,SVR-01978,SVR-01978,listing_or_unspecified,3cbd22e3ad2bd27b3a1e,linked,Permit number matches a unique saved registry parcel,2001533005,0.0,False
+813666399479411431,STVR 2026-0321,2026-0321,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+34356956,SVR-02004,SVR-02004,listing_or_unspecified,eabc0771063d1de857b2,linked,Permit number matches a unique saved registry parcel,2001411015,27.9,False
+44791148,SVR-00975,SVR-00975,listing_or_unspecified,4c479d105d87a307b84f,linked,Permit number matches a unique saved registry parcel,2000411002,55.6,True
+1386218027700011150,SVR-02553,SVR-02553,listing_or_unspecified,6971f39a5a96b241d97e,linked,Permit number matches a unique saved registry parcel,2001616011,67.5,False
+36907828,STVR 2026-0830,2026-0830,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+691150561098446704,SVR-00887,SVR-00887,listing_or_unspecified,0b7cfc85c816403ad146,linked,Permit number matches a unique saved registry parcel,2000513016,0.0,False
+19855996,STR2021-00658,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+813666440503479591,STVR 2026-0353,2026-0353,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+658700341863809444,SVR-00632,SVR-00632,listing_or_unspecified,9e9909b94a316bb6f836,linked,Permit number matches a unique saved registry parcel,2006501012,22.6,False
+565116351664675536,STR2026-1387,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+858612936052032641,STR 2026-0388,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+978268371565998122,SVR-02829,SVR-02829,listing_or_unspecified,548dca8df856b29bb125,linked,Permit number matches a unique saved registry parcel,2001615030,35.5,False
+1678277103115030785,STR # 2025,STR-002025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1338436116589219127,STR2025-0728,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+32956328,STR2025-1366,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1339971380284343828,SVR-03096,SVR-03096,listing_or_unspecified,f9c86a8adbf01079084b,linked,Permit number matches a unique saved registry parcel,2001506028,103.0,False
+839204477528549778,SVR#02710,SVR-02710,listing_or_unspecified,4090cf9b8b15f023b65b,linked,Permit number matches a unique saved registry parcel,2000605058,5.6,False
+29035389,STVR 2026-0235,2026-0235,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+49195301,STVR 2026-0431,2026-0431,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1209356900031547574,STR2025-1285,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48540229,SVR-2279,SVR-02279,listing_or_unspecified,063ef07f31bb052a7d20,linked,Permit number matches a unique saved registry parcel,2004531014,10.3,False
+26214569,SVR-01825,SVR-01825,listing_or_unspecified,40dfa0ef4f0172c13c92,linked,Permit number matches a unique saved registry parcel,2006411013,0.0,False
+605832634043566264,SVR 02491,SVR-02491,listing_or_unspecified,3a2560873a448242ee18,linked,Permit number matches a unique saved registry parcel,2005301003,33.0,False
+1513991268785829277,STR-026051-2025,STR-026051-2025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+18756983,STR2021-00411,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+620863439975877233,STR2026-1394,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+999935599390213161,STR2023-00231,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+749894325945281657,STVR#02681,SVR-02681,listing_or_unspecified,c69fce10433a8f21238b,linked,Permit number matches a unique saved registry parcel,2000457002B,1.5,False
+1184021882415725658,SVR-01979,SVR-01979,listing_or_unspecified,76091b9cff88f670db89,linked,Permit number matches a unique saved registry parcel,2001533005,0.0,False
+965235042323677854,STR2025-0729,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+45225076,SVR-02209,SVR-02209,separate,f63cc34dc81b428be6bf,review,No unique mapped primary permit parcel,,,
+28303867,STVR 2026-0312,2026-0312,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1647897942405450151,SVR-02397,SVR-02397,listing_or_unspecified,991581fd1cbb7cb69f68,linked,Permit number matches a unique saved registry parcel,2004401005,0.0,False
+810873773826037537,STR2025-01833,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1291550831492901278,STR-025111,STR-025111,listing_or_unspecified,0984e8b569eab696a50a,linked,Permit number matches a unique saved registry parcel,1023501019,127.6,False
+1345423347644762845,SVR-03079,SVR-03079,listing_or_unspecified,5514eaa1a4476dbd2915,linked,Permit number matches a unique saved registry parcel,2005323019,86.2,False
+1627619180989449750,SVR-02790,SVR-02790,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+38578130,STR2021-00421,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1774251529584186388,STR2026-1278,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+45163212,STR 2026-0364,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+907157219667670986,STVR 2025-0349,2025-0349,listing_or_unspecified,35dba738393c81f5a2d9,review,No unique mapped primary permit parcel,,,
+32067563,SVR-00899,SVR-00899,listing_or_unspecified,98f2640af8d3c33bc1b8,linked,Permit number matches a unique saved registry parcel,2001418017,95.9,False
+576036484670679767,STR2026-1118,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1635672071359171449,STR2026-96276,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+883240193491703808,SVR-02784,SVR-02784,listing_or_unspecified,ebfb0c871d9b7f3b2847,linked,Permit number matches a unique saved registry parcel,20006A01005,0.0,False
+918057792536457634,SVR #02571,SVR-02571,listing_or_unspecified,0115c6453a12b545bd11,linked,Permit number matches a unique saved registry parcel,2004402020,6.0,False
+1167639715199337901,SVR-02997,SVR-02997,listing_or_unspecified,995e9c0592f07dc182a2,linked,Permit number matches a unique saved registry parcel,2000410032,8.3,False
+851361399925580935,SVR-02728,SVR-02728,listing_or_unspecified,9b0378030b5d1684ff73,linked,Permit number matches a unique saved registry parcel,2003301020,0.0,False
+39223566,STVR #02031,SVR-02031,listing_or_unspecified,96d951d261317956d37d,linked,Permit number matches a unique saved registry parcel,2001413029,0.0,False
+1670267859082377382,STR2025-0741,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+618665346246830663,SVR-02573,SVR-02573,listing_or_unspecified,066926995cd9e1dd8bd7,linked,Permit number matches a unique saved registry parcel,2005217014,59.7,True
+53376630,SVR-02486,SVR-02486,listing_or_unspecified,35bd97a960f3be759d1e,linked,Permit number matches a unique saved registry parcel,2004530009,122.6,False
+1647908031396364754,SVR-02399,SVR-02399,listing_or_unspecified,362fb50f9674edf4287d,linked,Permit number matches a unique saved registry parcel,2004401005,0.0,False
+19855975,STR2021-00397,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1147212330322085686,SVR-01907,SVR-01907,listing_or_unspecified,6b187ebfd29586dae368,linked,Permit number matches a unique saved registry parcel,2001413025,0.0,False
+810866075794787543,STR2025-00307,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1506720574575337549,SVR-01722,SVR-01722,listing_or_unspecified,a4561313bd255996c348,linked,Permit number matches a unique saved registry parcel,2004426013,0.0,False
+1506720574575337549,SVR01722,SVR-01722,listing_or_unspecified,a4561313bd255996c348,linked,Permit number matches a unique saved registry parcel,2004426013,0.0,False
+45257924,SVR-02255,SVR-02255,listing_or_unspecified,5ba103b43c203a9f2ad7,linked,Permit number matches a unique saved registry parcel,2001411028,0.0,False
+745888920267194745,STVR #0044,SVR-00044,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1112950766403768618,SVR-02978,SVR-02978,listing_or_unspecified,d20d47f275f2c0aac0a5,linked,Permit number matches a unique saved registry parcel,2006606019,39.3,False
+1092899949775297175,STR2023-00251,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+19063904,SVR-00682,SVR-00682,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+20175273,SVR-00684,SVR-00684,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+41877193,STR2021-00654,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10431337,SVR-00032,SVR-00032,listing_or_unspecified,f34994590d670e355e3c,linked,Permit number matches a unique saved registry parcel,2001413013,369.5,False
+573341098711087927,SVR 01791,SVR-01791,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+732056941298565421,SVR-02606,SVR-02606,listing_or_unspecified,a9222f3b4de21e6cc9b7,linked,Permit number matches a unique saved registry parcel,2007422003,84.0,False
+17764007,SVR -00724,SVR-00724,listing_or_unspecified,e9b96e8d61978c3e8d23,linked,Permit number matches a unique saved registry parcel,2004302052,9.0,False
+38460513,SVR 02097,SVR-02097,listing_or_unspecified,53e84ddbe5a1aec5288d,linked,Permit number matches a unique saved registry parcel,2001413030,27.9,False
+1575709795588721156,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,77.0,False
+702208002569424726,STR2021-00456,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+13167983,SVR-00574,SVR-00574,listing_or_unspecified,1e7b68883b7b04606ef5,linked,Permit number matches a unique saved registry parcel,2001518010,0.0,False
+579844218879712032,SVR-02512,SVR-02512,listing_or_unspecified,637add01c5504682ba1a,linked,Permit number matches a unique saved registry parcel,2001615042,6.5,False
+16440442,STVR #00110,SVR-00110,listing_or_unspecified,20a662cffa340b86783a,linked,Permit number matches a unique saved registry parcel,2004417007,59.5,False
+49588001,SVR-02103,SVR-02103,listing_or_unspecified,6bfe274578f815f504a2,linked,Permit number matches a unique saved registry parcel,2004529020,139.5,False
+22494695,SVR-00443,SVR-00443,listing_or_unspecified,4082a3e3a18519133a24,linked,Permit number matches a unique saved registry parcel,2003303054,0.0,False
+22203094,SVR-00806,SVR-00806,listing_or_unspecified,a36f3d1390109dc87abb,linked,Permit number matches a unique saved registry parcel,2001411019,0.5,False
+38998507,STR2025-0735,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810868449033256763,STR2025-00285,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1287635611768191242,SVR-03189,SVR-03189,listing_or_unspecified,2bf258c6781aaaa42b67,linked,Permit number matches a unique saved registry parcel,2003241026,2.7,False
+704199369203094777,STR2025-0666,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+730411902784605095,SVR 02492,SVR-02492,listing_or_unspecified,a70b37a240f06ff381c9,linked,Permit number matches a unique saved registry parcel,2005301003,69.0,False
+19011680,SVR-02580,SVR-02580,listing_or_unspecified,aa916a74940c2b643ff7,linked,Permit number matches a unique saved registry parcel,2001614302,6.2,False
+1508094970351560436,SVR 03053,SVR-03053,listing_or_unspecified,7b32f31e7412d08a929d,linked,Permit number matches a unique saved registry parcel,2003256010,0.0,False
+1108736298348335657,SVR-02734,SVR-02734,listing_or_unspecified,8ac3e5412cf0d8da1162,linked,Permit number matches a unique saved registry parcel,2003242012,0.2,False
+1481163288332011685,SVR-02799,SVR-02799,listing_or_unspecified,555540f1c3af4a793b34,linked,Permit number matches a unique saved registry parcel,2007504004,0.0,False
+6555991,SVR-02454,SVR-02454,listing_or_unspecified,383bcd06d62eeecc8361,linked,Permit number matches a unique saved registry parcel,2001530004,1.1,False
+6555991,SVR-00172,SVR-00172,listing_or_unspecified,,linked,Permit number matches a unique saved registry parcel,2001530004,1.1,False
+620793140261297261,STR2022-00105,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+819233708835774656,SVR-02680,SVR-02680,listing_or_unspecified,4dd913bf9cb15e16ebe0,linked,Permit number matches a unique saved registry parcel,2004421020,0.0,False
+1149166716093257521,SVR-01905,SVR-01905,listing_or_unspecified,46b1e082ee6f1773ad34,linked,Permit number matches a unique saved registry parcel,2001413025,5.0,False
+845786361631038279,SVR-02589,SVR-02589,listing_or_unspecified,375d0f1d29d20fd65fe2,linked,Permit number matches a unique saved registry parcel,2004521007,22.8,False
+1427712504780025935,SVR-02905,SVR-02905,listing_or_unspecified,782af36f07618d585ac2,linked,Permit number matches a unique saved registry parcel,2005215011,0.0,False
+52634428,STVR 2026-0344,2026-0344,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10268361,STR2025-1089,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+50438130,SVR 01794,SVR-01794,listing_or_unspecified,881e3e1504e52b3d965e,linked,Permit number matches a unique saved registry parcel,2003213013,9.3,False
+1737118564229942523,STR2021-01309,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1497224739392505471,SVR-00753,SVR-00753,listing_or_unspecified,c53db9241910c149d526,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+49444568,STVR 2026-0354,2026-0354,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1325516940383642923,SVR-2277,SVR-02277,listing_or_unspecified,dc4e9e5275708bb564a5,linked,Permit number matches a unique saved registry parcel,2004531014,2.6,False
+1398055089294805923,SVR-03117,SVR-03117,listing_or_unspecified,4ae6fa3759f981debbb3,linked,Permit number matches a unique saved registry parcel,2003304036,0.5,False
+12589317,SVR-00308,SVR-00308,listing_or_unspecified,ad91513974d418402934,linked,Permit number matches a unique saved registry parcel,2003116015,5.6,False
+35803247,SVR-00090,SVR-00090,listing_or_unspecified,6dc397352f4a9767493f,linked,Permit number matches a unique saved registry parcel,2005311023,0.0,False
+48675691,SVR-02303,SVR-02303,listing_or_unspecified,03396fc28708a6a234bb,linked,Permit number matches a unique saved registry parcel,2005323021,145.8,False
+1206000181685013062,SVR-02435,SVR-02435,listing_or_unspecified,2af63b9c5d6a53a5b21e,linked,Permit number matches a unique saved registry parcel,2000309020,0.0,False
+10264194,STVR# 2026-1287,2026-1287,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+669669591193962953,SVR-00786,SVR-00786,listing_or_unspecified,3524ad813370112535e9,linked,Permit number matches a unique saved registry parcel,2001520002,94.3,False
+1304651079968232449,SVR-03060,SVR-03060,listing_or_unspecified,d416d783ca0b98119a77,linked,Permit number matches a unique saved registry parcel,2003301003,1.4,False
+1304651079968232449,SVR-03061,SVR-03061,listing_or_unspecified,79bbb5f66d550d026fd7,linked,Permit number matches a unique saved registry parcel,2003301003,1.4,False
+557178331171213569,SVR 02706,SVR-02706,listing_or_unspecified,65d8a04d24925308c8bd,linked,Permit number matches a unique saved registry parcel,2004401001,0.0,False
+1192858517857927526,STVR 2026-0323,2026-0323,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1568406203760849656,STVR #0044,SVR-00044,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+741384331462722008,SVR-02642,SVR-02642,listing_or_unspecified,9ead4a0f76682a75b241,linked,Permit number matches a unique saved registry parcel,2003309012,123.1,False
+36967625,SVR-01994,SVR-01994,listing_or_unspecified,e796d16efeff36fc16bb,linked,Permit number matches a unique saved registry parcel,2005213013,1.2,False
+21005555,SVR-03157,SVR-03157,listing_or_unspecified,995cc059e1e8fa9a278c,linked,Permit number matches a unique saved registry parcel,2000443016,9.7,False
+10268452,STR2026-0571,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+39918955,SVR-00897,SVR-00897,listing_or_unspecified,d1cbe93d918eb9ad935b,linked,Permit number matches a unique saved registry parcel,2004523008,102.3,False
+1147071899759295272,SVR-03070,SVR-03070,listing_or_unspecified,c93444eda5379940499b,linked,Permit number matches a unique saved registry parcel,2001413014,68.3,False
+19176427,STR2026-1368,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1281757494215144098,SVR-00390,SVR-00390,listing_or_unspecified,625c9fe3ba739d62fc5d,linked,Permit number matches a unique saved registry parcel,2004417012,0.0,False
+1579070749213948790,STR2026-0060,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48602516,STR2021-00897,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10265720,STR2026-1289,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1496482489409388919,SVR-03146,SVR-03146,listing_or_unspecified,4a34ee0e9fbce4c1a8ff,linked,Permit number matches a unique saved registry parcel,2000632008,28.7,False
+43449553,STR2026-0505,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+38133617,SVR-00230,SVR-00230,listing_or_unspecified,cca79906068746ba872f,linked,Permit number matches a unique saved registry parcel,2003211002,0.0,False
+41876706,STR2026-1378,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+992747380441567693,STR-025831-2025,STR-025831-2025,listing_or_unspecified,4f612363fdba31bb22dc,linked,Permit number matches a unique saved registry parcel,1036401007A,0.0,False
+846468339359263149,SVR-01931,SVR-01931,listing_or_unspecified,4cf6661b58e0cd87e978,linked,Permit number matches a unique saved registry parcel,2004507004,2.2,False
+1092174837884889727,STR2024-00030,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43925264,SVR-03014,SVR-03014,listing_or_unspecified,7c6e027d9196a83edcb4,linked,Permit number matches a unique saved registry parcel,2003303036,18.6,False
+52168043,SVR-02429,SVR-02429,listing_or_unspecified,827f040ae34a6e43c11f,linked,Permit number matches a unique saved registry parcel,2003217006,0.5,False
+697142046701180376,SVR-02622,SVR-02622,listing_or_unspecified,384b1d63b8c02497ed4a,linked,Permit number matches a unique saved registry parcel,2001409013,102.0,False
+565200809311707226,STR2025-1072,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810871484937219101,STR2021-00287,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+665896366884616466,SVR-02480,SVR-02480,listing_or_unspecified,,linked,Permit number matches a unique saved registry parcel,2005214009,45.0,False
+665896366884616466,SVR-03151,SVR-03151,listing_or_unspecified,bf2d2ceeacb43b41da9a,linked,Permit number matches a unique saved registry parcel,2005214009,45.0,False
+1593553204301487986,STVR 2026-0260,2026-0260,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+916633683073198617,SVR-03081,SVR-03081,listing_or_unspecified,f745519a6c0e5767ef49,linked,Permit number matches a unique saved registry parcel,2005306016,98.9,False
+1183997705527539572,SVR-01980,SVR-01980,listing_or_unspecified,83d0fc6e959afc67c7df,linked,Permit number matches a unique saved registry parcel,2001533005,0.0,False
+47955374,STR-22759,STR-022759,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+32068472,SVR-00992,SVR-00992,listing_or_unspecified,3637b120c781ee782e28,linked,Permit number matches a unique saved registry parcel,2003306012,71.1,False
+940599872074811500,STR2025-00185,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+639198406449105039,STR-025580-2025,STR-025580-2025,listing_or_unspecified,26ed61939216dd8a5eb9,linked,Permit number matches a unique saved registry parcel,1003906014,0.0,False
+1112379288072221499,SVR-02737,SVR-02737,listing_or_unspecified,781ab80199587f852fb3,linked,Permit number matches a unique saved registry parcel,2003242012,0.2,False
+47951598,STR-22759,STR-022759,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43387917,SVR-03267,SVR-03267,listing_or_unspecified,c2f84a20e64074b2d981,linked,Permit number matches a unique saved registry parcel,2004525001,81.6,False
+53062837,STR2026-0925,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+865281910744106683,SVR-02739,SVR-02739,listing_or_unspecified,e831630c656c37289c9d,linked,Permit number matches a unique saved registry parcel,2004516010,0.0,False
+18827948,SVR-00168,SVR-00168,listing_or_unspecified,430e85c82533b9a5066f,linked,Permit number matches a unique saved registry parcel,2005215008,0.8,False
+18827948,SVR-00557,SVR-00557,listing_or_unspecified,382bd7d78619138cc2ec,linked,Permit number matches a unique saved registry parcel,2005215008,0.8,False
+42280166,STVR-01827,SVR-01827,listing_or_unspecified,083263b724bc2ac15443,linked,Permit number matches a unique saved registry parcel,2001506018,2.8,False
+963650539601018385,SVR-02761,SVR-02761,listing_or_unspecified,97dc85e2d41281473c74,linked,Permit number matches a unique saved registry parcel,2001505015,8.4,False
+984260497864224451,SVR-02730,SVR-02730,listing_or_unspecified,9903097e98b6a61f9a02,linked,Permit number matches a unique saved registry parcel,2004529010,0.0,False
+48400318,SVR-02296,SVR-02296,listing_or_unspecified,f00724171eb34c4a26bb,linked,Permit number matches a unique saved registry parcel,2000516009,109.1,False
+1635629978544564444,STR 2026-1021,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+16453922,SVR -01477,SVR-01477,listing_or_unspecified,f3c9624696a902431818,linked,Permit number matches a unique saved registry parcel,2005302010,257.1,True
+1294573940192053263,SVR-03061,SVR-03061,listing_or_unspecified,79bbb5f66d550d026fd7,linked,Permit number matches a unique saved registry parcel,2003301003,1.4,False
+33928037,STR -1784,STR-001784,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+24508965,SVR- 02090,SVR-02090,listing_or_unspecified,904efc9d0739a6f13379,linked,Permit number matches a unique saved registry parcel,2004408026,2.2,False
+1504389380624108808,SVR-00869,SVR-00869,listing_or_unspecified,de4ad9a32d28337e592c,linked,Permit number matches a unique saved registry parcel,2000526004,9.6,False
+1105688781217775052,SVR-01606,SVR-01606,listing_or_unspecified,da69bc2e4597e85d8281,linked,Permit number matches a unique saved registry parcel,2004422011,40.1,False
+1674139217540175291,STR2026-33251,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810866350290777186,STR2025-00270,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+54294015,SVR-02498,SVR-02498,listing_or_unspecified,80820676bd3d3125901c,linked,Permit number matches a unique saved registry parcel,2003214005,88.6,False
+659276773021626728,STVR #02567,SVR-02567,listing_or_unspecified,278da0ff78900faa8f48,linked,Permit number matches a unique saved registry parcel,2007422012,109.4,False
+53062839,STR2026-0942,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810867235278203125,STR2025-00305,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1168047000309225911,SVR-02994,SVR-02994,listing_or_unspecified,2e89cdf2defa9e8d32ff,linked,Permit number matches a unique saved registry parcel,2000410029,35.5,False
+810872036366664034,STR2026-00289,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1647889398532791619,SVR-02397,SVR-02397,listing_or_unspecified,991581fd1cbb7cb69f68,linked,Permit number matches a unique saved registry parcel,2004401005,0.0,False
+1647889398532791619,SVR-02398,SVR-02398,listing_or_unspecified,2e3171dee01fffc8b2bb,linked,Permit number matches a unique saved registry parcel,2004401005,0.0,False
+1647889398532791619,SVR-02399,SVR-02399,listing_or_unspecified,362fb50f9674edf4287d,linked,Permit number matches a unique saved registry parcel,2004401005,0.0,False
+45878123,SVR-01754,SVR-01754,listing_or_unspecified,9198ca056eb4b6fa4241,linked,Permit number matches a unique saved registry parcel,2005204005,0.0,False
+45878123,SVR-02000,SVR-02000,listing_or_unspecified,8b11af502fda1ed76efd,linked,Permit number matches a unique saved registry parcel,2005204005,0.0,False
+858613018539011931,STR 2026-0387,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1149169229163090596,SVR-01421,SVR-01421,listing_or_unspecified,9164b9b881c9c28297a7,linked,Permit number matches a unique saved registry parcel,2001413032,3.9,False
+671909691140922052,STVR: 02776,SVR-02776,listing_or_unspecified,d9848c0340e2c29f2050,linked,Permit number matches a unique saved registry parcel,2007520011,29.5,False
+1576335136173445600,STVR #02960,SVR-02960,listing_or_unspecified,e8c7fbbe0cc044f52770,linked,Permit number matches a unique saved registry parcel,20006A01015,224.7,True
+42708452,SVR-00424,SVR-00424,listing_or_unspecified,425c7d449b85423aa7df,linked,Permit number matches a unique saved registry parcel,2001418055,6.2,False
+53644603,SVR-02466,SVR-02466,listing_or_unspecified,f73f31a5c28d9aeece79,linked,Permit number matches a unique saved registry parcel,2007311003,89.7,False
+1213771322978540673,SVR-02977,SVR-02977,listing_or_unspecified,05a1a555f5da0d984645,linked,Permit number matches a unique saved registry parcel,2000605020,38.7,False
+26831490,SVR-01940,SVR-01940,listing_or_unspecified,ff214b88def35842b1e1,linked,Permit number matches a unique saved registry parcel,2004505001,2.1,False
+16219708,SVR-02091,SVR-02091,listing_or_unspecified,0f8b5771419daa36f065,linked,Permit number matches a unique saved registry parcel,2004408026,31.9,False
+1687029903504286024,SVR-03246,SVR-03246,listing_or_unspecified,23b28c1cc6b16f0921d9,linked,Permit number matches a unique saved registry parcel,2007423001,0.0,False
+50920973,STVR 2026-0787,2026-0787,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+31308521,STR2021-00572,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+765249911047891719,STR2025-00308,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1705856997384011474,SVR-03008,SVR-03008,listing_or_unspecified,4e892a9d056fa92b03cd,linked,Permit number matches a unique saved registry parcel,2005314010,1.0,False
+1313196737330598593,STR2024-00005,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+618950463451992300,STVR 2026-0300,2026-0300,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1657657169141396957,SVR-02499,SVR-02499,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+848408807528088329,STR2026-0936,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1769651150036504103,SVR 02098,SVR-02098,listing_or_unspecified,8b42d6cf4f86810ecd76,linked,Permit number matches a unique saved registry parcel,2001413030,3.9,False
+999261208011549514,STR2023-00235,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+658700323648580919,SVR-01099,SVR-01099,listing_or_unspecified,b1661dcef0e9fd49e726,linked,Permit number matches a unique saved registry parcel,2006501012,109.9,False
+43264961,STVR #02123,SVR-02123,listing_or_unspecified,6b901e7f64d7bfef3edd,linked,Permit number matches a unique saved registry parcel,2007422002,160.9,False
+1385001711217687163,SVR-02978,SVR-02978,listing_or_unspecified,d20d47f275f2c0aac0a5,linked,Permit number matches a unique saved registry parcel,2006606019,59.8,False
+1385001711217687163,SVR-02961,SVR-02961,listing_or_unspecified,dfed30bc882dc7e395fe,linked,Permit number matches a unique saved registry parcel,2006606019,59.8,False
+1339149665464626100,STR2024-00010,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1412401811445164671,STVR 2026-0095,2026-0095,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+40967139,SVR-01341,SVR-01341,listing_or_unspecified,1a30335dea0d5ac242e7,linked,Permit number matches a unique saved registry parcel,2001413023,18.3,False
+46336362,STVR 2026-0337,2026-0337,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+564587661164594125,SVR 02705,SVR-02705,listing_or_unspecified,3837680fdc4a4bf23e67,linked,Permit number matches a unique saved registry parcel,2004401001,0.0,False
+43814647,STVR-02124,SVR-02124,listing_or_unspecified,d671a228a986b24a7ffd,linked,Permit number matches a unique saved registry parcel,2007505001,0.0,False
+51598192,SVR-02412,SVR-02412,listing_or_unspecified,a2c8836f896dfeb01788,linked,Permit number matches a unique saved registry parcel,20006A01027,0.0,False
+42708398,SVR-00426,SVR-00426,listing_or_unspecified,6189f299543b54f428db,linked,Permit number matches a unique saved registry parcel,2003303023,2.8,False
+43860695,STR2022-00298,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1624185445214030043,STR2025-1116,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+589228885902526824,SVR-02890,SVR-02890,listing_or_unspecified,e08c61807e4d376cd237,linked,Permit number matches a unique saved registry parcel,2003208004,75.7,False
+5423138,SVR-00132,SVR-00132,listing_or_unspecified,5031b59c566e731c6fee,linked,Permit number matches a unique saved registry parcel,2001419005A,52.6,True
+623221504387867902,STR2021-00594,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1339966719579171301,SVR-03094,SVR-03094,listing_or_unspecified,4aa21fc03d745009ca59,linked,Permit number matches a unique saved registry parcel,2001506028,103.6,False
+21025497,STR2021-00458,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1583004808352473099,SVR-03218,SVR-03218,listing_or_unspecified,66296573a2913941e885,linked,Permit number matches a unique saved registry parcel,2001616025,0.0,False
+39554462,SVR 00299,SVR-00299,listing_or_unspecified,fc6fdfa4c27c385061eb,linked,Permit number matches a unique saved registry parcel,2001413021,0.0,False
+46414413,STR-025740-2025,STR-025740-2025,listing_or_unspecified,22e25f1f8ac0df2479d0,linked,Permit number matches a unique saved registry parcel,1005902013,123.2,False
+39190671,SVR-03040,SVR-03040,listing_or_unspecified,e70300964d2065383c51,linked,Permit number matches a unique saved registry parcel,2000443035,7.0,False
+701278079058634375,STR2026-1384,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1356735224258906072,SVR-00968,SVR-00968,listing_or_unspecified,69b4b137837ee2eb34b0,linked,Permit number matches a unique saved registry parcel,2003127003A,0.0,False
+13466272,SVR-00776,SVR-00776,listing_or_unspecified,2bc0d71ef188f11e84dc,linked,Permit number matches a unique saved registry parcel,2004311028,189.6,True
+51424422,SVR 02373,SVR-02373,listing_or_unspecified,cba2a6a8869b28420db6,linked,Permit number matches a unique saved registry parcel,2000414007,1.1,False
+50187240,SVR-02276,SVR-02276,listing_or_unspecified,7d8d05c6f9f5693687b3,linked,Permit number matches a unique saved registry parcel,2004531014,0.0,False
+50187240,SVR - 2276,SVR-02276,listing_or_unspecified,7d8d05c6f9f5693687b3,linked,Permit number matches a unique saved registry parcel,2004531014,0.0,False
+1333355951002452280,STR -025184-2025,STR-025184-2025,listing_or_unspecified,cb743cd6723910c4fd6c,linked,Permit number matches a unique saved registry parcel,1047402035,0.0,False
+1207940336680312491,SVR-02945,SVR-02945,listing_or_unspecified,0746b9c79802af65f16e,linked,Permit number matches a unique saved registry parcel,2006643011,78.7,False
+958122947721601502,SVR-01610,SVR-01610,listing_or_unspecified,938609fb43dc08b70bbd,linked,Permit number matches a unique saved registry parcel,2004430013,37.8,False
+810868415510069693,STR2026-0251,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48028828,SVR-02281,SVR-02281,listing_or_unspecified,b8b9df4b8cce6d6eb8c7,linked,Permit number matches a unique saved registry parcel,2001506008,55.1,False
+17873602,SVR-00775,SVR-00775,listing_or_unspecified,2c627b1aa3df2497c20a,linked,Permit number matches a unique saved registry parcel,2001418017,60.4,False
+45258698,SVR-02255,SVR-02255,listing_or_unspecified,5ba103b43c203a9f2ad7,linked,Permit number matches a unique saved registry parcel,2001411028,3.7,False
+700765480976363155,STR2021-00660,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10594915,SVR-00629,SVR-00629,listing_or_unspecified,5679cb41a385b50a1c82,linked,Permit number matches a unique saved registry parcel,2001418036,2.0,False
+1016721809281318383,SVR-02907,SVR-02907,listing_or_unspecified,0c91e0dc611d84602d01,linked,Permit number matches a unique saved registry parcel,2001402012,110.5,False
+22447555,SVR-00236,SVR-00236,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1304651044621482473,SVR-03060,SVR-03060,listing_or_unspecified,d416d783ca0b98119a77,linked,Permit number matches a unique saved registry parcel,2003301003,0.0,False
+1055042034425609294,SVR-02723,SVR-02723,listing_or_unspecified,580188f3d14245621bed,linked,Permit number matches a unique saved registry parcel,2001505016,0.0,False
+1107966597827380132,SVR-02731,SVR-02731,listing_or_unspecified,7e15364719f8a005d2be,linked,Permit number matches a unique saved registry parcel,2001533004B,0.0,False
+15093297,SVR-00436,SVR-00436,listing_or_unspecified,0a45949c730e9eb2927b,linked,Permit number matches a unique saved registry parcel,2000443022,11.0,False
+15093297,SVR-00634,SVR-00634,listing_or_unspecified,,linked,Permit number matches a unique saved registry parcel,2000443022,11.0,False
+27310899,SVR-00972,SVR-00972,listing_or_unspecified,5170a806ed0cceb8c658,linked,Permit number matches a unique saved registry parcel,2000411003,7.8,False
+36967671,SVR-01994,SVR-01994,listing_or_unspecified,e796d16efeff36fc16bb,linked,Permit number matches a unique saved registry parcel,2005213013,40.5,False
+52167034,SVR-02431,SVR-02431,listing_or_unspecified,1a9d2638ea59954ee8e6,linked,Permit number matches a unique saved registry parcel,2003217006,0.5,False
+810873202584735009,STR2021-00295,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810878576767384026,STR2025-00304,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1481884803615680939,SVR - 03194,SVR-03194,listing_or_unspecified,19c5c75bcb1ac35f6148,linked,Permit number matches a unique saved registry parcel,2004435023,2.1,False
+863769187245983110,SVR-02590,SVR-02590,listing_or_unspecified,2f848ee6295247c572b1,linked,Permit number matches a unique saved registry parcel,2004521007,22.8,False
+25978159,SVR-01130,SVR-01130,listing_or_unspecified,61f32340edce1f85be71,linked,Permit number matches a unique saved registry parcel,2003214011,136.7,False
+978329689456516306,SVR-02842,SVR-02842,listing_or_unspecified,78bbedcb45ca87653238,linked,Permit number matches a unique saved registry parcel,2005229014,0.0,False
+620484897475155084,STR2025-1013,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1263156606921025171,STR2025-0732,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1742123429838220060,SVR-03292,SVR-03292,listing_or_unspecified,51bd5b007d19aefae8b0,linked,Permit number matches a unique saved registry parcel,2003246002,140.9,False
+1157205181425519382,SVR-02802,SVR-02802,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1371537033574145928,SVR - 03193,SVR-03193,listing_or_unspecified,f1741cb7758dbf0f6c2b,linked,Permit number matches a unique saved registry parcel,2004435023,0.0,False
+809305443330999414,STR- 22759,STR-022759,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+592640716286395680,STVR #02610,SVR-02610,listing_or_unspecified,f8f36e0fd11fc80c6afe,linked,Permit number matches a unique saved registry parcel,2001411014,112.0,False
+658821399649347489,SVR-02264,SVR-02264,listing_or_unspecified,9e612d675ad89ee88cc7,linked,Permit number matches a unique saved registry parcel,2006501013,132.2,False
+1375126261445281578,STR-025429-2025,STR-025429-2025,listing_or_unspecified,93187cc7810dc6ac1fc1,linked,Permit number matches a unique saved registry parcel,1012508010,101.1,False
+51322633,SVR 02373,SVR-02373,listing_or_unspecified,cba2a6a8869b28420db6,linked,Permit number matches a unique saved registry parcel,2000414007,1.1,False
+557187626411186620,STR2025-00266,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+595193874482549793,STVR #02567,SVR-02567,listing_or_unspecified,278da0ff78900faa8f48,linked,Permit number matches a unique saved registry parcel,2007422012,131.0,False
+8877870,SVR-00420,SVR-00420,listing_or_unspecified,aa5b1e37a4d8a66d1c0d,linked,Permit number matches a unique saved registry parcel,2001545026,114.0,False
+1682134897361551099,SVR 03179,SVR-03179,listing_or_unspecified,9f6716f6515aab3851eb,linked,Permit number matches a unique saved registry parcel,2001419012,0.0,False
+41877041,STR2026-0508,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+26121826,STVR-01584,SVR-01584,listing_or_unspecified,8a01923628b046be2b88,linked,Permit number matches a unique saved registry parcel,2004408025,0.0,False
+26121826,STVR - 01583,SVR-01583,listing_or_unspecified,a409a5f096b58415e174,linked,Permit number matches a unique saved registry parcel,2004408025,0.0,False
+1333480278753868842,SVR-02208,SVR-02208,listing_or_unspecified,7abf84350b52469e0403,linked,Permit number matches a unique saved registry parcel,2007520013,129.7,False
+1333480278753868842,SVR-02209,SVR-02209,listing_or_unspecified,f63cc34dc81b428be6bf,linked,Permit number matches a unique saved registry parcel,2007520013,129.7,False
+947941337621179877,SVR-02616,SVR-02616,listing_or_unspecified,90e035d6ad37479609dd,linked,Permit number matches a unique saved registry parcel,2003302033,4.1,False
+3866866,SVR-00558,SVR-00558,listing_or_unspecified,0c309a3e3c70cbbab593,linked,Permit number matches a unique saved registry parcel,2001418042,20.0,False
+1128417376162673804,SVR-03004,SVR-03004,listing_or_unspecified,219555968d405580b90b,linked,Permit number matches a unique saved registry parcel,2004306036,30.4,False
+27675225,STR2025-1091,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+659642859644408670,SVR-01097,SVR-01097,listing_or_unspecified,252a663cad523ac90337,linked,Permit number matches a unique saved registry parcel,2006501012,123.5,False
+659642859644408670,SVR-00633,SVR-00633,listing_or_unspecified,c3a5b75f4aa6d1828f13,linked,Permit number matches a unique saved registry parcel,2006501012,123.5,False
+659642859644408670,SVR-01098,SVR-01098,listing_or_unspecified,85c5d1b30f5665fccfd0,linked,Permit number matches a unique saved registry parcel,2006501012,123.5,False
+659642859644408670,SVR-00632,SVR-00632,listing_or_unspecified,9e9909b94a316bb6f836,linked,Permit number matches a unique saved registry parcel,2006501012,123.5,False
+659642859644408670,SVR-01099,SVR-01099,listing_or_unspecified,b1661dcef0e9fd49e726,linked,Permit number matches a unique saved registry parcel,2006501012,123.5,False
+1431453098427984678,STR2025-0232,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+53191450,SVR-02453,SVR-02453,listing_or_unspecified,403a92ec5b26d83031bb,linked,Permit number matches a unique saved registry parcel,2001418048,58.6,False
+47034837,SVR-02203,SVR-02203,listing_or_unspecified,fef7d0814ada86b8fca9,linked,Permit number matches a unique saved registry parcel,2001545015,0.0,False
+810866785342443939,STR2025-00268,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+19053340,SVR-00510,SVR-00510,listing_or_unspecified,96bcfd34d89450e6643f,linked,Permit number matches a unique saved registry parcel,2005214004,111.6,False
+810867335551558495,STR2025-00300,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+12588001,SVR-00508,SVR-00508,listing_or_unspecified,adcd0ecf355062efbde3,linked,Permit number matches a unique saved registry parcel,2003116018,0.9,False
+38019017,SVR-00805,SVR-00805,listing_or_unspecified,e344f5b8a3181e882c4b,linked,Permit number matches a unique saved registry parcel,2001411019,31.3,False
+1708204827084809078,SVR-01658,SVR-01658,listing_or_unspecified,9541852ef076561b47af,linked,Permit number matches a unique saved registry parcel,2004408024,0.0,False
+1699361620149697637,STVR 2026-0369,2026-0369,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+42141391,SVR-00829,SVR-00829,listing_or_unspecified,671d685120801f373785,linked,Permit number matches a unique saved registry parcel,2003211002,0.0,False
+1485613512770816291,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,72.3,False
+1371060164232777646,STR2025-0743,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1390098549434040908,SVR-03118,SVR-03118,listing_or_unspecified,2cb76d6b23eda03314a9,linked,Permit number matches a unique saved registry parcel,2001413026,90.0,False
+25720510,SVR-00464,SVR-00464,listing_or_unspecified,c453ee4dbcf74923f228,linked,Permit number matches a unique saved registry parcel,2001506008,0.0,False
+1306529245563380220,SVR-00391,SVR-00391,listing_or_unspecified,e77e3b1cf8cac283cf87,linked,Permit number matches a unique saved registry parcel,2004417012,0.0,False
+848408680590046299,STR2026-0945,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43860706,STR2021-00412,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1732097947123898189,SVR-00068,SVR-00068,listing_or_unspecified,fd3fc647b4c73d7babea,linked,Permit number matches a unique saved registry parcel,2003301023,1.0,False
+648672376202793361,STVR 2025-0293,2025-0293,listing_or_unspecified,7b2e9aef450a334f8bad,linked,Permit number matches a unique saved registry parcel,4002607020,96.9,False
+43316095,SVR-02116,SVR-02116,listing_or_unspecified,4a60bb0bbb3d950efb31,linked,Permit number matches a unique saved registry parcel,2005215019,0.5,False
+1670514873229603634,SVR-03108,SVR-03108,listing_or_unspecified,6c244e5e180696a57b0b,linked,Permit number matches a unique saved registry parcel,2006606013,123.0,False
+1311064035555718795,STVR 2025-0297,2025-0297,listing_or_unspecified,53d2d21823c1e56988a4,linked,Permit number matches a unique saved registry parcel,4000224021,129.9,False
+52185064,SVR-02427,SVR-02427,listing_or_unspecified,1a92a597487f07acb5f7,linked,Permit number matches a unique saved registry parcel,2003217006,0.5,False
+1158654881879039087,SVR-00839,SVR-00839,listing_or_unspecified,5bcea46489462bd38236,linked,Permit number matches a unique saved registry parcel,2000309011,0.0,False
+1506666057269319109,SVR-03156,SVR-03156,listing_or_unspecified,7e8b4095334ef2d6671a,linked,Permit number matches a unique saved registry parcel,2003213013,0.4,False
+1146349119622467334,STVR 2026-0385,2026-0385,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+26333047,SVR #01538,SVR-01538,listing_or_unspecified,35a3bdea1b5bfd94ace6,linked,Permit number matches a unique saved registry parcel,2003211003,74.0,False
+1542229648050077943,STR2026-1257,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1512993141196852882,SVR-03271,SVR-03271,listing_or_unspecified,9bc89f75c0dfb022c74a,linked,Permit number matches a unique saved registry parcel,2000514016,0.0,False
+10267935,STR2026-1115,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1480401934842484608,SVR-00752,SVR-00752,listing_or_unspecified,83d1f567d7d4e2cfed83,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+20959793,SVR-00716,SVR-00716,listing_or_unspecified,a5ba10c351c1acf1be5d,linked,Permit number matches a unique saved registry parcel,2004433015,0.0,False
+701499875920202633,STR2021-00618,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+644081295898288466,STVR 2026-0340,2026-0340,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+18756994,STR2026-0619,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+659642839245905073,STVR 2026-0327,2026-0327,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+21603854,STR2026-1350,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1519697291452323544,SVR-03198,SVR-03198,listing_or_unspecified,efc0d888a89033211b5c,linked,Permit number matches a unique saved registry parcel,2000516005,3.4,False
+1283499371934518799,SVR-03243,SVR-03243,listing_or_unspecified,e3b45df975fe38f3f403,linked,Permit number matches a unique saved registry parcel,2001507007,0.0,False
+701289679367600625,SVR-00510,SVR-00510,listing_or_unspecified,96bcfd34d89450e6643f,linked,Permit number matches a unique saved registry parcel,2005214004,145.1,False
+701289679367600625,SVR-00511,SVR-00511,listing_or_unspecified,20d589261f3fa13fe4c5,linked,Permit number matches a unique saved registry parcel,2005214004,145.1,False
+1283499372103579661,SVR-01902,SVR-01902,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+673743541930485806,STR2025-00265,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10268414,STR2026-0570,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43921859,STR2023-00054,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+23477293,SVR-00771,SVR-00771,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+39230330,SVR 02032,SVR-02032,listing_or_unspecified,e4abe90148f0fe70c614,linked,Permit number matches a unique saved registry parcel,2001413029,66.9,False
+731987792439581306,SVR-02569,SVR-02569,listing_or_unspecified,2bc073e4fa6aed4498bd,linked,Permit number matches a unique saved registry parcel,2007404013,128.0,False
+21432868,SVR-00903,SVR-00903,listing_or_unspecified,8098208794869091422a,linked,Permit number matches a unique saved registry parcel,2000447001C,8.7,False
+1634858566878268700,SVR-03239,SVR-03239,listing_or_unspecified,438b05a3e77260226c99,linked,Permit number matches a unique saved registry parcel,2003242025,2.8,False
+20454404,SVR-00685,SVR-00685,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1512993064713915618,SVR-03271,SVR-03271,listing_or_unspecified,9bc89f75c0dfb022c74a,linked,Permit number matches a unique saved registry parcel,2000514016,0.0,False
+1000743963474861515,SVR-03101,SVR-03101,listing_or_unspecified,34cf8a8df56aaeba6fbf,linked,Permit number matches a unique saved registry parcel,2004314021,0.0,False
+48903188,STVR #02171,SVR-02171,listing_or_unspecified,b55482e402432ce9c4ee,linked,Permit number matches a unique saved registry parcel,2000447022,144.7,False
+1365504745817753228,SVR-02923,SVR-02923,listing_or_unspecified,ff9a278dc08cbe26a8ef,linked,Permit number matches a unique saved registry parcel,2004311016,0.0,False
+663260613521083403,STR2022-00261,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+623110719309768610,STR2021-01498,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+592769662273856632,STR2026-1386,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+38040090,SVR-00701,SVR-00701,listing_or_unspecified,dd1dbd97a1ff705baf4d,linked,Permit number matches a unique saved registry parcel,2005311021,0.0,False
+15340714,SVR-00563,SVR-00563,listing_or_unspecified,ae6dbc1ef8970c7e2dda,linked,Permit number matches a unique saved registry parcel,2004433015,100.7,True
+1725492906334209074,SVR-02505,SVR-02505,listing_or_unspecified,a539cebbe49ad6c098e0,linked,Permit number matches a unique saved registry parcel,2006530009,0.0,False
+40865697,SVR-02064,SVR-02064,listing_or_unspecified,aaf5de06a3d4a385fd99,linked,Permit number matches a unique saved registry parcel,2001413031,1.3,False
+40865697,SVR-02065,SVR-02065,listing_or_unspecified,df800883a39380620dc9,linked,Permit number matches a unique saved registry parcel,2001413031,1.3,False
+22996069,SVR-00464,SVR-00464,listing_or_unspecified,c453ee4dbcf74923f228,linked,Permit number matches a unique saved registry parcel,2001506008,0.0,False
+22996069,SVR-02281,SVR-02281,listing_or_unspecified,b8b9df4b8cce6d6eb8c7,linked,Permit number matches a unique saved registry parcel,2001506008,0.0,False
+658694716000049343,SVR-00511,SVR-00511,listing_or_unspecified,20d589261f3fa13fe4c5,linked,Permit number matches a unique saved registry parcel,2005214004,63.3,False
+51705559,STVR 2025-0808,2025-0808,listing_or_unspecified,2e64a94380ca118e4869,review,No unique mapped primary permit parcel,,,
+1522709071710502880,STR-026051-2025,STR-026051-2025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+39216359,SVR- 02031,SVR-02031,listing_or_unspecified,96d951d261317956d37d,linked,Permit number matches a unique saved registry parcel,2001413029,22.0,False
+1682848531642517633,SVR 03180,SVR-03180,listing_or_unspecified,bcdc68c2dbf5b9697c6a,linked,Permit number matches a unique saved registry parcel,2001419012,0.0,False
+1149168721705462885,SVR-01420,SVR-01420,listing_or_unspecified,de3715d56601b0537ee6,linked,Permit number matches a unique saved registry parcel,2001413032,0.0,False
+45216179,SVR-02208,SVR-02208,listing_or_unspecified,7abf84350b52469e0403,linked,Permit number matches a unique saved registry parcel,2007520013,100.2,False
+1186241434633318204,SVR-03122,SVR-03122,listing_or_unspecified,1ed7a98194c4ca1fdb76,linked,Permit number matches a unique saved registry parcel,2000524005,38.7,False
+40969516,SVR-01342,SVR-01342,listing_or_unspecified,5e1bee04bdb102503dea,linked,Permit number matches a unique saved registry parcel,2001413024,0.0,False
+726038583820678251,STVR #02123,SVR-02123,listing_or_unspecified,6b901e7f64d7bfef3edd,linked,Permit number matches a unique saved registry parcel,2007422002,90.6,False
+1682773432167544677,SVR 03180,SVR-03180,listing_or_unspecified,bcdc68c2dbf5b9697c6a,linked,Permit number matches a unique saved registry parcel,2001419012,0.0,False
+604156677457194890,SVR-02556,SVR-02556,listing_or_unspecified,0d6179094d3a71138c95,linked,Permit number matches a unique saved registry parcel,2004402021,2.7,False
+32240429,SVR-00128,SVR-00128,listing_or_unspecified,a7a895f0fe07c4a022e6,linked,Permit number matches a unique saved registry parcel,2003301040,0.0,False
+52565903,STVR 2026-0102,2026-0102,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48400319,SVR-02297,SVR-02297,listing_or_unspecified,62ad304cf9e303e22e30,linked,Permit number matches a unique saved registry parcel,2000516009,105.1,False
+48400319,SVR-02296,SVR-02296,listing_or_unspecified,f00724171eb34c4a26bb,linked,Permit number matches a unique saved registry parcel,2000516009,105.1,False
+10267417,STR # 2026-0578,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+848518318904132531,SVR-02626,SVR-02626,listing_or_unspecified,7dfa1996e463d3da497c,linked,Permit number matches a unique saved registry parcel,2000605036,0.0,False
+1748709916777680593,SVR-03102,SVR-03102,listing_or_unspecified,599b50f6788e42043c61,linked,Permit number matches a unique saved registry parcel,2004314021,0.0,False
+1582722034243091606,STVR# 02509,SVR-02509,listing_or_unspecified,a1548cbc1a08681e52e1,linked,Permit number matches a unique saved registry parcel,2003255004,0.6,False
+1109525189093111378,SVR-02735,SVR-02735,listing_or_unspecified,dd689b4580a96980d196,linked,Permit number matches a unique saved registry parcel,2003242012,0.2,False
+1376915081585059540,SVR-03131,SVR-03131,listing_or_unspecified,472128bd96e34aa9637f,linked,Permit number matches a unique saved registry parcel,2005314018,86.4,False
+1339981118526067844,SVR-03095,SVR-03095,listing_or_unspecified,a8816aad556d8a572bf2,linked,Permit number matches a unique saved registry parcel,2001506028,116.9,False
+1432025379209691803,STR # 2026-1431,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+21603856,STR2021-00607,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+27937446,STR2025-0725,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1405991522354110343,SVR-00593,SVR-00593,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+50190547,SVR-2135,SVR-02135,listing_or_unspecified,e474277cb55bf5b9b890,linked,Permit number matches a unique saved registry parcel,2004531014A,16.8,False
+51881870,STVR 2026-0377,2026-0377,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1498749082025797825,SVR-03156,SVR-03156,listing_or_unspecified,7e8b4095334ef2d6671a,linked,Permit number matches a unique saved registry parcel,2003213013,0.4,False
+53062804,STR2026-0954,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+51844372,STR2023-00162,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+8114396,SVR-00843,SVR-00843,listing_or_unspecified,4ade245d1bd971deabc6,linked,Permit number matches a unique saved registry parcel,2000443029,29.7,False
+1003546752038003006,STR2024-00002,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+51844275,STR2021-00416,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1297971885732600394,SVR-00392,SVR-00392,listing_or_unspecified,1934a401abdd9cad10c4,linked,Permit number matches a unique saved registry parcel,2004417012,0.0,False
+10267763,STR2026-1101,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+562913852151127736,STR2021-00468,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1308109149178823057,SVR 03059,SVR-03059,listing_or_unspecified,bea76e2ae25a372e66f4,linked,Permit number matches a unique saved registry parcel,2004423017,0.0,False
+1308109149178823057,SVR 03058,SVR-03058,listing_or_unspecified,1b414a11c493605507fc,linked,Permit number matches a unique saved registry parcel,2004423017,0.0,False
+21987084,SVR-01174,SVR-01174,listing_or_unspecified,5604dacfd671ec9f2385,linked,Permit number matches a unique saved registry parcel,2005302017,0.0,False
+918205589006964055,SVR #02572,SVR-02572,listing_or_unspecified,b574e6eec08ed6fed1d6,linked,Permit number matches a unique saved registry parcel,2004402020,6.0,False
+32720701,SVR-01816,SVR-01816,listing_or_unspecified,e7dd43699081eee2bbf9,linked,Permit number matches a unique saved registry parcel,2004413035,5.6,False
+40402111,SVR-02108,SVR-02108,listing_or_unspecified,435c3030075189234675,linked,Permit number matches a unique saved registry parcel,2004408027,101.7,False
+40402111,SVR-02109,SVR-02109,listing_or_unspecified,4dd728203a9629eae206,linked,Permit number matches a unique saved registry parcel,2004408027,101.7,False
+1602120078538874836,STR-026363-2026,STR-026363-2026,listing_or_unspecified,7dadcbd36ceb7f67e331,linked,Permit number matches a unique saved registry parcel,1007705015,43.6,False
+861803179442783974,SVR-02961,SVR-02961,listing_or_unspecified,dfed30bc882dc7e395fe,linked,Permit number matches a unique saved registry parcel,2006606019,94.3,False
+1710427914881895755,STR-025729-2025,STR-025729-2025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1710427914881895755,STR-025728-2025,STR-025728-2025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48278623,STVR #02237,SVR-02237,listing_or_unspecified,c18ff2b628d2438f19c1,linked,Permit number matches a unique saved registry parcel,2004430010,0.0,False
+999942907750809539,STR2023-00232,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+644927195510024164,STVR 2026-0298,2026-0298,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+18705032,STR2021-00413,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+21550881,SVR-01175,SVR-01175,listing_or_unspecified,09cf2a0774c3345cb3db,linked,Permit number matches a unique saved registry parcel,2005302017,16.9,False
+42708351,SVR-00425,SVR-00425,listing_or_unspecified,2f8285ea75d157c45c34,linked,Permit number matches a unique saved registry parcel,2001418054,15.9,False
+1575684344169401798,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,122.3,False
+1690326907593384274,SVR-03257,SVR-03257,listing_or_unspecified,404266dba6011aaa5857,linked,Permit number matches a unique saved registry parcel,2005302003,151.3,False
+658821383052387913,SVR-02265,SVR-02265,listing_or_unspecified,8f274b56936315997cef,linked,Permit number matches a unique saved registry parcel,2006501013,138.7,False
+810875684350755058,STR2025-00112,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1329855616115462909,SVR-02658,SVR-02658,listing_or_unspecified,5798f0cf8af49b355b57,linked,Permit number matches a unique saved registry parcel,2005217014,0.2,False
+1329855616115462909,SVR-02573,SVR-02573,listing_or_unspecified,066926995cd9e1dd8bd7,linked,Permit number matches a unique saved registry parcel,2005217014,0.2,False
+658700298387133162,SVR-00633,SVR-00633,listing_or_unspecified,c3a5b75f4aa6d1828f13,linked,Permit number matches a unique saved registry parcel,2006501012,99.9,False
+810872747874520328,STR2025-00304,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1170609667298266536,STR2025-0734,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+577874888979157144,STR 2026-0789,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+19469150,SVR-00883,SVR-00883,listing_or_unspecified,ac12ea3ed5c5e924032b,linked,Permit number matches a unique saved registry parcel,2001411012,14.1,False
+53906131,SVR-01612,SVR-01612,listing_or_unspecified,3ad0fba6c2bdbd57e9a5,linked,Permit number matches a unique saved registry parcel,2004430013,40.9,False
+810869764270228216,STR2025-00283,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1645824786528655108,STVR 2026-0567,2026-0567,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1417504113845638769,STR2024-00005,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1175965553729718139,STR-025728-2025,STR-025728-2025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+11094644,SVR-00517,SVR-00517,listing_or_unspecified,818d62a809f8fb6fcb43,linked,Permit number matches a unique saved registry parcel,2005202011,76.2,False
+1197973362379630413,SVR-03020,SVR-03020,listing_or_unspecified,8d6ae60472326dde7574,linked,Permit number matches a unique saved registry parcel,2000443028,16.1,False
+848409185079839439,STR2026-0959,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+18911577,STR2025-0487,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+13673335,SVR 00472,SVR-00472,listing_or_unspecified,f4c1e04180181e9907c5,linked,Permit number matches a unique saved registry parcel,2001507004,0.0,False
+1351000440289022963,SVR-02637,SVR-02637,listing_or_unspecified,be532d50ab95a6cc56ea,linked,Permit number matches a unique saved registry parcel,2003216003,0.0,False
+829153461754648342,STR 2026-0356,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+899481030577249570,STR2022-00363,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+32068170,SVR-01541,SVR-01541,listing_or_unspecified,7269c111a49c44a6351c,linked,Permit number matches a unique saved registry parcel,2003306012,78.8,False
+1500892772383553949,STR2025-1010,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+578028124648054795,SVR-02506,SVR-02506,listing_or_unspecified,ac7a8c0e896d60a4d887,linked,Permit number matches a unique saved registry parcel,2003249008,3.0,False
+32067841,SVR-01045,SVR-01045,listing_or_unspecified,1ffb96347caaf282637e,linked,Permit number matches a unique saved registry parcel,2001418017,77.4,False
+29804946,SVR-01509,SVR-01509,listing_or_unspecified,423dd94c2bd301fa1f69,linked,Permit number matches a unique saved registry parcel,2005302008,0.0,False
+818766652327133507,SVR-01342,SVR-01342,listing_or_unspecified,5e1bee04bdb102503dea,linked,Permit number matches a unique saved registry parcel,2001413024,3.7,False
+1526366114630984784,SVR-03184,SVR-03184,listing_or_unspecified,4d67dcaaea91441cdece,linked,Permit number matches a unique saved registry parcel,2000631004,20.2,False
+912329322279799607,STR2024-00003,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+912329322279799607,STR2021-00757,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+907157199527471257,SVR-02293,SVR-02293,listing_or_unspecified,ad5cb77491e0df96f425,linked,Permit number matches a unique saved registry parcel,2004516011,175.1,False
+1038353402297358485,SVR-02637,SVR-02637,listing_or_unspecified,be532d50ab95a6cc56ea,linked,Permit number matches a unique saved registry parcel,2003216003,0.0,False
+848408749418695765,STR2026-0956,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+784004024069323104,STR # 2026-0577,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+620905214260647136,STR-025729-2025,STR-025729-2025,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+701321114551552037,STR2021-00404,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+658644911194583191,SVR-02575,SVR-02575,listing_or_unspecified,5a0951bcecd80994f0b8,linked,Permit number matches a unique saved registry parcel,2001519003,0.0,False
+1149169299169045858,SVR-01419,SVR-01419,listing_or_unspecified,36e093b5c16edd2e06c0,linked,Permit number matches a unique saved registry parcel,2001413032,0.0,False
+1149169299169045858,SVR-01420,SVR-01420,listing_or_unspecified,de3715d56601b0537ee6,linked,Permit number matches a unique saved registry parcel,2001413032,0.0,False
+1149169299169045858,SVR-01421,SVR-01421,listing_or_unspecified,9164b9b881c9c28297a7,linked,Permit number matches a unique saved registry parcel,2001413032,0.0,False
+866766832958640853,SVR-03267,SVR-03267,listing_or_unspecified,c2f84a20e64074b2d981,linked,Permit number matches a unique saved registry parcel,2004525001,110.6,False
+866766832958640853,SVR-03268,SVR-03268,listing_or_unspecified,fcabffce83f976558fdb,linked,Permit number matches a unique saved registry parcel,2004525001,110.6,False
+874453732492560788,SVR-02762,SVR-02762,listing_or_unspecified,54c580290bb6bbf00e57,linked,Permit number matches a unique saved registry parcel,2001505015,0.0,False
+660134984174429912,STR2023-00147,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1158760801073202499,SVR-02924,SVR-02924,listing_or_unspecified,710315e50d2d804b82cd,linked,Permit number matches a unique saved registry parcel,2000444004,0.0,False
+21025506,STR2021-00437,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+21025492,STR2026-1432,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1090907489341197328,STVR #02960,SVR-02960,listing_or_unspecified,e8c7fbbe0cc044f52770,linked,Permit number matches a unique saved registry parcel,20006A01015,0.0,False
+1095726680830461341,STR2025-0746,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+53062858,STR2026-0924,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+565084108255035813,STR2021-00629,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+907219330455225727,STR # 007401,PERM-7401,listing_or_unspecified,d2d6841f1c20587e1ce9,linked,Permit number matches a unique saved registry parcel,5000705007,984.5,True
+1455301064350559560,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,38.7,False
+1149166718125260971,SVR-01906,SVR-01906,listing_or_unspecified,4244badf17420f8c38df,linked,Permit number matches a unique saved registry parcel,2001413025,118.9,False
+1149166718125260971,SVR-01907,SVR-01907,listing_or_unspecified,6b187ebfd29586dae368,linked,Permit number matches a unique saved registry parcel,2001413025,118.9,False
+1149166718125260971,SVR-01905,SVR-01905,listing_or_unspecified,46b1e082ee6f1773ad34,linked,Permit number matches a unique saved registry parcel,2001413025,118.9,False
+564505838340992109,SVR-02467,SVR-02467,listing_or_unspecified,173422490aeb5125b19f,linked,Permit number matches a unique saved registry parcel,2000413044,0.2,False
+710940304999889347,STVR 02122,SVR-02122,listing_or_unspecified,5e26ed458753596f7edb,linked,Permit number matches a unique saved registry parcel,2007422002,140.3,False
+36967684,SVR-01994,SVR-01994,listing_or_unspecified,e796d16efeff36fc16bb,linked,Permit number matches a unique saved registry parcel,2005213013,1.2,False
+30734517,SVR-02206,SVR-02206,listing_or_unspecified,06b28f0ff4a276ba6fc2,linked,Permit number matches a unique saved registry parcel,2001545015,0.0,False
+18705021,STR2026-0509,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1497293080003511975,SVR-02800,SVR-02800,listing_or_unspecified,91ca6b3362a5ebf6f55d,linked,Permit number matches a unique saved registry parcel,2007504004,0.0,False
+51844229,STR2021-00414,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+741384282856195280,STVR 2026-0343,2026-0343,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+51449255,SVR-02388,SVR-02388,listing_or_unspecified,79642ec5dda4c63c8044,linked,Permit number matches a unique saved registry parcel,2000419001,153.4,False
+51449255,SVR-02392,SVR-02392,listing_or_unspecified,c238be22f6ef88438258,linked,Permit number matches a unique saved registry parcel,2000419001,153.4,False
+32068756,SVR-00993,SVR-00993,listing_or_unspecified,38a35681de28487651e8,linked,Permit number matches a unique saved registry parcel,2003306012,116.6,False
+729600065257860169,SVR-02391,SVR-02391,listing_or_unspecified,76b4c5c83b1a36ef0997,linked,Permit number matches a unique saved registry parcel,2001411021,2.2,False
+10266057,STR2025-1104,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+991370907977134731,SVR 02797,SVR-02797,listing_or_unspecified,824061448192139b75ad,linked,Permit number matches a unique saved registry parcel,2004311026,144.0,True
+701267090748961406,STR2021-00672,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+41876840,STR2021-00829,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+9769339,STR2025-1082,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+565046976393731766,STR2021-00601,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+38873563,SVR-00805,SVR-00805,listing_or_unspecified,e344f5b8a3181e882c4b,linked,Permit number matches a unique saved registry parcel,2001411019,103.2,False
+38873563,SVR-00806,SVR-00806,listing_or_unspecified,a36f3d1390109dc87abb,linked,Permit number matches a unique saved registry parcel,2001411019,103.2,False
+614361018743828602,STR2026-1382,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1121812576709770445,STR2023-00242,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+34360152,SVR-02204,SVR-02204,listing_or_unspecified,f9a158f9f52765592299,linked,Permit number matches a unique saved registry parcel,2001545015,30.2,False
+1195821115483952572,SVR-02285,SVR-02285,listing_or_unspecified,9b7047c5553a1e085afa,linked,Permit number matches a unique saved registry parcel,2000443025,1.8,False
+44036352,SVR 02132,SVR-02132,listing_or_unspecified,d130e5f7805433c371f2,linked,Permit number matches a unique saved registry parcel,2004531014A,0.3,False
+1512437297370298717,SVR-03168,SVR-03168,listing_or_unspecified,6efdcc7691f3789c7dbf,linked,Permit number matches a unique saved registry parcel,2003249011,0.0,False
+41024251,SVR-01341,SVR-01341,listing_or_unspecified,1a30335dea0d5ac242e7,linked,Permit number matches a unique saved registry parcel,2001413023,0.4,False
+894299492844866712,STR2023-00114,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810873762168241867,STR2026-00290,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1587730600315210925,SVR 02813,SVR-02813,listing_or_unspecified,74e2d8e24348a7712359,linked,Permit number matches a unique saved registry parcel,2003258002,0.0,False
+573195498327199695,SVR-02481,SVR-02481,listing_or_unspecified,,linked,Permit number matches a unique saved registry parcel,2005214009,207.9,True
+573195498327199695,SVR-03152,SVR-03152,listing_or_unspecified,2ad93b8f8ea6a66c8c20,linked,Permit number matches a unique saved registry parcel,2005214009,207.9,True
+1168049911837370638,SVR-02995,SVR-02995,listing_or_unspecified,794d25deed7051489b9f,linked,Permit number matches a unique saved registry parcel,2000410030,32.5,False
+979780512269006938,SVR-02614,SVR-02614,separate,992b249c3738d480579d,review,No unique mapped primary permit parcel,,,
+1009371873646961265,STR2023-00233,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+658700361313951902,SVR-01098,SVR-01098,listing_or_unspecified,85c5d1b30f5665fccfd0,linked,Permit number matches a unique saved registry parcel,2006501012,93.8,False
+30767664,SVR-03263,SVR-03263,listing_or_unspecified,a2068b23e0448f022133,linked,Permit number matches a unique saved registry parcel,2001615032,32.4,False
+1482762441689433708,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,110.1,False
+1166621166008917501,SVR-02991,SVR-02991,listing_or_unspecified,eec4cab14a7da7433e3d,linked,Permit number matches a unique saved registry parcel,2000605025,0.0,False
+965101227595070998,STR 2026-0384,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1210789582920262614,STR-02510,STR-002510,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1210789582920262614,STR-25607,STR-025607,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1485721967017371605,SVR-03148,SVR-03148,listing_or_unspecified,cc8ef42aff919b782222,linked,Permit number matches a unique saved registry parcel,2005214009F,1.4,False
+25977734,STVR-01584,SVR-01584,listing_or_unspecified,8a01923628b046be2b88,linked,Permit number matches a unique saved registry parcel,2004408025,0.0,False
+25977734,STVR - 01583,SVR-01583,listing_or_unspecified,a409a5f096b58415e174,linked,Permit number matches a unique saved registry parcel,2004408025,0.0,False
+13668691,STR2026-1286,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+10268390,STR2025-1112,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+42812611,SVR-00512,SVR-00512,listing_or_unspecified,5bab2f40fd30ccd39847,linked,Permit number matches a unique saved registry parcel,2001519017B,154.5,False
+810870283412965292,STR2025-00306,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1708137853181800785,SVR-01657,SVR-01657,listing_or_unspecified,73b1640b2892a0b4f547,linked,Permit number matches a unique saved registry parcel,2004408024,0.0,False
+49836048,SVR-02227,SVR-02227,listing_or_unspecified,e656f29792104c4a6be3,linked,Permit number matches a unique saved registry parcel,2004413014,0.0,False
+1342226568786860484,STR2025-0463,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1231890640976575790,SVR-03013,SVR-03013,listing_or_unspecified,4771c1eb5d7d8d35fab2,linked,Permit number matches a unique saved registry parcel,2003303054,94.9,False
+1693042322963849375,SVR-03269,SVR-03269,listing_or_unspecified,9989012df7b3d5f15abe,linked,Permit number matches a unique saved registry parcel,2005321048,0.0,False
+1433372238733894642,STR-025613-2025,STR-025613-2025,listing_or_unspecified,c91c66672dc5b27184ac,linked,Permit number matches a unique saved registry parcel,1005504006,0.0,False
+1520458545485665992,SVR-02678,SVR-02678,listing_or_unspecified,4f799b6d7aa044a0829c,linked,Permit number matches a unique saved registry parcel,2004421020,0.0,False
+12651152,STR 2026-1246,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1670267956468330251,STR2025-0748,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1440673208792533240,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,0.0,False
+1229838944082070670,SVR-02831,SVR-02831,listing_or_unspecified,894b1bd1f9a540d79e1f,linked,Permit number matches a unique saved registry parcel,2001529011,0.0,False
+24066695,STR2026-0569,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+566505471029357968,STR2022-00021,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+42669704,STVR - 02105,SVR-02105,listing_or_unspecified,6635bed5557b3267b70c,linked,Permit number matches a unique saved registry parcel,2000447048,66.4,False
+1523377602268157515,SVR-03190,SVR-03190,listing_or_unspecified,76565a9603d3adac5a9d,linked,Permit number matches a unique saved registry parcel,2001418046,2.0,False
+10265316,STR # 2026-0554,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+925325757640839665,SVR-02621,SVR-02621,listing_or_unspecified,f0f38eac3a0bf95f2417,linked,Permit number matches a unique saved registry parcel,2001409013,115.1,False
+1185635584637835049,STVR #02981,SVR-02981,listing_or_unspecified,5f8e4cea2f0b5b6ed2dc,linked,Permit number matches a unique saved registry parcel,2005307004,137.0,False
+1051607149591036262,STR-025719-2025,STR-025719-2025,listing_or_unspecified,df1c1866ad946fd307f4,linked,Permit number matches a unique saved registry parcel,10115A07132,74.7,False
+887450201368819116,SVR-03071,SVR-03071,listing_or_unspecified,094494e00695b0e8efc4,linked,Permit number matches a unique saved registry parcel,2004435015,0.0,False
+51422551,SVR 02374,SVR-02374,listing_or_unspecified,95dd2c50ded412e5f905,linked,Permit number matches a unique saved registry parcel,2000414007,1.1,False
+12588152,SVR-02487,SVR-02487,listing_or_unspecified,38bf5f34298b75025147,linked,Permit number matches a unique saved registry parcel,2005203009,0.0,False
+1157205183248453331,SVR-02803,SVR-02803,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+20052704,SVR-01682,SVR-01682,listing_or_unspecified,620b61af2d7dd6881c2b,linked,Permit number matches a unique saved registry parcel,2003208025,3.8,False
+1629234207090107811,STR2021-00784,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+31308523,STR2021-00573,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1468361529810034829,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,59.0,False
+1187788470019404644,SVR - 02926,SVR-02926,listing_or_unspecified,481683ba9f046e26aee6,linked,Permit number matches a unique saved registry parcel,2004408021,125.0,False
+577874902660840187,STVR 2026-0432,2026-0432,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+53062809,STR2026-0766,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+50625394,SVR-02408,SVR-02408,listing_or_unspecified,1a6f42dada9b42eef753,linked,Permit number matches a unique saved registry parcel,2001418037,2.9,False
+658821365860190827,SVR-00632,SVR-00632,listing_or_unspecified,9e9909b94a316bb6f836,linked,Permit number matches a unique saved registry parcel,2006501012,136.3,False
+658821365860190827,SVR-01099,SVR-01099,listing_or_unspecified,b1661dcef0e9fd49e726,linked,Permit number matches a unique saved registry parcel,2006501012,136.3,False
+1594503983630470908,SVR  # 03236,SVR-03236,listing_or_unspecified,2fa8e6ebb6d3ba2c22c1,linked,Permit number matches a unique saved registry parcel,2003244001,94.4,False
+24033428,SVR-01009,SVR-01009,listing_or_unspecified,9fb518e1a2d263093aa4,linked,Permit number matches a unique saved registry parcel,2001419055,0.0,False
+600712210875080430,STR2026-0944,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43389174,SVR-03268,SVR-03268,listing_or_unspecified,fcabffce83f976558fdb,linked,Permit number matches a unique saved registry parcel,2004525001,86.0,False
+651554671571141680,SVR-18-01736,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1649375853062470639,SVR-02789,SVR-02789,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1649375853062470639,SVR-02790,SVR-02790,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+700705714259462801,STR2026-1371,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43079945,SVR-02119,SVR-02119,listing_or_unspecified,1b5ef5db394191172ec9,linked,Permit number matches a unique saved registry parcel,2004410010,39.6,False
+1137020705220239410,SVR-02834,SVR-02834,listing_or_unspecified,a0897448eb4b8a2d51fe,linked,Permit number matches a unique saved registry parcel,2003303038,0.0,False
+41876745,STR2026-0507,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+36699311,SVR-01348,SVR-01348,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+700699829624956188,STR2026-1383,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+885422593527395550,STVR# 2026-1127,2026-1127,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1207477526958698040,SVR- 02944,SVR-02944,listing_or_unspecified,762cbb2f7ccedef3d399,linked,Permit number matches a unique saved registry parcel,2006643011,23.4,False
+1618239521038297912,STR2025-0730,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1538535023498737400,STR2026-0324,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1627618189017014301,SVR-02789,SVR-02789,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+23727872,SVR -01478,SVR-01478,listing_or_unspecified,84c386a9090d3ecfdb4b,linked,Permit number matches a unique saved registry parcel,2005302010,39.5,False
+1705857023267791954,SVR-03007,SVR-03007,listing_or_unspecified,76a40a2392c761c8a35e,linked,Permit number matches a unique saved registry parcel,2005314010,0.0,False
+21865500,SVR-00846,SVR-00846,listing_or_unspecified,8d7f16d5763ff83c2339,linked,Permit number matches a unique saved registry parcel,2001527016,2.0,False
+1199890032986508405,SVR-03017,SVR-03017,listing_or_unspecified,41a859bf67c5c1b6bd06,linked,Permit number matches a unique saved registry parcel,2000605041,0.0,False
+848408638303368137,STR2026-0946,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1640736658415736861,SVR#03237,SVR-03237,listing_or_unspecified,3d765a8e1010eee6970f,linked,Permit number matches a unique saved registry parcel,20006A01017,87.5,False
+1356746685255400640,STVR 2026-0389,2026-0389,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1061824254594787543,SVR-02930,SVR-02930,listing_or_unspecified,76559b38dec6d1aac292,linked,Permit number matches a unique saved registry parcel,2001412016,0.7,False
+1334784726480619157,SVR-02744,SVR-02744,listing_or_unspecified,cf91191149fd8f279db3,linked,Permit number matches a unique saved registry parcel,2003223005,126.5,False
+1615327888481280151,SVR 2026-0015,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+29033043,STVR 2026-0363,2026-0363,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1194857266180420053,SVR-01981,SVR-01981,listing_or_unspecified,e5167ea154102b06671b,linked,Permit number matches a unique saved registry parcel,2001533005,0.0,False
+29035201,STVR 2026-0234,2026-0234,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+25909227,SVR-01625,SVR-01625,listing_or_unspecified,70704358d1ad26a33b01,linked,Permit number matches a unique saved registry parcel,2004402004A,115.4,False
+52618796,STVR 2026-0871,2026-0871,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810871836337562615,STR2025-00264,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+53064527,SVR-01616,SVR-01616,listing_or_unspecified,dbbe7e95e9caee87ebd2,linked,Permit number matches a unique saved registry parcel,2005216020,103.3,False
+10266201,STR2025-0603,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+18756995,STR2021-00417,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+32638474,SVR-00992,SVR-00992,listing_or_unspecified,3637b120c781ee782e28,linked,Permit number matches a unique saved registry parcel,2003306012,30.9,False
+32638474,SVR-00993,SVR-00993,listing_or_unspecified,38a35681de28487651e8,linked,Permit number matches a unique saved registry parcel,2003306012,30.9,False
+32638474,SVR-01541,SVR-01541,listing_or_unspecified,7269c111a49c44a6351c,linked,Permit number matches a unique saved registry parcel,2003306012,30.9,False
+1677872480043951768,STR-02937,STR-002937,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1208931022694351940,SVR-02416,SVR-02416,listing_or_unspecified,8868defa8618d6dcb3fb,linked,Permit number matches a unique saved registry parcel,2001411022,105.3,False
+10268369,STR2025-1090,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1136414519124979136,SVR-01906,SVR-01906,listing_or_unspecified,4244badf17420f8c38df,linked,Permit number matches a unique saved registry parcel,2001413025,0.0,False
+31308568,STR2021-00393,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1249946566881615625,STVR #02981,SVR-02981,listing_or_unspecified,5f8e4cea2f0b5b6ed2dc,linked,Permit number matches a unique saved registry parcel,2005307004,75.1,False
+694750560734661389,STR2026-00277,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1410857174924367769,SVR-00703,SVR-00703,listing_or_unspecified,95e88c97eac6d922d66f,linked,Permit number matches a unique saved registry parcel,2001541001,61.6,False
+22184994,SVR-00117,SVR-00117,listing_or_unspecified,c7c5e4f9006a85ac546b,linked,Permit number matches a unique saved registry parcel,2003301002,0.0,False
+810867996992983461,STR2025-00296,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1510306776349012090,SVR 03055,SVR-03055,listing_or_unspecified,21ca05f9edb4c2f06744,linked,Permit number matches a unique saved registry parcel,2003256010,0.0,False
+1549379684392691875,SVR-03204,SVR-03204,listing_or_unspecified,9a8e1d5172f5f5d5f1ed,linked,Permit number matches a unique saved registry parcel,2001408003,0.0,False
+925325777921307500,SVR-02622,SVR-02622,listing_or_unspecified,384b1d63b8c02497ed4a,linked,Permit number matches a unique saved registry parcel,2001409013,64.2,False
+925325777921307500,SVR-02621,SVR-02621,listing_or_unspecified,f0f38eac3a0bf95f2417,linked,Permit number matches a unique saved registry parcel,2001409013,64.2,False
+2250524,STVR-00164,SVR-00164,listing_or_unspecified,84032211b5f2ccd2c963,linked,Permit number matches a unique saved registry parcel,2004414001,182.6,True
+2250524,STVR-03089,SVR-03089,separate,3c1aa25fe82d1812b49c,linked,Permit number matches a unique saved registry parcel,2004414001,182.6,True
+1481928869470416161,SVR - 03193 / 03194,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+752090492578280474,SVR-02613,SVR-02613,listing_or_unspecified,b1142982e36bed96e75a,linked,Permit number matches a unique saved registry parcel,2005321019,0.0,False
+10267898,STR2025-1302,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1769656515223102111,SVR 02754,SVR-02754,listing_or_unspecified,46df714bd2eaace770cc,linked,Permit number matches a unique saved registry parcel,2000523001,0.0,False
+614410268900013524,STR2021-00592,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43044691,STVR# 00508,SVR-00508,listing_or_unspecified,adcd0ecf355062efbde3,linked,Permit number matches a unique saved registry parcel,2003116018,23822.7,True
+52952422,SVR-01971,SVR-01971,listing_or_unspecified,318d919d369068b69595,linked,Permit number matches a unique saved registry parcel,2000436317,0.3,False
+700704175627733138,STR2021-00538,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+22528638,STVR- 01547,SVR-01547,listing_or_unspecified,34cd1801a132d71b7d1f,linked,Permit number matches a unique saved registry parcel,2007404012,4.8,False
+1587928582337988020,STR 2026-1138,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+25864023,SVR-01649,SVR-01649,listing_or_unspecified,86a202da0ad2fcfdf278,linked,Permit number matches a unique saved registry parcel,2003216009,62.0,True
+1450332730516799550,SVR-03139,SVR-03139,listing_or_unspecified,a614b94dd5aa0af635cd,linked,Permit number matches a unique saved registry parcel,2001419029,0.4,False
+12905346,SVR-00496,SVR-00496,listing_or_unspecified,2f2ce7c409287e0c8e62,linked,Permit number matches a unique saved registry parcel,2003254016,36.5,False
+773181946837277678,SVR-00782,SVR-00782,listing_or_unspecified,cc61ef1f0b5f40d98032,linked,Permit number matches a unique saved registry parcel,2001520002,64.6,False
+1160813275767556521,STR2026-0939,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1341358521767293932,STR2025-0747,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1199891602888595700,SVR-00047,SVR-00047,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+19855993,STR2026-0498,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+19053336,STR2021-00723,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1638637113797643405,SVR-03241,SVR-03241,listing_or_unspecified,ae969447a62d71155a48,linked,Permit number matches a unique saved registry parcel,2005229013,74.9,False
+1077474063956662876,SVR 02919,SVR-02919,listing_or_unspecified,542fa374c41b0a041508,linked,Permit number matches a unique saved registry parcel,2005302017,0.0,False
+1141188133002285315,SVR-01419,SVR-01419,listing_or_unspecified,36e093b5c16edd2e06c0,linked,Permit number matches a unique saved registry parcel,2001413032,0.0,False
+592774111142061389,STR2021-01821,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810868820334661023,STR2025-00284,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+49438511,STR2025-0059,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+49438511,STVR #531,SVR-00531,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1055027710503573237,SVR-02721,SVR-02721,listing_or_unspecified,dd1346669a82a89a142e,linked,Permit number matches a unique saved registry parcel,2001505016,0.0,False
+849201451459361118,SVR 02737,SVR-02737,listing_or_unspecified,781ab80199587f852fb3,linked,Permit number matches a unique saved registry parcel,2003242012,2.5,False
+858612914799287701,STR 2026-0382,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+11935045,SVR-02455,SVR-02455,listing_or_unspecified,af88db9b9cfc4373eff3,linked,Permit number matches a unique saved registry parcel,2001530004,1.1,False
+10267950,STR2025-1109,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+47198432,STVR 2026-0299,2026-0299,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+52169154,SVR-02428,SVR-02428,listing_or_unspecified,f191543e21e13b910fa2,linked,Permit number matches a unique saved registry parcel,2003217006,0.5,False
+51322173,STR2025-0147,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+27313147,SVR #01537,SVR-01537,listing_or_unspecified,9ead68ae0a7f304f8d06,linked,Permit number matches a unique saved registry parcel,2003211003,100.7,False
+1737117722742255654,SVR-01107,SVR-01107,listing_or_unspecified,c61ee62639c2a8f3cbee,linked,Permit number matches a unique saved registry parcel,2005314007,92.3,False
+1242748397375346874,SVR-03032,SVR-03032,listing_or_unspecified,75e6fe215b32914a86ba,linked,Permit number matches a unique saved registry parcel,2000605044,0.0,False
+21603846,STR2021-00678,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1382605345199687967,STR2025-1123,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+32281464,STR2025-1085,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1103568573317222985,SVR-002,SVR-00002,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+14147678,SVR-00560,SVR-00560,listing_or_unspecified,aea8adeea6386615a0bd,linked,Permit number matches a unique saved registry parcel,2000528008,0.0,False
+1087826166694685272,SVR-00768,SVR-00768,listing_or_unspecified,958af913dc4656bbed65,linked,Permit number matches a unique saved registry parcel,2001419008,1.4,False
+1113051406719642477,SVR-02736,SVR-02736,listing_or_unspecified,612ae73bef47e3454f95,linked,Permit number matches a unique saved registry parcel,2003242012,0.2,False
+1070978616828850674,SVR 02732,SVR-02732,listing_or_unspecified,044aa1741ec9765b1aa9,linked,Permit number matches a unique saved registry parcel,2001533004,3.9,False
+49564338,SVR02514,SVR-02514,listing_or_unspecified,0c371b4d7b4812f2947a,linked,Permit number matches a unique saved registry parcel,2001536015,48.7,False
+18705028,STR2021-00425,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+864594890119310198,STVR 2026-0376,2026-0376,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1614122116333783823,STR2026-1390,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1242749206411389337,SVR-03031,SVR-03031,listing_or_unspecified,0cdacffd85802d0e7d8b,linked,Permit number matches a unique saved registry parcel,2000605044,0.0,False
+810865978476213489,STR2025-00286,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1417505414886317169,SVR-02659,SVR-02659,listing_or_unspecified,c7b54524a79283d86a61,linked,Permit number matches a unique saved registry parcel,2004524020,0.0,False
+1511665113645217940,STR-025857-2025,STR-025857-2025,listing_or_unspecified,704791199c85ae14e26a,linked,Permit number matches a unique saved registry parcel,1037606053,0.0,False
+924671943121418173,SVR-02783,SVR-02783,listing_or_unspecified,f9063bcf3f7a8cf04fc9,linked,Permit number matches a unique saved registry parcel,2004430024,3.3,False
+558631513306335349,STR2021-01538,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+733119799370776199,SVR-02630,SVR-02630,listing_or_unspecified,6e59090bdb0270c578c9,linked,Permit number matches a unique saved registry parcel,2000444002,2.7,False
+928275204254162097,SVR-02587,SVR-02587,listing_or_unspecified,22235e2073e46c5bd844,linked,Permit number matches a unique saved registry parcel,2001507005,66.1,False
+802097864038402387,STR2021-01455,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1735689395012423193,SVR-03015,SVR-03015,listing_or_unspecified,912b23efa9a02e5f2bd5,linked,Permit number matches a unique saved registry parcel,2003208021,4.0,False
+22751152,SVR-00265,SVR-00265,listing_or_unspecified,ae7401c7af54eae1d99a,linked,Permit number matches a unique saved registry parcel,2004417017,0.0,False
+704188501674942159,STR2021-00620,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+14300439,SVR-00092,SVR-00092,listing_or_unspecified,1b2deec3ed202e72b451,linked,Permit number matches a unique saved registry parcel,2003246003,27.1,False
+38458563,SVR 02099,SVR-02099,listing_or_unspecified,f2f860dead51f0e70eea,linked,Permit number matches a unique saved registry parcel,2001413030,0.0,False
+12601985,SVR-02381,SVR-02381,listing_or_unspecified,3aa2a53dedca71f721bd,linked,Permit number matches a unique saved registry parcel,2005216022,0.0,False
+1284895135284281601,STVR 2026-0296,2026-0296,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+35153772,STR2025-0745,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+50867724,STVR 2025-0831,2025-0831,listing_or_unspecified,af342d57cb689ac17554,linked,Permit number matches a unique saved registry parcel,4000806029,63.2,False
+1187650819082747065,STVR 2026-1244,2026-1244,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1145594413832887218,STVR-02974,SVR-02974,listing_or_unspecified,97a3070babe11f06aff9,linked,Permit number matches a unique saved registry parcel,20006A01019,0.0,False
+4962896,SVR# 00243,SVR-00243,listing_or_unspecified,d43ebcbb8886072ba5aa,linked,Permit number matches a unique saved registry parcel,2004409002,45.8,False
+54019993,STVR# 2026-0600,2026-0600,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43860694,STR2021-00590,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+38132457,SVR-00825,SVR-00825,listing_or_unspecified,eba4d03318c32bc297e1,linked,Permit number matches a unique saved registry parcel,2003211002,0.0,False
+1647935194911521992,SVR-02398,SVR-02398,listing_or_unspecified,2e3171dee01fffc8b2bb,linked,Permit number matches a unique saved registry parcel,2004401005,0.4,False
+559389786453716248,STR-025983-2025,STR-025983-2025,listing_or_unspecified,4b472b79cd2e4f98d67e,linked,Permit number matches a unique saved registry parcel,11008E02092,72.4,False
+10268332,STR2025-1102,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+30067064,SVR-01352,SVR-01352,listing_or_unspecified,a732a080fe14e770f661,linked,Permit number matches a unique saved registry parcel,2004427005,0.0,False
+810868011281103214,STR2026-00297,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+51938627,STR2025-1367,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+593418707777154814,STR2021-01046,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+43380094,STR2026-0574,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+19119263,STVR 2025-0330,2025-0330,listing_or_unspecified,35170b8bebf5b5e603cc,linked,Permit number matches a unique saved registry parcel,4000108012,0.0,False
+1231890569591233591,SVR-01611,SVR-01611,listing_or_unspecified,bdd3431d4ddccc7e6aff,linked,Permit number matches a unique saved registry parcel,2004430013,98.6,False
+52826129,SVR 02446,SVR-02446,listing_or_unspecified,7a6ec38543eca394ab46,linked,Permit number matches a unique saved registry parcel,2000411005,83.9,True
+52630989,STR2026-0514,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+623103831179706794,STR2021-01784,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+22206367,SVR-00118,SVR-00118,listing_or_unspecified,fb5febf2817f08b8fdcb,linked,Permit number matches a unique saved registry parcel,2003301002,0.0,False
+1187816196033778461,STR 2026-0294,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1427192348286732408,SVR-02823,SVR-02823,listing_or_unspecified,8482174ba314674e2f22,linked,Permit number matches a unique saved registry parcel,2000449002,0.0,False
+1046316275927436490,STVR 2026-0302,2026-0302,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1554494877730755760,STVR 2026-1032,2026-1032,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1113836232935487006,STR-026324-2026,STR-026324-2026,listing_or_unspecified,5e26c612df7918953d09,linked,Permit number matches a unique saved registry parcel,1005301009,82.4,False
+52856250,STR2021-00037,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48528795,SVR-2278,SVR-02278,listing_or_unspecified,0fd3f5332889f184ca58,linked,Permit number matches a unique saved registry parcel,2004531014,0.0,False
+20583130,STR 2026-0788,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1558277456302782082,STVR-02975,SVR-02975,listing_or_unspecified,14f0883b7669733ecebb,linked,Permit number matches a unique saved registry parcel,2003211006,0.0,False
+33210992,STR-2090,STR-002090,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+46331373,STR2025-1010,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1572078400357706537,STR-025938,STR-025938,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1677872529445850335,STR-02938,STR-002938,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1167484100056734676,SVR-02993,SVR-02993,listing_or_unspecified,844a7c7db550d63271ed,linked,Permit number matches a unique saved registry parcel,2000410028,46.1,False
+1524633218462584167,SVR-01363,SVR-01363,listing_or_unspecified,ec6c9161548f5623f50c,linked,Permit number matches a unique saved registry parcel,2004311021,0.0,False
+995714989084559218,SVR 02796,SVR-02796,listing_or_unspecified,18b20c40ff027ff235ce,linked,Permit number matches a unique saved registry parcel,2004311026,0.0,False
+38578135,STR2021-00424,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+35148789,SVR-02047,SVR-02047,listing_or_unspecified,9a1692bac647e18b5e4a,linked,Permit number matches a unique saved registry parcel,2001413027,88.3,False
+37047956,SVR-01977,SVR-01977,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+623208460267675576,STR2021-00571,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1389457489196061517,SVR-02530,SVR-02530,listing_or_unspecified,961fed1b8df7c41b17b2,linked,Permit number matches a unique saved registry parcel,2000413056,10.0,False
+1395798085325849883,STVR 2026-0814,2026-0814,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+37491491,SVR-02028,SVR-02028,listing_or_unspecified,25044d6d024d1f853258,linked,Permit number matches a unique saved registry parcel,2005305004,33.0,False
+1732100463519474439,SVR-01935,SVR-01935,listing_or_unspecified,661e500fb8dad5fbc737,linked,Permit number matches a unique saved registry parcel,2003301023,0.2,False
+810868934755274144,STR2025-00298,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+702257097388921497,STR 023671,STR-023671,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+39754936,SVR 01712,SVR-01712,listing_or_unspecified,ec3a188041b01d08e571,linked,Permit number matches a unique saved registry parcel,2004430004,118.9,False
+558645659193662676,STR2021-01502,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1516923125128787364,SVR-00751,SVR-00751,listing_or_unspecified,ed89cd061516c2d604cc,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+1516923125128787364,SVR-00752,SVR-00752,listing_or_unspecified,83d1f567d7d4e2cfed83,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+607067216547013939,SVR-02555,SVR-02555,listing_or_unspecified,76e4a05d16945a2b6568,linked,Permit number matches a unique saved registry parcel,2004402021,155.1,False
+659358073607959345,STR-025615-2025,STR-025615-2025,listing_or_unspecified,3da36ee7dfb2de34d358,linked,Permit number matches a unique saved registry parcel,1010001009,109.6,False
+31308533,STR2021-00597,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+54063814,SVR02329,SVR-02329,listing_or_unspecified,4c918603480c665b7ac5,linked,Permit number matches a unique saved registry parcel,2003261003,0.0,False
+26352199,SVR-02891,SVR-02891,listing_or_unspecified,30fe7dcf3903f1adf14a,linked,Permit number matches a unique saved registry parcel,2003208004,111.8,False
+1513365945184496939,SVR-00751,SVR-00751,listing_or_unspecified,ed89cd061516c2d604cc,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+1513365945184496939,SVR-00752,SVR-00752,listing_or_unspecified,83d1f567d7d4e2cfed83,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+1513365945184496939,SVR-00753,SVR-00753,listing_or_unspecified,c53db9241910c149d526,linked,Permit number matches a unique saved registry parcel,2003208008,0.0,False
+547796117055595492,SVR-02522,SVR-02522,listing_or_unspecified,aae41398cd8fb37eb000,linked,Permit number matches a unique saved registry parcel,2003301022,0.5,False
+1670460204430401882,SVR-03090,SVR-03090,listing_or_unspecified,b8b3a11f039cd331cdd9,linked,Permit number matches a unique saved registry parcel,2006606013,148.8,False
+40402108,SVR-02109,SVR-02109,listing_or_unspecified,4dd728203a9629eae206,linked,Permit number matches a unique saved registry parcel,2004408027,79.2,False
+984117344532117549,SVR-02729,SVR-02729,listing_or_unspecified,ab7873e285d6e9596b1f,linked,Permit number matches a unique saved registry parcel,2004529010,0.0,False
+984117344532117549,SVR-02730,SVR-02730,listing_or_unspecified,9903097e98b6a61f9a02,linked,Permit number matches a unique saved registry parcel,2004529010,0.0,False
+1389261973774714056,STR # 007396,PERM-7396,listing_or_unspecified,2ba3229ad06091777b25,linked,Permit number matches a unique saved registry parcel,5001003006,239.1,False
+1676337074801652178,SVR-03311,SVR-03311,listing_or_unspecified,64e2fe6c092f2023c5ae,linked,Permit number matches a unique saved registry parcel,2006628012,102.4,False
+1055025612145039138,SVR-02720,SVR-02720,listing_or_unspecified,6e1812a68eae41346da9,linked,Permit number matches a unique saved registry parcel,2001505016,0.0,False
+620866546544969231,STR2021-00427,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1669279757741668594,SVR-03107,SVR-03107,listing_or_unspecified,21fab01bcce56d3eef74,linked,Permit number matches a unique saved registry parcel,2006606013,102.8,False
+17586018,SVR-00754,SVR-00754,listing_or_unspecified,14e6e15ee2128c74e404,linked,Permit number matches a unique saved registry parcel,2001419033,0.0,False
+954458785132344963,SVR 02490,SVR-02490,listing_or_unspecified,3c8cc94fb94014c0140b,linked,Permit number matches a unique saved registry parcel,2005301003,111.2,False
+41876697,STR2021-00635,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1542229670651604103,STR2026-0840,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1318916638504681004,STVR 2026-0098,2026-0098,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+48675605,SVR-2226,SVR-02226,listing_or_unspecified,93e1e0a8a168a90be34c,linked,Permit number matches a unique saved registry parcel,2004413014,0.0,False
+1427712140192420253,SVR-02904,SVR-02904,listing_or_unspecified,1ccc8ad96b6d1a2e50f9,linked,Permit number matches a unique saved registry parcel,2005215011,0.0,False
+734727173607697847,STR2022-00287,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+874455304107629084,SVR-02761,SVR-02761,listing_or_unspecified,97dc85e2d41281473c74,linked,Permit number matches a unique saved registry parcel,2001505015,108.1,False
+1468378309039478927,SVR-03137,SVR-03137,listing_or_unspecified,07a47bd767bf4f06b19e,linked,Permit number matches a unique saved registry parcel,2001506006,111.5,False
+48527750,SVR-2134,SVR-02134,listing_or_unspecified,7e3529789f3090ab6215,linked,Permit number matches a unique saved registry parcel,2004531014A,0.0,False
+819239572550565821,SVR-02679,SVR-02679,listing_or_unspecified,7e547e3fbce68121860c,linked,Permit number matches a unique saved registry parcel,2004421020,73.9,True
+38105905,SVR-00089,SVR-00089,listing_or_unspecified,0017ac0851a624460a61,linked,Permit number matches a unique saved registry parcel,2005311021,2.5,False
+1724159603348078036,STR-03289,STR-003289,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1701709119441934046,STR2025-0144,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+715953215168325118,SVR-01097,SVR-01097,listing_or_unspecified,252a663cad523ac90337,linked,Permit number matches a unique saved registry parcel,2006501012,97.3,False
+704185825899530172,STR2021-00570,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+52163347,SVR-02430,SVR-02430,listing_or_unspecified,5414f80c31190da0f8ec,linked,Permit number matches a unique saved registry parcel,2003217006,0.5,False
+10265689,STR2025-1128,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+52033104,SVR-02389,SVR-02389,listing_or_unspecified,501d36b875d6226d03e2,linked,Permit number matches a unique saved registry parcel,2003210013,120.9,False
+1289447836418885110,SVR 03058,SVR-03058,listing_or_unspecified,1b414a11c493605507fc,linked,Permit number matches a unique saved registry parcel,2004423017,0.0,False
+26390237,STR2021-00515,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1362332109988136400,SVR-03110,SVR-03110,listing_or_unspecified,f74bcf27d56a783b3719,linked,Permit number matches a unique saved registry parcel,2000632003,16.7,False
+1231890600422761094,SVR-02536,SVR-02536,listing_or_unspecified,da8237d90815d36db3e1,linked,Permit number matches a unique saved registry parcel,2001411016,170.3,False
+1711061116824505996,SVR 02226,SVR-02226,listing_or_unspecified,93e1e0a8a168a90be34c,linked,Permit number matches a unique saved registry parcel,2004413014,0.0,False
+48028832,STVR 2026-0336,2026-0336,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1108124082343673909,STR 2026-0474,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+934205861756893522,SVR 02755,SVR-02755,listing_or_unspecified,efae6334efc546d49de2,linked,Permit number matches a unique saved registry parcel,2000523001,30.3,False
+26023275,STVR-01583,SVR-01583,listing_or_unspecified,a409a5f096b58415e174,linked,Permit number matches a unique saved registry parcel,2004408025,0.0,False
+22447750,SVR-02577,SVR-02577,listing_or_unspecified,0178210ab5aef791bed8,linked,Permit number matches a unique saved registry parcel,2001419059,1.3,False
+693687611365638512,SVR-02191,SVR-02191,listing_or_unspecified,b349e979eefdfd14ac01,linked,Permit number matches a unique saved registry parcel,2001545009,8.2,False
+1055037458352688277,SVR-02722,SVR-02722,listing_or_unspecified,d9044b693c75b8acf606,linked,Permit number matches a unique saved registry parcel,2001505016,0.0,False
+1183441043262678472,SVR-01978,SVR-01978,listing_or_unspecified,3cbd22e3ad2bd27b3a1e,linked,Permit number matches a unique saved registry parcel,2001533005,2.0,False
+1183441043262678472,SVR-01979,SVR-01979,listing_or_unspecified,76091b9cff88f670db89,linked,Permit number matches a unique saved registry parcel,2001533005,2.0,False
+1183441043262678472,SVR-01980,SVR-01980,listing_or_unspecified,83d0fc6e959afc67c7df,linked,Permit number matches a unique saved registry parcel,2001533005,2.0,False
+1183441043262678472,SVR-01981,SVR-01981,listing_or_unspecified,e5167ea154102b06671b,linked,Permit number matches a unique saved registry parcel,2001533005,2.0,False
+810868024802830581,STR2025-00293,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1158776389721135127,SVR-00840,SVR-00840,listing_or_unspecified,1c4c7d10fc641658108a,linked,Permit number matches a unique saved registry parcel,2000309011,0.0,False
+819241639333503169,SVR-02678,SVR-02678,listing_or_unspecified,4f799b6d7aa044a0829c,linked,Permit number matches a unique saved registry parcel,2004421020,110.4,True
+1350300262399915925,STR-025625,STR-025625,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+40865700,SVR-02064,SVR-02064,listing_or_unspecified,aaf5de06a3d4a385fd99,linked,Permit number matches a unique saved registry parcel,2001413031,1.3,False
+40865700,SVR-02065,SVR-02065,listing_or_unspecified,df800883a39380620dc9,linked,Permit number matches a unique saved registry parcel,2001413031,1.3,False
+40865700,SVR-02063,SVR-02063,listing_or_unspecified,934b23025a79b48c8a7a,linked,Permit number matches a unique saved registry parcel,2001413031,1.3,False
+1370971370742223429,SVR-02922,SVR-02922,listing_or_unspecified,b6bea1f7bc3d59aeb6d2,linked,Permit number matches a unique saved registry parcel,2004311016,0.0,False
+1370971370742223429,SVR-02923,SVR-02923,listing_or_unspecified,ff9a278dc08cbe26a8ef,linked,Permit number matches a unique saved registry parcel,2004311016,0.0,False
+819249904201951672,SVR-02967,SVR-02967,listing_or_unspecified,30e9668c1e620f3ff456,linked,Permit number matches a unique saved registry parcel,2004526007,0.3,False
+1329742645835649810,STR2026-0934,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+810869684798541160,STR2026-00274,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1033526222995586219,SVR-03312,SVR-03312,listing_or_unspecified,8c793a86d47791ebe4b0,linked,Permit number matches a unique saved registry parcel,2006545005,126.1,False
+27311671,SVR-00974,SVR-00974,listing_or_unspecified,ec18785d8de607e06181,linked,Permit number matches a unique saved registry parcel,2000411011,14.4,False
+952842305537284774,STVR 2025-0809,2025-0809,listing_or_unspecified,5cd677f601133846322b,linked,Permit number matches a unique saved registry parcel,4000814025,117.5,False
+1345307853074582311,SVR-03079,SVR-03079,listing_or_unspecified,5514eaa1a4476dbd2915,linked,Permit number matches a unique saved registry parcel,2005323019,2.0,False
+700746803138455878,STR2021-00564,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,
+1126991317759056330,SVR-02959,SVR-02959,listing_or_unspecified,8b53adf9b8f0de053185,linked,Permit number matches a unique saved registry parcel,2005305011,0.0,False
+885439380065131022,STR2026-1104,,listing_or_unspecified,,review,No unique mapped primary permit parcel,,,

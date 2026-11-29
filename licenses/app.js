@@ -5,13 +5,18 @@ const labels={license_not_shown:'License number not detected in listing',unlicen
 const midTermLabel='Mid-term rental · conditional STVR exemption';
 const midTermColor='#7939a8';
 const missingNumberWithPermit=r=>!r.conflicting_property_matches&&r.license_display==='not_shown_in_saved_text'&&Boolean(r.matched_permits);
-const listingStatus=r=>r.rental_term_note?midTermLabel:(r.category==='license_not_shown'||(r.category==='review'&&missingNumberWithPermit(r)))?labels.license_not_shown:r.license_marker_status||labels[r.category];
+const listingStatus=r=>r.rental_term_note?midTermLabel:r.category==='license_not_shown'&&r.license_display==='shown'?'License number detected · registry match unresolved':(r.category==='license_not_shown'||(r.category==='review'&&missingNumberWithPermit(r)))?labels.license_not_shown:r.license_marker_status||labels[r.category];
 const privacyRadiusText=radius=>!Number.isFinite(radius)?'Unavailable':
  radius===0?'0 m (Airbnb marks this location as exact)':radius+' m';
 const privacyRadiusField=radius=>'<b>Airbnb privacy radius:</b> '+esc(privacyRadiusText(radius));
 const airbnbRooms=row=>'<b>Airbnb bedrooms:</b> '+esc(row.bedrooms??'Not recorded')+'<br><b>Airbnb bathrooms:</b> '+esc(row.bathrooms??'Not recorded');
 const normalizeSearch=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 const searchQuery=value=>{const raw=String(value??'').trim(),match=raw.match(/(?:https?:\/\/)?(?:www\.)?airbnb\.[^/\s]+\/rooms\/(\d+)/i);return match?match[1]:normalizeSearch(raw)};
+function permitEvidence(result){
+ if(!result?.displayed?.length)return '';
+ const entries=result.displayed.map(item=>'<li>'+esc(item.displayed)+(item.normalized&&normalizeSearch(item.displayed)!==normalizeSearch(item.normalized)?' → '+esc(item.normalized):'')+(item.scope==='separate'?' · described as a separate rental':'')+(item.source_ids?.length?' · listed in saved registry':' · not matched to a saved registry record')+'</li>').join('');
+ return '<h4>License numbers in saved listing text</h4><ul>'+entries+'</ul>';
+}
 function propertyJurisdiction(row,features){
  if(!row.coordinate_basis||!row.latitude||!row.longitude)return null;
  const x=Number(row.longitude),y=Number(row.latitude);if(!Number.isFinite(x)||!Number.isFinite(y))return null;
@@ -44,34 +49,40 @@ function popupContent(r){
  const status=listingStatus(r);
  const capacity=r.advertised_over_capacity>0?`<p><b>Advertised over listed capacity by ${esc(r.advertised_over_capacity)}</b><br>Airbnb advertises ${esc(r.advertised_capacity)} guests. ${r.combined_license_capacity?`The unit permits list ${esc(r.combined_license_capacity)} combined.<br>${r.capacity_permits.map(p=>`Unit ${esc(p.unit)} · ${esc(p.permit)} · ${esc(p.capacity)}`).join('<br>')}`:`The permit limit is ${esc(r.legal_limit)} guests.`}</p>`:'';
 
- return `<section class="listing-popup"><h3>${esc(r.listing_title||'Airbnb '+r.airbnb)}</h3><div>${value(r.rental_type)}</div><p><b>${addressLabel}:</b> ${esc(r.address)} ${esc(r.unit)}<br><b>Host:</b> ${value(r.host_name)}<br><b>Advertised capacity:</b> ${value(r.advertised_capacity)}<br>${airbnbRooms(r)}<br>${privacyRadiusField(r.privacy_radius_meters)}<br><b>Legal limit:</b> ${r.legal_limit?esc(r.legal_limit)+' (license record)':'Not established'}</p><p class="popup-status" style="border-color:${r.rental_term_note?midTermColor:colors[(r.category==='review'&&missingNumberWithPermit(r))?'license_not_shown':r.category]}">${esc(status)}${r.reported_on?' · Reported':''}${r.removed_on||r.removed_reason?' · Removed':''}</p>${r.removed_reason||r.removed_on?savedHostDetails(r):''}${capacity}${r.removed_reason?`<p><b>☠️ Removed:</b> ${esc(r.removed_reason)}</p>`:r.removed_on?`<p><b>Removed:</b> Listing reported removed from Airbnb (${esc(r.removed_on)}).</p>`:''}${r.reported_on?`<p><b>Reported:</b> ${esc(r.report_note||'Complaint submitted, per reviewer')} (${esc(r.reported_on)}).</p>`:''}<p><b>Licensing jurisdiction:</b> ${esc(r.jurisdiction)}${r.jurisdiction_basis?'<br><small>'+esc(r.jurisdiction_basis)+'</small>':''}<br>${esc(r.category==='outside_scope'?'No local license list in this audit':r.matched_permits||((r.licensed_exact_unit||r.licensed_parcel_association)?'Listed as licensed · permit number not supplied':'No matching active license record'))}</p>${r.rental_term_note?`<p><b>Rental term:</b> ${esc(r.rental_term_note)} ${button(r.rental_term_source,'Savannah STVR rules')}</p>`:''}${r.license_unit_evidence?`<p><b>Licensed unit:</b> ${esc(r.license_unit_evidence)} ${button(r.license_unit_source,r.license_unit_source_label||'Rental operator listing')}</p>`:''}${r.parcel_license_note?`<p><b>Permit scope:</b> ${esc(r.parcel_license_note)}</p>`:r.category==='review'&&missingNumberWithPermit(r)?'<p><b>Permit scope:</b> Address association; coverage for this specific rental unit remains unresolved.</p>':''}${r.licensed_parcel_association?`<p><b>License basis:</b> ${esc(r.license_match_basis)}. Presumed parcel-level coverage.</p>`:''}<p><b>Address proof:</b><br>${r.address_correction_note?esc(r.address_correction_note):'User-confirmed photo match to the Realtor property. This is the research address, not an exact address disclosed by Airbnb.'}</p><div class="popup-actions">${r.realtor_url?button(r.realtor_url,r.property_label?(r.property_label==='Google Maps'?'Google Maps address search':r.property_label+' listing'):r.address_only?'Realtor property listing':'Realtor listing (evidence 1)'):''}${r.address_proof_url?button(r.address_proof_url,r.address_only?'Address evidence (Google Maps)':'Address correction (Zillow)'):''}${(r.additional_property_links||[]).map(x=>button(x.url,x.label+' listing')).join('')}${r.photo_match_evidence?button(r.photo_match_evidence,'Photo match (evidence 2)'):''}${r.report_pdf?button(r.report_pdf,r.report_receipt_only?'View submission receipt (PDF)':'View complaint and receipt (PDF)'):''}${button(r.airbnb_url,'View listing')}</div><div class="popup-actions secondary-actions">${button(report(),'Report address info','secondary')}${button(report(r.matched_permits||''),'Report license info','secondary')}${button(dead,'Report dead listing','secondary')}${button(complaint,'Submit a complaint','secondary')}</div>${r.rental_term_note?'':`<small>${esc(r.classification_note)}</small>`}</section>`;
+ return `<section class="listing-popup"><h3>${esc(r.listing_title||'Airbnb '+r.airbnb)}</h3><div>${value(r.rental_type)}</div><p><b>${addressLabel}:</b> ${esc(r.address)} ${esc(r.unit)}<br><b>Host:</b> ${value(r.host_name)}<br><b>Advertised capacity:</b> ${value(r.advertised_capacity)}<br>${airbnbRooms(r)}<br>${privacyRadiusField(r.privacy_radius_meters)}<br><b>Legal limit:</b> ${r.legal_limit?esc(r.legal_limit)+' (license record)':'Not established'}</p><p class="popup-status" style="border-color:${r.rental_term_note?midTermColor:colors[(r.category==='review'&&missingNumberWithPermit(r))?'license_not_shown':r.category]}">${esc(status)}${r.reported_on?' · Reported':''}${r.removed_on||r.removed_reason?' · Removed':''}</p>${r.removed_reason||r.removed_on?savedHostDetails(r):''}${capacity}${r.removed_reason?`<p><b>☠️ Removed:</b> ${esc(r.removed_reason)}</p>`:r.removed_on?`<p><b>Removed:</b> Listing reported removed from Airbnb (${esc(r.removed_on)}).</p>`:''}${r.reported_on?`<p><b>Reported:</b> ${esc(r.report_note||'Complaint submitted, per reviewer')} (${esc(r.reported_on)}).</p>`:''}<p><b>Licensing jurisdiction:</b> ${esc(r.jurisdiction)}${r.jurisdiction_basis?'<br><small>'+esc(r.jurisdiction_basis)+'</small>':''}<br>${esc(r.category==='outside_scope'?'No local license list in this audit':r.matched_permits||((r.licensed_exact_unit||r.licensed_parcel_association)?'Listed as licensed · permit number not supplied':'No matching active license record'))}</p>${permitEvidence(r.permit_detection)}${r.rental_term_note?`<p><b>Rental term:</b> ${esc(r.rental_term_note)} ${button(r.rental_term_source,'Savannah STVR rules')}</p>`:''}${r.license_unit_evidence?`<p><b>Licensed unit:</b> ${esc(r.license_unit_evidence)} ${button(r.license_unit_source,r.license_unit_source_label||'Rental operator listing')}</p>`:''}${r.parcel_license_note?`<p><b>Permit scope:</b> ${esc(r.parcel_license_note)}</p>`:r.category==='review'&&missingNumberWithPermit(r)?'<p><b>Permit scope:</b> Address association; coverage for this specific rental unit remains unresolved.</p>':''}${r.licensed_parcel_association?`<p><b>License basis:</b> ${esc(r.license_match_basis)}. Presumed parcel-level coverage.</p>`:''}<p><b>Address proof:</b><br>${r.address_correction_note?esc(r.address_correction_note):'User-confirmed photo match to the Realtor property. This is the research address, not an exact address disclosed by Airbnb.'}</p><div class="popup-actions">${r.realtor_url?button(r.realtor_url,r.property_label?(r.property_label==='Google Maps'?'Google Maps address search':r.property_label+' listing'):r.address_only?'Realtor property listing':'Realtor listing (evidence 1)'):''}${r.address_proof_url?button(r.address_proof_url,r.address_only?'Address evidence (Google Maps)':'Address correction (Zillow)'):''}${(r.additional_property_links||[]).map(x=>button(x.url,x.label+' listing')).join('')}${r.photo_match_evidence?button(r.photo_match_evidence,'Photo match (evidence 2)'):''}${r.report_pdf?button(r.report_pdf,r.report_receipt_only?'View submission receipt (PDF)':'View complaint and receipt (PDF)'):''}${button(r.airbnb_url,'View listing')}</div><div class="popup-actions secondary-actions">${button(report(),'Report address info','secondary')}${button(report(r.matched_permits||''),'Report license info','secondary')}${button(dead,'Report dead listing','secondary')}${button(complaint,'Submit a complaint','secondary')}</div>${r.rental_term_note?'':`<small>${esc(r.classification_note)}</small>`}</section>`;
 }
 async function main(){const response=await fetch('license_audit.json'),data=await response.json();
  const manualResponse=await fetch('manual_license_audit.json?t='+Date.now(),{cache:'no-store'});if(!manualResponse.ok)throw Error('User-confirmed matches unavailable');
  const manualRecords=await manualResponse.json(),overriddenIds=new Set(manualRecords.filter(x=>x.override_previous).map(x=>String(x.airbnb)));data.records=data.records.filter(x=>!overriddenIds.has(String(x.airbnb)));for(const row of manualRecords)if(!data.records.some(existing=>String(existing.airbnb)===String(row.airbnb)&&existing.normalized_address===row.normalized_address))data.records.push(row);
+ let permitMatches={};try{const response=await fetch('permit_matches.json?t='+Date.now(),{cache:'no-store'});if(response.ok)permitMatches=(await response.json()).listings||{}}catch{}
+ for(const row of data.records){const detection=permitMatches[String(row.airbnb)];if(!detection)continue;
+  row.permit_detection=detection;if(detection.displayed.some(x=>x.normalized)){row.license_display='shown';row.displayed_numbers=detection.displayed.filter(x=>x.normalized).map(x=>x.displayed).join(' | ')}
+  const sameParcel=detection.status==='linked'&&String(row.assessor_pin||'').replace(/[^a-z0-9]/gi,'').toUpperCase()===detection.parcel_pin;
+  if(sameParcel&&row.category==='license_not_shown'){row.category='license_shown';row.classification_note='License number detected in saved listing text and associated with this parcel in the saved registry.'}
+ }
  const boundaryResponse=await fetch('municipalities.geojson');if(!boundaryResponse.ok)throw Error('Property jurisdiction boundaries unavailable');const boundaries=await boundaryResponse.json();
  for(const row of data.records){const actual=propertyJurisdiction(row,boundaries.features);if(!actual)continue;
   if(actual!==row.jurisdiction){row.jurisdiction=actual;row.agency='';row.category='review';row.matched_permits='';row.numeric_license_matches='';row.licensed_exact_unit=false;row.licensed_parcel_association=false;row.legal_limit='';row.advertised_over_capacity=null;row.combined_license_capacity=null;row.capacity_permits=[];row.classification_note='Property jurisdiction corrected from the real property coordinates; license coverage needs review.'}
   row.jurisdiction_basis='Real property coordinates and SAGIS municipal boundaries';
  }
- const selected=document.body.dataset.category||'all';let records=data.records.filter(r=>selected==='all'||r.category===selected||(selected==='license_not_shown'&&r.category==='review'&&missingNumberWithPermit(r)));document.getElementById('summary').textContent=`${records.length} user-confirmed listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
+ const selected=document.body.dataset.category||'all';let records=data.records.filter(r=>selected==='all'||(r.category===selected&&!(selected==='license_not_shown'&&r.license_display==='shown'))||(selected==='license_not_shown'&&r.category==='review'&&missingNumberWithPermit(r)));document.getElementById('summary').textContent=`${records.length} user-confirmed listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
 const links=r=>`<a href="${escHtml(r.airbnb_url)}" target="_blank" rel="noopener">Airbnb listing</a> · <a href="${escHtml(r.realtor_url)}" target="_blank" rel="noopener">${escHtml(r.property_label==='Google Maps'?'Google Maps address search':(r.property_label||'Realtor')+' listing')}</a>${(r.additional_property_links||[]).map(x=>` · <a href="${escHtml(x.url)}" target="_blank" rel="noopener">${escHtml(x.label)} listing</a>`).join('')}`;
 function render(){const query=searchQuery(document.getElementById('search')?.value||''),rows=records.filter(r=>normalizeSearch([r.airbnb,r.address,r.jurisdiction,r.host_name,r.listing_title,r.airbnb_url].join(' ')).includes(query));document.getElementById('rows').innerHTML=rows.map(r=>`<tr data-airbnb="${escHtml(r.airbnb)}"><td><a href="${escHtml(r.airbnb_url)}">${esc(r.airbnb)}</a><br>${esc(r.address)} ${esc(r.unit)}<br>${esc(r.address_label||(r.address_only?'User-corrected address':r.conflicting_property_matches?'Conflicting verified address matches':'Photo-verified address'))}</td><td>${esc(listingStatus(r))}<br>${esc(r.jurisdiction)}</td><td>${esc(r.matched_permits||'No active record matched')}<br>${esc(r.source_status)}</td><td>${esc(r.license_display)}<br>${esc(r.displayed_numbers)}</td><td>${links(r)}<br>${esc(r.classification_note)}${r.rental_term_note?'<br>'+esc(r.rental_term_note):''}</td></tr>`).join('');if(window.applyMapIssueTableFilter)window.applyMapIssueTableFilter()}
 render();if(document.getElementById('search'))document.getElementById('search').oninput=render;
 if(document.getElementById('map')){
- const rejected=await renderMap(records);
+ const rejected=await renderMap(records,permitMatches);
  records=records.filter(row=>!rejected.has(row));
  document.getElementById('summary').textContent=`${records.length} listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
  render();
 }
 }
 
-async function renderMap(listings){
+async function renderMap(listings,permitMatches={}){
  const map=L.map('map',{preferCanvas:true,zoomControl:false}).setView([32.03,-81.1],11);
  L.control.zoom({position:'topright'}).addTo(map);
  const restoredView=window.setupMapMemory?window.setupMapMemory(map):false;
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
- const overlays={}, markers=[], issueLayers=[];
+ const overlays={}, markers=[], issueLayers=[];let selectedHost='',searchParcelPins=null,searchParcelRows=null;
  const trackIssueLayer=(owner,item,ids=[])=>{issueLayers.push({owner,item,ids:ids.filter(Boolean).map(String)});return item};
  const group=name=>overlays[name]??=(L.layerGroup().addTo(map));
  const link=(url,label)=>'<a href="'+escHtml(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
@@ -154,6 +165,7 @@ async function renderMap(listings){
   const entry={marker,layer,content,radius};
   markers.push(entry);
   marker.on('click',()=>{
+   if(row.airbnb)selectedHost=scrapes[String(row.airbnb)]?.host_name||roomDetails[String(row.airbnb)]?.host||row.host_name||'';
    const center=map.latLngToLayerPoint(marker.getLatLng());
    const neighbors=markers.filter(other=>other!==entry&&map.hasLayer(other.layer)&&other.layer.hasLayer(other.marker)&&
     center.distanceTo(map.latLngToLayerPoint(other.marker.getLatLng()))<=radius+other.radius);
@@ -167,8 +179,10 @@ async function renderMap(listings){
   const response=await fetch(path);if(!response.ok)throw Error('Map source unavailable: '+path);return response.json();
  }));
  const scrapes=sources.airbnb_scrapes?.listings||{};
+ for(const [aid,result] of Object.entries(permitMatches))if(scrapes[aid]&&result.displayed.some(item=>item.normalized))scrapes[aid]={...scrapes[aid],display_status:'shown',displayed_numbers:result.displayed.filter(item=>item.normalized).map(item=>item.displayed)};
  let listingJurisdictions={};
  try{const response=await fetch('candidate_data/listing_jurisdictions.json?v=2');if(response.ok)listingJurisdictions=await response.json()}catch{}
+ for(const [aid,result] of Object.entries(permitMatches))if(result.status==='linked'&&!listingJurisdictions[aid]?.matched)listingJurisdictions[aid]={jurisdiction:result.jurisdiction,basis:'permit',matched:true};
  let zeroRadiusUnclaimed=null;
  try{const response=await fetch('candidate_data/zero_radius_unclaimed_license.json?v=1');if(response.ok)zeroRadiusUnclaimed=await response.json()}catch{}
  let zeroRadiusNear10=null;
@@ -210,9 +224,9 @@ async function renderMap(listings){
   html:renderMarker('<circle cx="11" cy="11" r="5" fill="#fff" stroke="#2269af" stroke-width="2"/>'+reportSlash)});
  const approximateIds=new Set();
  const propertyMarkers=new Map();
- function geometry(aid,record,property,layer,permitContext='',lineColor=centerColor){
+ function geometry(aid,record,property,layer,permitContext='',lineColor=centerColor,ignoreRange=false){
   if(!record?.center)return;
-  if(outOfRange(aid,property))property=null;
+  if(!ignoreRange&&outOfRange(aid,property))property=null;
   const center=record.center;
   const radius=record.radius_meters;
   const companyLink=link('https://www.airbnb.com/rooms/'+aid,'Airbnb listing');
@@ -230,6 +244,7 @@ async function renderMap(listings){
   const marker=L.marker(center,{pane:'airbnb-centers',icon:record.removed_reason?skullIcon():reportedIds.has(aid)?reportedCenterIcon:centerIcon,
    title:(record.removed_reason?'Removed from Airbnb: ':'Airbnb location: ')+visibleText(record.title||aid)});
   marker.on('click',()=>{
+   selectedHost=record.host_name||roomDetails[aid]?.host||'';
    const linkedMarker=property&&propertyMarkers.get(aid);
    if(linkedMarker)linkedMarker.fire('click');
    else {
@@ -371,6 +386,24 @@ async function renderMap(listings){
   if(marker)propertyMarkers.set(row.airbnb,marker);
   if(row.airbnb===requestedListing)requestedPin=marker;
  }
+ // Permit-derived associations remain distinct from user-confirmed photo matches.
+ for(const [aid,result] of Object.entries(permitMatches)){
+  if(result.status!=='linked'||alreadyLinked.has(aid)||approximateIds.has(aid))continue;
+  const record=scrapes[aid];if(!record?.center)continue;
+  const property=[Number(result.latitude),Number(result.longitude)];if(!property.every(Number.isFinite))continue;
+  const allSourceIds=[...new Set(result.displayed.flatMap(item=>item.source_ids||[]))];
+  const licenseRows=allSourceIds.map(id=>registryById.get(id)).filter(Boolean);
+  const title=(record.title||'Airbnb '+aid)+' · '+result.address;
+  const context='<p>Property location associated with a license number found in saved listing text.</p>'+permitEvidence(result)+registryInfo(licenseRows);
+  const centerMarker=geometry(aid,record,property,geometryLayer,context,green,true);
+  const addressSearch='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(result.address+', '+result.jurisdiction+', GA');
+  const html='<section class="listing-popup"><h3>'+esc(record.title||'Airbnb '+aid)+'</h3><p><b>Address from license record:</b> '+esc(result.address)+
+   '<br><b>Licensing jurisdiction:</b> '+esc(result.jurisdiction)+'<br>'+privacyRadiusField(record.radius_meters)+'<br>'+airbnbRooms(record)+'</p>'+context+
+   '<p>License-number association from saved records; verify current license and unit details.</p>'+link(addressSearch,'Google Maps address search')+' · '+link('https://www.airbnb.com/rooms/'+aid,'Airbnb listing')+'</section>';
+  const marker=point({airbnb:aid,latitude:property[0],longitude:property[1]},group('Airbnb permit-number matches'),{title,html},green,'#fff',8)||centerMarker;
+  if(marker)propertyMarkers.set(aid,marker);
+  if(aid===requestedListing&&marker)requestedPin=marker;
+ }
  const reviewedIds=new Set(listings.map(row=>row.airbnb));
  const countyFlagged=new Set(sources.county_likely_unlicensed.map(row=>row.airbnb));
  for(const [aid,record] of Object.entries(scrapes)){
@@ -473,7 +506,7 @@ async function renderMap(listings){
  map.createPane('licensed-parcels');
  map.getPane('licensed-parcels').style.zIndex=370;
  const parcelRenderer=L.canvas({pane:'licensed-parcels'});
- overlays['Licensed parcels (green fill)']=L.geoJSON(parcels,{pane:'licensed-parcels',renderer:parcelRenderer,
+ const licensedParcels=L.geoJSON(parcels,{pane:'licensed-parcels',renderer:parcelRenderer,
   style:{color:'#08713b',weight:1.4,opacity:.85,fillColor:'#28a856',fillOpacity:.3},
   onEachFeature:(feature,layer)=>{
    const records=feature.properties.license_source_ids.map(id=>registryById.get(id)).filter(Boolean);
@@ -481,6 +514,8 @@ async function renderMap(listings){
    layer.bindPopup('<h3>'+esc(addresses.join(' / ')||'Licensed parcel')+'</h3><p>SAGIS parcel '+esc(feature.properties.pin)+
     '</p>'+registryInfo(records),popupOptions());
   }}).addTo(map);
+ overlays['Licensed parcels (green fill)']=licensedParcels;
+ const licensedParcelLayers=[];licensedParcels.eachLayer(layer=>licensedParcelLayers.push(layer));
  // Load only tiles visible at street-level zoom; the digest fields remain intact.
  const nearbyPane=map.createPane('nearby-parcels');
  nearbyPane.style.zIndex=375;
@@ -488,21 +523,26 @@ async function renderMap(listings){
  overlays['Parcels within 550 m of a saved Airbnb center']=nearbyLayer;
  const loadedTiles=new Map();
  let manifest=null;
- const parcelPopup=feature=>'<h3>Parcel details</h3><p>Within 550 m of at least one saved Airbnb map center. Proximity alone does not identify the listing.</p><dl>'+Object.entries(feature.properties||{}).map(([k,v])=>'<dt><b>'+esc(k)+'</b></dt><dd>'+esc(v==null?'Not recorded':typeof v==='object'?JSON.stringify(v):v)+'</dd>').join('')+'</dl>';
+ const parcelPopup=feature=>'<h3>Parcel details</h3><p>Within 550 m of at least one saved Airbnb map center. Proximity alone does not identify the listing.</p><dl>'+Object.entries(feature.properties||{}).map(([k,v])=>'<dt><b>'+esc(k)+'</b></dt><dd'+(/^owner\d*$/i.test(k)?' data-parcel-owner="1"':'')+'>'+esc(v==null?'Not recorded':typeof v==='object'?JSON.stringify(v):v)+'</dd>').join('')+'</dl>';
  let nearbyGeneration=0;
  async function refreshNearby(){
   const generation=++nearbyGeneration;
-  if(!map.hasLayer(nearbyLayer)||map.getZoom()<15){nearbyLayer.clearLayers();return}
+  if(!map.hasLayer(nearbyLayer)||(map.getZoom()<15&&searchParcelRows===null)){nearbyLayer.clearLayers();return}
   if(!manifest){const response=await fetch('nearby_parcels/manifest.json');if(!response.ok)throw Error('Nearby parcel manifest unavailable');manifest=await response.json()}
   const b=map.getBounds(),wanted=[];
-  for(let x=Math.floor(b.getWest()*50);x<=Math.floor(b.getEast()*50);x++)for(let y=Math.floor(b.getSouth()*50);y<=Math.floor(b.getNorth()*50);y++){
+  if(searchParcelRows!==null){for(const row of searchParcelRows){const [west,south,east,north]=row.bounds;if(east>=b.getWest()&&west<=b.getEast()&&north>=b.getSouth()&&south<=b.getNorth()&&row.tile)wanted.push(row.tile)}}
+  else for(let x=Math.floor(b.getWest()*50);x<=Math.floor(b.getEast()*50);x++)for(let y=Math.floor(b.getSouth()*50);y<=Math.floor(b.getNorth()*50);y++){
    const name=manifest.tiles[`${x},${y}`];if(name)wanted.push(name);
   }
-  await Promise.all(wanted.map(async name=>{
-   if(!loadedTiles.has(name))loadedTiles.set(name,fetch('nearby_parcels/'+name).then(r=>{if(!r.ok)throw Error('Nearby parcel tile unavailable');return r.json()}));
-   await loadedTiles.get(name);
-  }));
-  if(generation!==nearbyGeneration||!map.hasLayer(nearbyLayer)||map.getZoom()<15)return;
+  const uniqueWanted=[...new Set(wanted)];
+  for(let offset=0;offset<uniqueWanted.length;offset+=6){
+   if(generation!==nearbyGeneration)return;
+   await Promise.all(uniqueWanted.slice(offset,offset+6).map(async name=>{
+    if(!loadedTiles.has(name))loadedTiles.set(name,fetch('nearby_parcels/'+name).then(r=>{if(!r.ok)throw Error('Nearby parcel tile unavailable');return r.json()}).catch(error=>{loadedTiles.delete(name);throw error}));
+    await loadedTiles.get(name);
+   }));
+  }
+  if(generation!==nearbyGeneration||!map.hasLayer(nearbyLayer)||(map.getZoom()<15&&searchParcelRows===null))return;
   nearbyLayer.clearLayers();
   const seen=new Set(),visible=[],view=map.getBounds().pad(.1);
   const inView=geometry=>{
@@ -511,11 +551,18 @@ async function renderMap(listings){
    if(!geometry?.coordinates)return false;visit(geometry.coordinates);
    return east>=view.getWest()&&west<=view.getEast()&&north>=view.getSouth()&&south<=view.getNorth();
   };
-  for(const name of wanted){const tile=await loadedTiles.get(name);for(const feature of tile.features){
+  for(const name of uniqueWanted){const tile=await loadedTiles.get(name);for(const feature of tile.features){
    const id=feature.properties?.OBJECTID??JSON.stringify(feature.geometry);
-   if(seen.has(id))continue;seen.add(id);if(inView(feature.geometry))visible.push(feature);
+   if(seen.has(id))continue;seen.add(id);const parcelPin=String(feature.properties?.PIN||'').replace(/[^a-z0-9]/gi,'').toUpperCase();if((searchParcelPins===null||searchParcelPins.has(parcelPin))&&inView(feature.geometry))visible.push(feature);
   }}
-  L.geoJSON({type:'FeatureCollection',features:visible},{pane:'nearby-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>l.bindPopup(parcelPopup(f),popupOptions())}).addTo(nearbyLayer);
+  L.geoJSON({type:'FeatureCollection',features:visible},{pane:'nearby-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
+   l.bindPopup(parcelPopup(f),popupOptions());l.on('popupopen',event=>{
+    if(!selectedHost||!window.CandidateFinder)return;
+    for(const node of event.popup.getElement().querySelectorAll('[data-parcel-owner]')){
+     const original=node.textContent;window.CandidateFinder.highlightOwnerName(original,selectedHost).then(html=>{if(event.popup.isOpen()&&node.isConnected)node.innerHTML=html}).catch(()=>{});
+    }
+   });
+  }}).addTo(nearbyLayer);
  }
  let nearbyTimer;
  const scheduleNearby=()=>{clearTimeout(nearbyTimer);nearbyTimer=setTimeout(()=>refreshNearby().catch(e=>console.error(e)),150)};
@@ -546,7 +593,7 @@ async function renderMap(listings){
   const add=(id,tag)=>{id=String(id);if(!tags.has(id))tags.set(id,new Set());tags.get(id).add(tag)};
   for(const [id,record] of Object.entries(scrapes)){
    const row=auditById.get(String(id));
-   if(row?.category==='review'||(!row&&!(record.pooler_permits||[]).length))add(id,'unresolved');
+   if(row?.category==='review'||(!row&&!(record.pooler_permits||[]).length&&permitMatches[id]?.status!=='linked'))add(id,'unresolved');
    if(row?.category==='unlicensed')add(id,'unlicensed');
    if(row?.license_display==='not_shown_in_saved_text'||record.display_status==='not_shown_in_saved_text')add(id,'no_number');
    if(row&&listingJurisdictions[id]?.matched&&!row.conflicting_property_matches&&row.category!=='outside_scope'&&!row.matched_permits&&!row.licensed_exact_unit&&!row.licensed_parcel_association){
@@ -566,7 +613,7 @@ async function renderMap(listings){
   for(const checkbox of checks){const n=[...tags.values()].filter(t=>t.has(checkbox.value)).length;document.getElementById('issue-count-'+checkbox.value).textContent=n.toLocaleString()}
   const saved=window.mapFilterMemory?.read(),issueValues=new Set(checks.map(x=>x.value)),jurisdictionValues=new Set(jurisdictionChecks.map(x=>x.value));
   const allListingIds=new Set([...Object.keys(scrapes),...sources.county_likely_unlicensed.map(row=>String(row.airbnb)),...sources.manual_locations.map(row=>String(row.airbnb)),...listings.map(row=>String(row.airbnb))]);
-  let searchIds=null;
+  let searchIds=null,searchNearbyWasVisible=null,searchNote='';
   if(saved&&Array.isArray(saved.issues)&&Array.isArray(saved.jurisdictions)){
    for(const checkbox of checks)checkbox.checked=saved.issues.includes(checkbox.value);
    for(const checkbox of jurisdictionChecks)checkbox.checked=saved.jurisdictions.includes(checkbox.value);
@@ -583,6 +630,10 @@ async function renderMap(listings){
    const areas=new Set(jurisdictionChecks.filter(x=>x.checked).map(x=>x.value));
    const restricted=active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||searchIds!==null||jurisdictionChecks.some(x=>!x.checked);
    const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)&&(!excludeUnclaimed.checked||!zeroRadiusUnclaimed?.[id])&&(!zeroFar.checked||(scrapes[id]?.radius_meters===0&&!zeroRadiusNear10?.[id]))&&(searchIds===null||searchIds.has(id))};
+   if(searchIds!==null){if(searchNearbyWasVisible===null)searchNearbyWasVisible=map.hasLayer(nearbyLayer);if(!map.hasLayer(nearbyLayer))map.addLayer(nearbyLayer)}
+   else if(searchNearbyWasVisible!==null){if(!searchNearbyWasVisible&&map.hasLayer(nearbyLayer))map.removeLayer(nearbyLayer);searchNearbyWasVisible=null}
+   for(const layer of licensedParcelLayers){const pid=String(layer.feature?.properties?.pin||'').replace(/[^a-z0-9]/gi,'').toUpperCase(),show=searchParcelPins===null||searchParcelPins.has(pid);if(show&&!licensedParcels.hasLayer(layer))licensedParcels.addLayer(layer);else if(!show&&licensedParcels.hasLayer(layer))licensedParcels.removeLayer(layer)}
+   scheduleNearby();
    if(restricted){
     for(const entry of issueLayers)if(entry.ids.some(matches)&&!priorLayers.has(entry.owner)){
      priorLayers.set(entry.owner,map.hasLayer(entry.owner));if(!map.hasLayer(entry.owner))map.addLayer(entry.owner);
@@ -591,7 +642,9 @@ async function renderMap(listings){
    for(const entry of issueLayers){const show=!restricted||entry.ids.some(matches);if(show&&!entry.owner.hasLayer(entry.item))entry.owner.addLayer(entry.item);else if(!show&&entry.owner.hasLayer(entry.item))entry.owner.removeLayer(entry.item)}
    if(!restricted){for(const [owner,wasVisible] of priorLayers)if(!wasVisible&&map.hasLayer(owner))map.removeLayer(owner);priorLayers=new Map()}
    const total=[...allListingIds].filter(matches).length;
-   message.textContent=restricted?`${total.toLocaleString()} ${total===1?'listing matches':'listings match'} the current filters. Listings can match more than one issue.`:'Showing all map layers. Select issues and use the button to filter.';
+   const parcelCount=searchParcelPins===null?'':` · ${searchParcelPins.size.toLocaleString()} matching ${searchParcelPins.size===1?'parcel':'parcels'}`;
+   message.textContent=restricted?`${total.toLocaleString()} ${total===1?'listing matches':'listings match'} the current filters${parcelCount}. Listings can match more than one issue.`:'Showing all map layers. Select issues and use the button to filter.';
+   const topStatus=document.getElementById('map-search-status');if(topStatus)topStatus.textContent=searchIds===null?'':`${total.toLocaleString()} ${total===1?'listing':'listings'}${parcelCount}${searchNote?' · '+searchNote:''}`;
    window.applyMapIssueTableFilter=()=>document.querySelectorAll('#rows tr[data-airbnb]').forEach(tr=>{tr.hidden=restricted&&!matches(tr.dataset.airbnb)});
    window.applyMapIssueTableFilter();
    button.textContent=active?'Clear issue filter':'Show only selected issues';button.setAttribute('aria-pressed',String(active));
@@ -602,18 +655,23 @@ async function renderMap(listings){
   [...jurisdictionChecks,unmatched,zeroRadius,excludeUnclaimed,zeroFar].forEach(checkbox=>checkbox.onchange=applyIssues);
   if(active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||jurisdictionChecks.some(x=>!x.checked))applyIssues();
   const mapSearch=document.getElementById('map-search'),suggestions=document.getElementById('map-search-suggestions'),searchStatus=document.getElementById('map-search-status'),tableSearch=document.getElementById('search');
-  const searchable=[];const byCell=new Map();
+  const searchable=[],pinToIds=new Map(),idToPins=new Map();
+  const normalizePin=value=>String(value||'').replace(/[^a-z0-9]/gi,'').toUpperCase();
+  const associate=(id,value)=>{const p=normalizePin(value);id=String(id);if(!p||!id)return;if(!pinToIds.has(p))pinToIds.set(p,new Set());pinToIds.get(p).add(id);if(!idToPins.has(id))idToPins.set(id,new Set());idToPins.get(id).add(p)};
+  for(const row of listings)if(!row.conflicting_property_matches)for(const p of String(row.assessor_pin||'').split('|'))associate(row.airbnb,p);
+  for(const [id,result] of Object.entries(permitMatches))if(result.status==='linked')associate(id,result.parcel_pin);
+  for(const row of sources.manual_locations||[])if(listingJurisdictions[String(row.airbnb)]?.matched)associate(row.airbnb,row.parcel_pin);
+  for(const [id,record] of Object.entries(scrapes))if(listingJurisdictions[id]?.matched)for(const sourceId of record.pooler_permits||[]){const r=registryById.get(sourceId);if(r)associate(id,r.sagis_pin||r.parcel_pin)}
   for(const id of allListingIds){
    const row=auditById.get(id)||{},record=scrapes[id]||{},flag=flags.get(id)||{},detail=roomDetails[id]||{};
    const permits=(record.pooler_permits||[]).map(x=>registryById.get(x)).filter(Boolean);
-   const entry={id,title:record.title||row.listing_title||'',host:detail.host||record.host_name||row.host_name||'',address:row.address||flag.address||permits.map(x=>x.normalized_address).join(' / '),center:record.center};
-   entry.text=normalizeSearch([id,entry.title,entry.host,entry.address,row.normalized_address,flag.street,permits.map(x=>x.permit).join(' ')].join(' '));searchable.push(entry);
-   if(Array.isArray(entry.center)&&entry.center.length===2){const cell=Math.floor(entry.center[0]*100)+','+Math.floor(entry.center[1]*100);if(!byCell.has(cell))byCell.set(cell,[]);byCell.get(cell).push(entry)}
+   const entry={id,title:record.title||row.listing_title||'',host:detail.host||record.host_name||row.host_name||'',address:row.address||permitMatches[id]?.address||flag.address||permits.map(x=>x.normalized_address).join(' / '),center:record.center};
+   entry.text=normalizeSearch([id,entry.title,entry.host,entry.address,row.normalized_address,row.jurisdiction,row.assessor_pin,flag.street,record.occupancy,record.bedrooms,record.bathrooms,permits.map(x=>x.permit).join(' '),(permitMatches[id]?.displayed||[]).map(x=>x.displayed+' '+x.normalized).join(' ')].join(' '));searchable.push(entry);
   }
-  let parcelIndex=null,parcelPromise=null,searchTimer=null,searchVersion=0;
+  let parcelIndex=null,parcelByPin=null,parcelPromise=null,searchTimer=null,searchVersion=0;
   function ensureParcelIndex(){
    if(parcelIndex)return Promise.resolve(parcelIndex);
-   if(!parcelPromise){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);parcelPromise=fetch('candidate_data/parcel_search_index.json?v=1',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Address index unavailable');return r.json()}).then(rows=>parcelIndex=rows.map(r=>({address:r[0],city:r[1],pin:r[2],bounds:r.slice(3),text:normalizeSearch(r[0]+' '+r[1])}))).catch(error=>{parcelPromise=null;throw error}).finally(()=>clearTimeout(timeout))}
+   if(!parcelPromise){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);parcelPromise=fetch('candidate_data/parcel_search_index.json?v=2',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Address index unavailable');return r.json()}).then(rows=>{parcelIndex=rows.map(r=>({address:r[0],city:r[1],pin:r[2],bounds:r.slice(3,7),owner:[...new Set([r[7],r[8],r[9]].filter(Boolean))].join(' / '),tile:r[10],text:normalizeSearch([r[0],r[1],r[2],r[7],r[8],r[9]].join(' '))}));parcelByPin=new Map(parcelIndex.map(row=>[normalizePin(row.pin),row]));return parcelIndex}).catch(error=>{parcelPromise=null;throw error}).finally(()=>clearTimeout(timeout))}
    return parcelPromise;
   }
   function closeSuggestions(){suggestions.hidden=true;mapSearch.setAttribute('aria-expanded','false')}
@@ -629,25 +687,24 @@ async function renderMap(listings){
   async function updateSearch(closeAfter=false){
    const version=++searchVersion,raw=mapSearch.value,query=searchQuery(raw),isUrl=/(?:https?:\/\/)?(?:www\.)?airbnb\.[^/\s]+\/rooms\//i.test(raw);
    if(tableSearch&&tableSearch.value!==raw){tableSearch.value=raw;tableSearch.dispatchEvent(new Event('input'))}
-   if(!query){searchIds=null;searchStatus.textContent='';closeSuggestions();applyIssues();return}
+   if(!query){searchIds=null;searchParcelPins=null;searchParcelRows=null;searchNote='';closeSuggestions();applyIssues();return}
    const found=searchable.filter(x=>x.text.includes(query)),ids=new Set(found.map(x=>x.id)),items=[];
    for(const item of found){const description=[item.title,item.host?'Host: '+item.host:'',item.address].filter(Boolean).join(' · ');items.push({label:'Airbnb '+item.id+(description?' · '+description:''),value:item.id,id:item.id,center:item.center})}
    let parcels=[];let indexError=false;
-   if(!isUrl&&query.length>=3&&!/^\d{6,}$/.test(query)){
-    if(!parcelIndex){searchIds=ids;searchStatus.textContent='Loading address suggestions…';if(!closeAfter)showSuggestions(items);applyIssues()}
-    try{const index=await ensureParcelIndex();if(version!==searchVersion)return;parcels=index.filter(x=>x.text.includes(query));}catch{indexError=true}
+   if(query.length>=2){
+    if(!parcelIndex){searchIds=ids;searchParcelPins=new Set();searchParcelRows=[];searchNote='Loading parcel search…';if(!closeAfter)showSuggestions(items);applyIssues()}
+    try{const index=await ensureParcelIndex();if(version!==searchVersion)return;if(!isUrl)parcels=index.filter(x=>x.text.includes(query));}catch{indexError=true}
    }
    if(version!==searchVersion)return;
-   const seen=new Set();
+   const seen=new Set(),pins=new Set();
    for(const parcel of parcels){
-    const [west,south,east,north]=parcel.bounds,label=[parcel.address,parcel.city].filter(Boolean).join(', '),normal=normalizeSearch(label);
-    if(!seen.has(normal)){seen.add(normal);items.push({label:label+' · parcel',value:label,center:[(south+north)/2,(west+east)/2]})}
-    const dy=550/110574,dx=550/(111320*Math.cos(((south+north)/2)*Math.PI/180));
-    for(let y=Math.floor((south-dy)*100);y<=Math.floor((north+dy)*100);y++)for(let x=Math.floor((west-dx)*100);x<=Math.floor((east+dx)*100);x++){
-     for(const entry of byCell.get(y+','+x)||[]){const [lat,lon]=entry.center,deltaY=Math.max(south-lat,0,lat-north)*110574,deltaX=Math.max(west-lon,0,lon-east)*111320*Math.cos(lat*Math.PI/180);if(Math.hypot(deltaX,deltaY)<=550)ids.add(entry.id)}
-    }
+    const [west,south,east,north]=parcel.bounds,label=[parcel.address,parcel.city].filter(Boolean).join(', '),normal=normalizeSearch(label),pid=normalizePin(parcel.pin);pins.add(pid);
+    for(const id of pinToIds.get(pid)||[])ids.add(id);
+    if(!seen.has(normal)){seen.add(normal);items.push({label:label+' · parcel'+(parcel.owner?' · Owner: '+parcel.owner:''),value:label,center:[(south+north)/2,(west+east)/2]})}
    }
-   searchIds=ids;searchStatus.textContent=indexError?'Address suggestions are unavailable; listing ID, name, and saved address search still works.':parcels.length?'Address results include listings near matching parcel bounds; proximity is not a confirmed match.':'';
+   for(const id of ids)for(const pid of idToPins.get(id)||[])pins.add(pid);
+   searchIds=ids;searchParcelPins=pins;searchParcelRows=parcelByPin?[...pins].map(pid=>parcelByPin.get(pid)).filter(Boolean):[];
+   searchNote=indexError?'Parcel search unavailable; listing ID, name, and saved address search still works.':'';
    if(closeAfter)closeSuggestions();else showSuggestions(items);applyIssues();
   }
   function scheduleSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(()=>updateSearch(),180)}

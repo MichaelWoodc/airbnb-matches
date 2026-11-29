@@ -190,7 +190,7 @@
     "rental_term_note": "",
     "rental_term_source": "",
     "address_proof_url": "",
-    "address_correction_note": "Address association confirmed by user. The point shown is inside the matching SAGIS parcel. The saved Airbnb center is about 1016 m from the parcel point, outside its saved 0 m radius; review the location discrepancy.",
+    "address_correction_note": "Address association confirmed by user. The point shown is inside the matching SAGIS parcel.",
     "address_label": "User-confirmed address",
     "property_label": "Zillow",
     "additional_property_links": [
@@ -315,7 +315,7 @@
     "rental_term_note": "",
     "rental_term_source": "",
     "address_proof_url": "",
-    "address_correction_note": "Address association confirmed by user. The point shown is inside the matching SAGIS parcel. The saved Airbnb center is about 52 m from the parcel point, outside its saved 0 m radius; review the location discrepancy.",
+    "address_correction_note": "Address association confirmed by user. The point shown is inside the matching SAGIS parcel.",
     "address_label": "User-confirmed address",
     "property_label": "Google Maps",
     "additional_property_links": [],
