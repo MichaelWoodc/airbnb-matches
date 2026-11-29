@@ -79,8 +79,12 @@ if(document.getElementById('map')){
 
 async function renderMap(listings,permitMatches={}){
  const map=L.map('map',{preferCanvas:true,zoomControl:false}).setView([32.03,-81.1],11);
+ const urlParams=new URLSearchParams(location.search);
  L.control.zoom({position:'topright'}).addTo(map);
  const restoredView=window.setupMapMemory?window.setupMapMemory(map):false;
+ const linkLat=Number(urlParams.get('lat')),linkLon=Number(urlParams.get('lon')),linkZoom=Number(urlParams.get('zoom'));
+ if(urlParams.has('lat')&&urlParams.has('lon')&&Number.isFinite(linkLat)&&Number.isFinite(linkLon)&&Math.abs(linkLat)<=90&&Math.abs(linkLon)<=180)
+  map.setView([linkLat,linkLon],Number.isFinite(linkZoom)&&linkZoom>=0&&linkZoom<=19?linkZoom:17,{animate:false});
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
  const overlays={}, markers=[], issueLayers=[];let selectedHost='',searchParcelPins=null,searchParcelRows=null;
  const trackIssueLayer=(owner,item,ids=[])=>{issueLayers.push({owner,item,ids:ids.filter(Boolean).map(String)});return item};
@@ -90,6 +94,24 @@ async function renderMap(listings,permitMatches={}){
  const licensed=r=>['licensed','source_listed'].includes(r.license_state);
  const arcLicensed=r=>!!r.permit&&/(^|;\s*)Licensed STR($|;)/i.test(r.status);
  const mapElement=map.getContainer();
+ function sharedURL({listingId,parcelPin,candidatePin,point}={}){
+  const url=new URL(location.href);url.search='';url.hash='';const center=point||map.getCenter();
+  url.searchParams.set('lat',center.lat.toFixed(6));url.searchParams.set('lon',center.lng.toFixed(6));url.searchParams.set('zoom',String(map.getZoom()));
+  if(listingId)url.searchParams.set('airbnb',listingId);
+  if(parcelPin)url.searchParams.set('parcel',parcelPin);
+  if(candidatePin)url.searchParams.set('candidate',candidatePin);
+  return url.toString();
+ }
+ async function copyLink(button,url){
+  try{await navigator.clipboard.writeText(url);button.textContent='Link copied';setTimeout(()=>{if(button.isConnected)button.textContent=button.dataset.label||'Copy link'},2200)}
+  catch{window.prompt('Copy this link:',url)}
+ }
+ document.getElementById('copy-map-link')?.addEventListener('click',event=>copyLink(event.currentTarget,sharedURL()));
+ mapElement.addEventListener('click',event=>{
+  const button=event.target.closest('[data-share-candidate]');if(!button)return;
+  event.stopPropagation();const listingId=map._popup?.options?.listingId;
+  if(listingId)copyLink(button,sharedURL({listingId,candidatePin:button.dataset.shareCandidate}));
+ });
  const popupPadding=12;
  function visibleMapBounds(){
   const bounds=mapElement.getBoundingClientRect();
@@ -121,6 +143,13 @@ async function renderMap(listings,permitMatches={}){
   const dx=shift(card.left,card.right,bounds.left+popupPadding,bounds.right-popupPadding);
   const dy=shift(card.top,card.bottom,bounds.top+popupPadding,bounds.bottom-popupPadding);
   if(dx||dy)map.panBy([dx,dy],{animate:false});
+  if(popup.options.listingId||popup.options.parcelPin){
+   const wrapper=popup.getElement().querySelector('.leaflet-popup-content-wrapper');
+   if(wrapper&&!wrapper.querySelector('.popup-copy-link')){
+    const button=document.createElement('button');button.type='button';button.className='popup-copy-link';button.textContent='Copy link';
+    L.DomEvent.disableClickPropagation(button);button.addEventListener('click',()=>copyLink(button,sharedURL({listingId:popup.options.listingId,parcelPin:popup.options.parcelPin,point:popup.getLatLng()})));wrapper.prepend(button);
+   }
+  }
   fittingPopup=false;
  });
  map.on('popupclose',({popup})=>{
@@ -315,7 +344,7 @@ async function renderMap(listings,permitMatches={}){
   '<li>'+esc(r.status||'Status not supplied')+(r.permit?' · '+esc(r.permit):'')+' · '+link(r.source_url,'Layer '+r.layer)+'</li>').join('')+'</ul>':'';
  const flagInfo=row=>row?'<p><b>Chatham County likely-unlicensed listings:</b> This Airbnb appears on the '+link(row.source_url,'source list')+'.</p>':'';
  const represented=new Set(), mergedSourceIds=new Set(), mergedListings=new Map();
- const requestedListing=new URLSearchParams(location.search).get('airbnb');
+ const requestedListing=urlParams.get('airbnb');
  const alreadyLinked=new Set();
  let requestedPin=null;
  function listingMarker(row,content,isLicensed,groupName){
@@ -553,7 +582,7 @@ async function renderMap(listings,permitMatches={}){
  function appendLicensedDetails(layer,pinValue,records,initial){
   const rawRecords=records.map(row=>'<dl>'+Object.entries(row).map(([key,value])=>'<dt><b>'+esc(key)+'</b></dt><dd>'+esc(value==null?'Not recorded':typeof value==='object'?JSON.stringify(value):value)+'</dd>').join('')+'</dl>').join('');
   const content=document.createElement('div');content.innerHTML=initial+(rawRecords?'<h4>All saved license record fields</h4>'+rawRecords:'')+'<div class="licensed-parcel-extra">Loading property details…</div>';
-  layer.bindPopup(content,popupOptions());
+  layer.bindPopup(content,{...popupOptions(),parcelPin:normalizeParcelPin(pinValue)});
   layer.on('popupopen',event=>{
    const popup=event.popup;
    licensedParcelDetails(pinValue).then(result=>{
@@ -638,7 +667,7 @@ async function renderMap(listings,permitMatches={}){
   L.geoJSON({type:'FeatureCollection',features:visible},{pane:'licensed-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
    const associated=licensesByParcel.get(normalizeParcelPin(f.properties?.PIN));
    if(associated?.length)appendLicensedDetails(l,f.properties.PIN,associated,parcelPopup(f)+'<h4>License records</h4>'+registryInfo(associated));
-   else l.bindPopup(parcelPopup(f),popupOptions());
+   else l.bindPopup(parcelPopup(f),{...popupOptions(),parcelPin:normalizeParcelPin(f.properties?.PIN)});
    const number=parcelHouseNumber(f.properties?.PropAddress_Full);
    if(map.getZoom()>=18&&number&&(!associated?.length||!map.hasLayer(licensedParcels)))l.bindTooltip(esc(number),{permanent:true,direction:'center',className:'parcel-address-label',interactive:false});
    l.on('popupopen',event=>{
@@ -798,7 +827,25 @@ async function renderMap(listings,permitMatches={}){
   mapSearch.addEventListener('keydown',event=>{if(event.key==='Escape')closeSuggestions();else if(event.key==='ArrowDown'&&!suggestions.hidden){event.preventDefault();suggestions.querySelector('button')?.focus()}});
   if(tableSearch)tableSearch.addEventListener('input',()=>{if(mapSearch.value!==tableSearch.value){mapSearch.value=tableSearch.value;scheduleSearch()}});
  }
- if(requestedPin&&map.hasLayer(requestedPin)&&!(restoredView&&performance.getEntriesByType('navigation')[0]?.type==='reload')){map.setView(requestedPin.getLatLng(),17,{animate:false});requestedPin.fire('click')}
+ const requestedParcel=normalizeParcelPin(urlParams.get('parcel'));
+ if(requestedParcel){
+  let target=licensedParcelLayers.find(layer=>normalizeParcelPin(layer.feature?.properties?.pin)===requestedParcel);
+  if(target){if(!map.hasLayer(licensedParcels))licensedParcels.addTo(map);if(!licensedParcels.hasLayer(target))licensedParcels.addLayer(target);map.setView(target.getBounds().getCenter(),Math.max(17,map.getZoom()),{animate:false});target.openPopup()}
+  else{
+   try{
+    const response=await fetch('candidate_data/parcel_search_index.json?v=2');if(!response.ok)throw Error('Parcel index unavailable');
+    const index=await response.json(),entry=index.find(row=>normalizeParcelPin(row[2])===requestedParcel);
+    if(entry?.[10]){
+     const tileResponse=await fetch('nearby_parcels/'+entry[10]);if(!tileResponse.ok)throw Error('Parcel data unavailable');
+     const tile=await tileResponse.json(),feature=tile.features.find(f=>normalizeParcelPin(f.properties?.PIN)===requestedParcel);
+     if(feature){const layer=L.geoJSON(feature,{pane:'licensed-parcels',renderer:parcelRenderer,style:{color:'#6c5592',weight:2,fillOpacity:.15}}).addTo(map);target=layer.getLayers()[0];target.bindPopup(parcelPopup(feature),{...popupOptions(),parcelPin:requestedParcel});map.setView(target.getBounds().getCenter(),Math.max(17,map.getZoom()),{animate:false});target.openPopup()}
+    }
+   }catch(error){console.error('Shared parcel unavailable',error)}
+  }
+ }else if(requestedPin){
+  const entry=issueLayers.find(item=>item.item===requestedPin);if(entry&&!map.hasLayer(entry.owner))entry.owner.addTo(map);if(entry&&!entry.owner.hasLayer(requestedPin))entry.owner.addLayer(requestedPin);
+  if(map.hasLayer(requestedPin)){map.setView(requestedPin.getLatLng(),urlParams.has('zoom')&&linkZoom>=0&&linkZoom<=19?linkZoom:17,{animate:false});requestedPin.fire('click')}
+ }
  return rejected;
 }
 

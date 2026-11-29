@@ -312,5 +312,20 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-36917618",
+    "airbnb": "36917618",
+    "address": "2426 Easy St, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/36917618",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/2426-Easy-St_Savannah_GA_31406_M65934-69421",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795987527.4787805,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]
