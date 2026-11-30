@@ -39,7 +39,7 @@ def existing(aid, field):
     name = {'host': 'host_name', 'occupancy': 'occupancy', 'title': 'title'}.get(field, field)
     audit_name = {'host': 'host_name', 'occupancy': 'advertised_capacity', 'title': 'listing_title'}.get(field, field)
     return any(known(x) for x in [detail.get(field), record.get(name)] + [r.get(audit_name) for r in by_id[aid]])
-fields = ('host', 'bedrooms', 'bathrooms', 'occupancy', 'title')
+fields = ('host', 'bedrooms', 'bathrooms', 'occupancy', 'title', 'rental_type')
 targets = {aid: tuple(field for field in fields if not existing(aid, field)) for aid in site_ids}
 targets = {aid: missing for aid, missing in targets.items() if missing and aid in folders}
 print(f'Site listings: {len(site_ids)}; local folders: {len(folders)}; with missing fields and local folders: {len(targets)}', flush=True)
@@ -92,6 +92,46 @@ def parse_file(folder, missing):
                     value = '0.5'
         if value is not None:
             result['bathrooms'] = float(value)
+    # Airbnb's sharingConfig is a structured summary for this specific listing.
+    needed = set(missing) - set(result)
+    saved_json = folder / 'page_data.json'
+    if needed.intersection(('rental_type', 'bedrooms', 'bathrooms', 'occupancy')) and saved_json.is_file():
+        with saved_json.open('r', encoding='utf-8-sig', errors='replace') as stream:
+            head = ''
+            while len(head) < 2_000_000:
+                chunk = stream.read(65536)
+                if not chunk:
+                    break
+                head += chunk
+                if re.search(r'"sharingConfig"\s*:\s*\{[^{}]*"propertyType"\s*:[^{}]*\}', head):
+                    break
+        for match in re.finditer(r'"sharingConfig"\s*:\s*\{', head):
+            try:
+                config = json.JSONDecoder().raw_decode(head, match.end()-1)[0]
+            except (ValueError, TypeError):
+                continue
+            if not isinstance(config, dict) or config.get('__typename') != 'PdpSharingConfig':
+                continue
+            property_type = config.get('propertyType')
+            if 'rental_type' in needed and isinstance(property_type, str) and known(property_type):
+                result['rental_type'] = property_type.strip()
+            capacity = config.get('personCapacity')
+            if 'occupancy' in needed and isinstance(capacity, (int, float)) and not isinstance(capacity, bool) and capacity > 0:
+                result['occupancy'] = int(capacity)
+            title = config.get('title') if isinstance(config.get('title'), str) else ''
+            if 'bedrooms' in needed:
+                bedrooms = re.search(r'\b(\d+(?:\.\d+)?)\s+bedrooms?\b', title, re.I)
+                if bedrooms:
+                    result['bedrooms'] = float(bedrooms.group(1))
+                elif re.search(r'(?:^studio\s+in\b|[·•�]\s*studio\s*(?:[·•�]|$))', title, re.I):
+                    result['bedrooms'] = 0
+            if 'bathrooms' in needed:
+                baths = re.search(r'\b(\d+(?:\.\d+)?)\s+(?:shared\s+|private\s+)?(?:baths?|bathrooms?)\b', title, re.I)
+                if baths:
+                    result['bathrooms'] = float(baths.group(1))
+                elif re.search(r'\b(?:shared\s+|private\s+)?half[- ]bath\b', title, re.I):
+                    result['bathrooms'] = .5
+            break
     return result
 
 def inspect(item):

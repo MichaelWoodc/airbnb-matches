@@ -80,10 +80,10 @@ async function main(){const response=await fetch('license_audit.json'),data=awai
    !(pin&&activePins.has(jurisdiction+'|'+pin))&&!(address&&activeAddresses.has(jurisdiction+'|'+address)));
  }
  let roomDetails={};
- try{const response=await fetch('candidate_data/listing_details.json?v=truenas-missing-details-1');if(response.ok)roomDetails=await response.json()}catch{}
+ try{const response=await fetch('candidate_data/listing_details.json?v=truenas-type-details-2');if(response.ok)roomDetails=await response.json()}catch{}
  for(const row of data.records){const detail=roomDetails[String(row.airbnb)]||{};
   row.host_name=row.host_name||detail.host;row.bedrooms=row.bedrooms??detail.bedrooms;row.bathrooms=row.bathrooms??detail.bathrooms;
-  row.advertised_capacity=row.advertised_capacity??detail.occupancy;row.listing_title=row.listing_title||detail.title;
+  row.advertised_capacity=row.advertised_capacity??detail.occupancy;row.listing_title=row.listing_title||detail.title;row.rental_type=row.rental_type||detail.rental_type;
  }
  const selected=document.body.dataset.category||'all';let records=data.records.filter(r=>selected==='all'||(r.category===selected&&!(selected==='license_not_shown'&&r.license_display==='shown'))||(selected==='license_not_shown'&&r.category==='review'&&missingNumberWithPermit(r)));document.getElementById('summary').textContent=`${records.length} user-confirmed listing/property associations · refreshed ${new Date(data.generated_unix*1000).toLocaleString()}`;
 const links=r=>`<a href="${escHtml(r.airbnb_url)}" target="_blank" rel="noopener">Airbnb listing</a> · <a href="${escHtml(r.realtor_url)}" target="_blank" rel="noopener">${escHtml(r.property_label==='Google Maps'?'Google Maps address search':(r.property_label||'Realtor')+' listing')}</a>${(r.additional_property_links||[]).map(x=>` · <a href="${escHtml(x.url)}" target="_blank" rel="noopener">${escHtml(x.label)} listing</a>`).join('')}`;
@@ -241,7 +241,7 @@ async function renderMap(listings,permitMatches={},roomDetails={}){
  for(const [aid,detail] of Object.entries(roomDetails))if(scrapes[aid]){
   scrapes[aid]={...scrapes[aid],host_name:detail.host||scrapes[aid].host_name,
    bedrooms:detail.bedrooms??scrapes[aid].bedrooms,bathrooms:detail.bathrooms??scrapes[aid].bathrooms,
-   occupancy:scrapes[aid].occupancy??detail.occupancy,title:scrapes[aid].title||detail.title};
+   occupancy:scrapes[aid].occupancy??detail.occupancy,title:scrapes[aid].title||detail.title,rental_type:scrapes[aid].rental_type||detail.rental_type};
  }
  const propertyPoint=row=>row.latitude!==''&&row.longitude!==''&&
   row.latitude!=null&&row.longitude!=null&&[Number(row.latitude),Number(row.longitude)].every(Number.isFinite)
@@ -753,6 +753,13 @@ async function renderMap(listings,permitMatches={},roomDetails={}){
   for(const checkbox of checks){const n=[...tags.values()].filter(t=>t.has(checkbox.value)).length;document.getElementById('issue-count-'+checkbox.value).textContent=n.toLocaleString()}
   const saved=window.mapFilterMemory?.read(),issueValues=new Set(checks.map(x=>x.value)),jurisdictionValues=new Set(jurisdictionChecks.map(x=>x.value));
   const allListingIds=new Set([...Object.keys(scrapes),...sources.county_likely_unlicensed.map(row=>String(row.airbnb)),...sources.manual_locations.map(row=>String(row.airbnb)),...listings.map(row=>String(row.airbnb))]);
+  const listingType=id=>String(auditById.get(String(id))?.rental_type||scrapes[String(id)]?.rental_type||roomDetails[String(id)]?.rental_type||'Not recorded').trim()||'Not recorded';
+  const typeCounts=new Map();for(const id of allListingIds){const type=listingType(id);typeCounts.set(type,(typeCounts.get(type)||0)+1)}
+  const typeBox=document.getElementById('rental-type-options');
+  for(const [type,count] of [...typeCounts].sort((a,b)=>a[0]==='Not recorded'?1:b[0]==='Not recorded'?-1:a[0].localeCompare(b[0]))){
+   const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=type;input.checked=true;label.append(input,document.createTextNode(' '+type+' ('+count.toLocaleString()+')'));typeBox.append(label);
+  }
+  const rentalTypeChecks=[...typeBox.querySelectorAll('input[type=checkbox]')];
   let searchIds=null,searchNearbyWasVisible=null,searchNote='';
   if(saved&&Array.isArray(saved.issues)&&Array.isArray(saved.jurisdictions)){
    for(const checkbox of checks)checkbox.checked=saved.issues.includes(checkbox.value);
@@ -761,15 +768,17 @@ async function renderMap(listings,permitMatches={},roomDetails={}){
    zeroRadius.checked=saved.zeroRadius===true;
    excludeUnclaimed.checked=Boolean(zeroRadiusUnclaimed)&&saved.excludeUnclaimed===true;
    zeroFar.checked=Boolean(zeroRadiusNear10)&&saved.zeroFar===true;
+   if(Array.isArray(saved.rentalTypes)&&!saved.rentalTypesAll)for(const checkbox of rentalTypeChecks)checkbox.checked=saved.rentalTypes.includes(checkbox.value);
   }
   let active=saved?.active===true,priorLayers=new Map();
-  const saveFilters=()=>window.mapFilterMemory?.write({active,issues:checks.filter(x=>x.checked&&issueValues.has(x.value)).map(x=>x.value),jurisdictions:jurisdictionChecks.filter(x=>x.checked&&jurisdictionValues.has(x.value)).map(x=>x.value),unmatched:unmatched.checked,zeroRadius:zeroRadius.checked,excludeUnclaimed:excludeUnclaimed.checked,zeroFar:zeroFar.checked});
+  const saveFilters=()=>window.mapFilterMemory?.write({active,issues:checks.filter(x=>x.checked&&issueValues.has(x.value)).map(x=>x.value),jurisdictions:jurisdictionChecks.filter(x=>x.checked&&jurisdictionValues.has(x.value)).map(x=>x.value),rentalTypes:rentalTypeChecks.filter(x=>x.checked).map(x=>x.value),rentalTypesAll:rentalTypeChecks.every(x=>x.checked),unmatched:unmatched.checked,zeroRadius:zeroRadius.checked,excludeUnclaimed:excludeUnclaimed.checked,zeroFar:zeroFar.checked});
   window.addEventListener('map-memory-consent-changed',saveFilters);
   function applyIssues(){
    const selected=new Set(checks.filter(x=>x.checked).map(x=>x.value));
    const areas=new Set(jurisdictionChecks.filter(x=>x.checked).map(x=>x.value));
-   const restricted=active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||searchIds!==null||jurisdictionChecks.some(x=>!x.checked);
-   const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)&&(!excludeUnclaimed.checked||!zeroRadiusUnclaimed?.[id])&&(!zeroFar.checked||(scrapes[id]?.radius_meters===0&&!zeroRadiusNear10?.[id]))&&(searchIds===null||searchIds.has(id))};
+   const types=new Set(rentalTypeChecks.filter(x=>x.checked).map(x=>x.value));
+   const restricted=active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||searchIds!==null||jurisdictionChecks.some(x=>!x.checked)||rentalTypeChecks.some(x=>!x.checked);
+   const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&types.has(listingType(id))&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)&&(!excludeUnclaimed.checked||!zeroRadiusUnclaimed?.[id])&&(!zeroFar.checked||(scrapes[id]?.radius_meters===0&&!zeroRadiusNear10?.[id]))&&(searchIds===null||searchIds.has(id))};
    if(searchIds!==null){if(searchNearbyWasVisible===null)searchNearbyWasVisible=map.hasLayer(nearbyLayer);if(!map.hasLayer(nearbyLayer))map.addLayer(nearbyLayer)}
    else if(searchNearbyWasVisible!==null){if(!searchNearbyWasVisible&&map.hasLayer(nearbyLayer))map.removeLayer(nearbyLayer);searchNearbyWasVisible=null}
    for(const layer of licensedParcelLayers){const pid=String(layer.feature?.properties?.pin||'').replace(/[^a-z0-9]/gi,'').toUpperCase(),show=searchParcelPins===null||searchParcelPins.has(pid);if(show&&!licensedParcels.hasLayer(layer))licensedParcels.addLayer(layer);else if(!show&&licensedParcels.hasLayer(layer))licensedParcels.removeLayer(layer)}
@@ -792,8 +801,10 @@ async function renderMap(listings,permitMatches={},roomDetails={}){
    map.closePopup();
   }
   button.onclick=()=>{active=!active;applyIssues()};checks.forEach(checkbox=>checkbox.onchange=()=>{if(active)applyIssues();else saveFilters()});
-  [...jurisdictionChecks,unmatched,zeroRadius,excludeUnclaimed,zeroFar].forEach(checkbox=>checkbox.onchange=applyIssues);
-  if(active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||jurisdictionChecks.some(x=>!x.checked))applyIssues();
+  [...jurisdictionChecks,...rentalTypeChecks,unmatched,zeroRadius,excludeUnclaimed,zeroFar].forEach(checkbox=>checkbox.onchange=applyIssues);
+  document.getElementById('rental-types-all').onclick=()=>{rentalTypeChecks.forEach(x=>{x.checked=true});applyIssues()};
+  document.getElementById('rental-types-none').onclick=()=>{rentalTypeChecks.forEach(x=>{x.checked=false});applyIssues()};
+  if(active||unmatched.checked||zeroRadius.checked||excludeUnclaimed.checked||zeroFar.checked||jurisdictionChecks.some(x=>!x.checked)||rentalTypeChecks.some(x=>!x.checked))applyIssues();
   const mapSearch=document.getElementById('map-search'),suggestions=document.getElementById('map-search-suggestions'),searchStatus=document.getElementById('map-search-status'),tableSearch=document.getElementById('search');
   const searchable=[],pinToIds=new Map(),idToPins=new Map();
   const normalizePin=value=>String(value||'').replace(/[^a-z0-9]/gi,'').toUpperCase();
