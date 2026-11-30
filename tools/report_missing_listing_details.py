@@ -43,8 +43,8 @@ for aid in sorted(ids):
     if not missing:
         continue
     counts.update(missing)
-    title = value(aid, 'title', 'title', 'listing_title') or ''
-    type_name = vals['listing type'] or ''
+    title = ' '.join(str(value(aid, 'title', 'title', 'listing_title') or '').split())
+    type_name = ' '.join(str(vals['listing type'] or '').split())
     studio_hint = bool(re.search(r'\bstudio\b', str(title)+' '+str(type_name), re.I))
     rows.append({'airbnb_id': aid, 'airbnb_url': 'https://www.airbnb.com/rooms/'+aid,
                  'listing_title': title, 'listing_type': type_name, 'bedrooms': vals['bedrooms'] if vals['bedrooms'] is not None else '',
