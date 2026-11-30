@@ -468,5 +468,50 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1570281058394070164",
+    "airbnb": "1570281058394070164",
+    "address": "4 Fallowfield Dr, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1570281058394070164?source_impression_id=p3_1795997669_P3rYiI9b28Sn9EYY",
+    "realtor_url": "https://www.redfin.com/GA/Savannah/4-Fallowfield-Dr-31406/home/120881034",
+    "property_label": "Redfin",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795998675.7917278,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1213106063496418934",
+    "airbnb": "1213106063496418934",
+    "address": "7610 Skidaway Road, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1213106063496418934",
+    "realtor_url": "https://www.zillow.com/homedetails/7610-Skidaway-Rd-Savannah-GA-31406/299355234_zpid/",
+    "property_label": "Zillow",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795998675.7918143,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1444470035596137084",
+    "airbnb": "1444470035596137084",
+    "address": "1 Bransby Dr, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1444470035596137084",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/M6684733714",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795998675.791866,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]
