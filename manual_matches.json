@@ -423,5 +423,50 @@
     "correspondence": [],
     "photos": [],
     "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1353779805285849877",
+    "airbnb": "1353779805285849877",
+    "address": "6 Earl Ct, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/1353779805285849877?source_impression_id=p3_1795995542_P3M7IFDapoSpYbB-",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/6-Earl-Ct_Savannah_GA_31406_M66589-82947",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795997681.6424525,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-1159844559437277448",
+    "airbnb": "1159844559437277448",
+    "address": "1014 Debbie Street, Savannah, GA 31410",
+    "airbnb_url": "https://www.airbnb.com/rooms/1159844559437277448",
+    "realtor_url": "https://www.zillow.com/homedetails/1014-Debbie-St-Savannah-GA-31410/14132019_zpid/",
+    "property_label": "Zillow",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795997681.6425483,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
+  },
+  {
+    "key": "user-confirmed-730590509836861903",
+    "airbnb": "730590509836861903",
+    "address": "8827 Ferguson Ave, Savannah, GA 31406",
+    "airbnb_url": "https://www.airbnb.com/rooms/730590509836861903",
+    "realtor_url": "https://www.realtor.com/realestateandhomes-detail/8827-Ferguson-Ave_Savannah_GA_31406_M69102-29932",
+    "property_label": "Realtor",
+    "verified": true,
+    "score": null,
+    "inliers": null,
+    "discovered_unix": 1795997681.6426008,
+    "correspondence": [],
+    "photos": [],
+    "verification_note": "Property association confirmed by user."
   }
 ]

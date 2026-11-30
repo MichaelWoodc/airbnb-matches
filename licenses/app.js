@@ -690,7 +690,10 @@ async function renderMap(listings,permitMatches={},roomDetails={}){
    const id=feature.properties?.OBJECTID??JSON.stringify(feature.geometry);
    if(seen.has(id))continue;seen.add(id);const parcelPin=String(feature.properties?.PIN||'').replace(/[^a-z0-9]/gi,'').toUpperCase();if((searchParcelPins===null||searchParcelPins.has(parcelPin))&&inView(feature.geometry))visible.push(feature);
   }}
-  L.geoJSON({type:'FeatureCollection',features:visible},{pane:'licensed-parcels',renderer:nearbyRenderer,style:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15},onEachFeature:(f,l)=>{
+  L.geoJSON({type:'FeatureCollection',features:visible},{pane:'licensed-parcels',renderer:nearbyRenderer,style:f=>{
+   const licensedHere=(licensesByParcel.get(normalizeParcelPin(f.properties?.PIN))||[]).some(licensed);
+   return licensedHere&&map.hasLayer(licensedParcels)?{color:'#08713b',weight:1.4,opacity:.85,fillColor:'#28a856',fillOpacity:.3}:{color:'#6c5592',weight:1,opacity:.8,fillColor:'#bbaad6',fillOpacity:.15};
+  },onEachFeature:(f,l)=>{
    const associated=licensesByParcel.get(normalizeParcelPin(f.properties?.PIN));
    appendLicensedDetails(l,f.properties.PIN,associated||[],parcelPopup(f),f.properties);
    const number=parcelHouseNumber(f.properties?.PropAddress_Full);
@@ -781,7 +784,6 @@ async function renderMap(listings,permitMatches={},roomDetails={}){
    const matches=id=>{id=String(id);const place=listingJurisdictions[id]||{jurisdiction:'UNKNOWN',matched:false};return (!active||[...(tags.get(id)||[])].some(t=>selected.has(t)))&&areas.has(place.jurisdiction)&&types.has(listingType(id))&&(!unmatched.checked||!place.matched)&&(!zeroRadius.checked||scrapes[id]?.radius_meters===0)&&(!excludeUnclaimed.checked||!zeroRadiusUnclaimed?.[id])&&(!zeroFar.checked||(scrapes[id]?.radius_meters===0&&!zeroRadiusNear10?.[id]))&&(searchIds===null||searchIds.has(id))};
    if(searchIds!==null){if(searchNearbyWasVisible===null)searchNearbyWasVisible=map.hasLayer(nearbyLayer);if(!map.hasLayer(nearbyLayer))map.addLayer(nearbyLayer)}
    else if(searchNearbyWasVisible!==null){if(!searchNearbyWasVisible&&map.hasLayer(nearbyLayer))map.removeLayer(nearbyLayer);searchNearbyWasVisible=null}
-   for(const layer of licensedParcelLayers){const pid=String(layer.feature?.properties?.pin||'').replace(/[^a-z0-9]/gi,'').toUpperCase(),show=searchParcelPins===null||searchParcelPins.has(pid);if(show&&!licensedParcels.hasLayer(layer))licensedParcels.addLayer(layer);else if(!show&&licensedParcels.hasLayer(layer))licensedParcels.removeLayer(layer)}
    scheduleNearby();
    if(restricted){
     for(const entry of issueLayers)if(entry.ids.some(matches)&&!priorLayers.has(entry.owner)){
