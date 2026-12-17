@@ -17,7 +17,7 @@ aside{display:flex;flex-direction:column;min-height:0;background:white;box-shado
 <label class="key"><input style="width:auto" type="checkbox" checked id="toggle"> Green parcels · licensed plots</label></div>
 <div id="body"><div id="details"></div><div id="results">Loading rental records…</div><div id="list"></div></div>
 <footer>⚠️ A missing registry match needs review. It does not establish a violation. Pins are platform locations and may be offset.<div id="meta"></div></footer></aside><div id="map" aria-label="Rental and parcel map"></div></main>
-<script src="leaflet.js"></script><script>
+<script src="leaflet.js"></script><script src="../evidence.js?v=1"></script><script>
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const colors={mid:'#9843ef',warning:'#e62d33',pending:'#ffd232',hidden:'#0a9757',shown:'#0a9757'}
 const names={all:'All rentals',warning:'⚠️ Potentially unlicensed',mid:'Mid-term rental',pending:'Awaiting review',hidden:'Licensed · number not found',shown:'Licensed · number shown'}
@@ -58,11 +58,13 @@ function popup(point,html){
  L.popup({className:'property-card',minWidth:Math.max(120,Math.min(278,size.x-86)),maxWidth:Math.min(350,size.x-64),maxHeight:Math.max(90,Math.min(385,size.y-108)),autoPanPadding:[16,16],offset:[0,-5]})
   .setLatLng(point).setContent(html).openOn(map)
 }
+const evIds=list=>list.flatMap(r=>r.platforms.map(([site,id])=>site[0]+String(id).replace(/[^0-9].*$/,'')))
+const evButton=list=>window.Evidence?Evidence.button(evIds(list)):''
 function parcelCard(k){
  const p=data.parcels[k],all=rows.filter(r=>r.pin===k)
  const direct=[...new Set(all.flatMap(r=>r.urls))]
  const other=[...new Set([...(p.urls||[]),...all.flatMap(r=>r.other)])].filter(u=>!direct.includes(u))
- return parcel(p,k)+(all.length?'<h3>Linked rentals</h3>'+rentalLinks(all):'<p>No linked rentals yet.</p>')+estateLinks(direct,'Matched real estate')+estateLinks(other,'Other listings on this parcel')
+ return parcel(p,k)+(all.length?'<h3>Linked rentals</h3>'+rentalLinks(all)+evButton(all):'<p>No linked rentals yet.</p>')+estateLinks(direct,'Matched real estate')+estateLinks(other,'Other listings on this parcel')
 }
 
 function openPanel(html){
@@ -83,7 +85,7 @@ function show(r,move=true){
  clearPanel();selection=r.id
  let p=data.parcels[r.pin],html=dot(r.status)+' <b>'+names[r.status]+'</b><p>'+esc(r.reason)+'</p><small>'+esc(r.proof.join(' · '))+'</small>'
  if(r.term)html+='<p><b>'+esc(r.term)+'</b></p><small>Calendar restrictions can change. A 30-day minimum alone does not establish an exemption.</small>'
- html+=rentalLinks([r])
+ html+=rentalLinks([r])+evButton([r])
  if(r.shown.length)html+='<p>Displayed · '+esc(r.shown.join(', '))+'</p>'
  if(p)html+=parcel(p,r.pin)
  else html+='<p>No confirmed parcel to display.</p>'
