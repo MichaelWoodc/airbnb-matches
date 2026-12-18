@@ -76,6 +76,7 @@
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-evidence-entry]');if(b){e.preventDefault();openEntries([b.dataset.evidenceEntry])}},true)
  // Static page: add the button to each match card ("Airbnb <id> → address").
  function tagStatic(){
+  autoTag()
   const box=document.getElementById('matches');if(!box||!data)return
   evidenceList(box)
   const tag=()=>box.querySelectorAll('article').forEach(a=>{
@@ -84,4 +85,21 @@
    const html=m&&Evidence.button(['A'+m[1]]);if(html)a.querySelector('h2').insertAdjacentHTML('afterend',html)})
   tag();new MutationObserver(tag).observe(box,{childList:true})
  }
+ // Every page: next to any Airbnb / Vrbo link (map popups, cards, table rows) add the button when that
+ // listing has published evidence, unless a button for it is already there.
+ const idOf=h=>{let m=h.match(/airbnb\.[a-z.]+\/rooms\/(?:plus\/)?(\d+)/i);if(m)return 'A'+m[1];m=h.match(/vrbo\.com\/(?:[a-z-]+\/)*(\d{4,})/i);return m?'V'+m[1]:null}
+ const PLACE='.leaflet-popup-content,article,tr,li,aside,section,details,[class*=card],[class*=panel],[id*=panel],[id*=detail]'
+ function autoTag(){
+  if(!data)return
+  document.querySelectorAll('a[href*="airbnb."]:not([data-ev-seen]),a[href*="vrbo.com"]:not([data-ev-seen])').forEach(a=>{
+   a.dataset.evSeen=1
+   if(a.closest('.ev-over,.ev-list'))return
+   const id=idOf(a.href);if(!id||!data.index[id])return
+   const box=a.closest(PLACE)||a.parentElement
+   if([...box.querySelectorAll('[data-evidence]')].some(b=>b.dataset.evidence.split(',').includes(id)))return
+   a.insertAdjacentHTML('afterend',' '+Evidence.button([id]))
+  })
+ }
+ let queued=false
+ new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;autoTag()})}}).observe(document.documentElement,{childList:true,subtree:true})
 })()
