@@ -95,8 +95,12 @@
    a.dataset.evSeen=1
    if(a.closest('.ev-over,.ev-list'))return
    const id=idOf(a.href);if(!id||!data.index[id])return
-   const box=a.closest(PLACE)||a.parentElement
-   if([...box.querySelectorAll('[data-evidence]')].some(b=>b.dataset.evidence.split(',').includes(id)))return
+   // look for an existing button up to the enclosing popup/card/row, or 4 levels up
+   let box=a.parentElement
+   for(let n=0;box&&box!==document.body;n++,box=box.parentElement){
+    if([...box.querySelectorAll('[data-evidence]')].some(b=>b.dataset.evidence.split(',').includes(id)))return
+    if(n>=4||box.matches(PLACE))break
+   }
    a.insertAdjacentHTML('afterend',' '+Evidence.button([id]))
   })
  }
