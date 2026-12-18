@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatham County · Rental review</title><link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#153738;background:#f7f8f4}main{display:grid;grid-template-columns:365px auto;height:100dvh}
+aside{display:flex;flex-direction:column;min-height:0;background:white;box-shadow:1px 0 12px #18343526;z-index:2}header{padding:19px 19px 14px;background:#123a3d;color:white}small{font-size:12px;color:#607474}header small{color:#bcded3;letter-spacing:1.8px;font-weight:700;text-transform:uppercase}h1{font:30px Georgia,serif;margin:4px 0 14px}button,input,select{font:inherit;border:1px solid #cbd6ce;border-radius:7px;cursor:pointer;background:white;color:inherit;padding:8px}button:hover{background:#edf5f0}input{color:#153738;width:100%;cursor:text;padding:10px}#tools{padding:12px 15px 8px;border-bottom:1px solid #dbe4dd}#legend{display:grid;gap:4px}#legend button,.result{display:flex;align-items:center;text-align:left;gap:9px;width:100%;padding:6px 8px;border-color:transparent}#legend button.active{border-color:#24645a;background:#eaf6ef}b.count{margin-left:auto;font-variant-numeric:tabular-nums}.dot{width:16px;height:16px;flex:none;border:2px solid #994234;border-radius:50%;display:inline-block;vertical-align:middle}.mid{background:#9744e8;border-color:#582299}.warning{background:#df3838}.pending{background:#ffce36;border-color:#af7400}.shown{background:#12834c;border-color:#075831}.hidden{background:#12834c;border:3px solid #ffd02b;box-shadow:0 0 0 1px #877826}.all{background:#e5edeb;border-color:#457070}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:7px}select{min-width:0;max-width:75%;padding:5px}#body{overflow:auto;flex:1}#details{padding:15px 18px;display:none;background:#f4f8f5;border-bottom:1px solid #b6cbc4}.result{border-radius:0;padding:12px 18px;border-bottom:1px solid #e6ebe7}.result span{min-width:0;overflow-wrap:anywhere}.result small{display:block}#map{height:100%;z-index:1;background:#dde9e4}.leaflet-container{font:13px system-ui}.warn{font-size:16px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px white}h2{font-size:18px;line-height:1.3;margin:10px 0}h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#446560;margin:16px 0 4px}p{margin:5px 0}a{color:#00675d;font-weight:600}footer{padding:10px 16px;background:#f1f5ef;font-size:12px;border-top:1px solid #d8e1dd}#meta{font-size:11px;color:#566e66}#details a{display:inline-block;margin:4px 9px 4px 0}.close{float:right;padding:3px 9px}.key{font-size:12px;color:#3b6557}#toggle{margin:10px 0 0}#more{width:100%}#results{padding:7px 16px 1px}label{cursor:pointer}
+@media(max-width:760px){main{display:flex;flex-direction:column}#map{height:43dvh;order:-1;flex:none}aside{overflow:auto;display:block;height:57dvh}header{padding:10px 14px}header small{display:none}h1{font-size:22px;margin:0 0 6px}#legend{grid-template-columns:1fr 1fr;font-size:12px}#legend button{padding:4px}#tools{padding:7px}#body{overflow:visible}footer{padding:8px 14px}}
+.property-card .leaflet-popup-content{margin:14px 22px 14px 16px;color:#153738;line-height:1.4;overflow-wrap:anywhere}
+.property-card .leaflet-popup-content p{margin:5px 0}
+.property-card h2{font-size:16px;margin:4px 0}.property-card h3{font-size:11px;margin:11px 0 3px}
+.property-card .leaflet-popup-content a,.rental a{color:#00675d;font-weight:650}
+.rental{margin:6px 0}.property-card a.estate{display:inline-block;padding:5px 9px;margin:3px 3px 0 0;background:#e7f3ee;border-radius:6px}
+.property-card .leaflet-popup-scrolled{border:0;overscroll-behavior:contain}
+</style></head><body>
+<main><aside><header><small>Chatham County · Georgia</small><h1>Rental review</h1><input id="query" aria-label="Search" placeholder="Host, owner, street, PIN, permit or ID"></header>
+<div id="tools"><div id="legend"></div><div class="row"><select id="area" aria-label="Municipality"></select><button id="reset">Reset</button></div>
+<label class="key"><input style="width:auto" type="checkbox" checked id="toggle"> Green parcels · licensed plots</label></div>
+<div id="body"><div id="details"></div><div id="results">Loading rental records…</div><div id="list"></div></div>
+<footer>⚠️ A missing registry match needs review. It does not establish a violation. Pins are platform locations and may be offset.<div id="meta"></div></footer></aside><div id="map" aria-label="Rental and parcel map"></div></main>
+<script src="leaflet.js"></script><script src="../evidence.js?v=4"></script><script>
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const colors={mid:'#9843ef',warning:'#e62d33',pending:'#ffd232',hidden:'#0a9757',shown:'#0a9757'}
+const names={all:'All rentals',warning:'⚠️ Potentially unlicensed',mid:'Mid-term rental',pending:'Awaiting review',hidden:'Licensed · number not found',shown:'Licensed · number shown'}
+const dot=s=>'<i class="dot '+s+'"></i>'
+const map=L.map('map',{preferCanvas:true,zoomControl:false}).setView([32.066,-81.116],12)
+L.control.zoom({position:'topright'}).addTo(map)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map)
+const plots=L.layerGroup().addTo(map),points=L.layerGroup().addTo(map),focus=L.layerGroup().addTo(map)
+let data,rows=[],visible=[],filter='all',selection='',limit=50,version=''
+const panel=$('details')
+function parcel(p,k){
+ return '<h2>'+esc(p.address)+'</h2><p>SAGIS PIN · '+esc(k)+'</p><h3>Parcel owner · 2025 digest</h3>'+esc(p.owner||'Not available')+'<h3>Registry records</h3>'+(p.licenses.map(([n,u,e,j])=>'<p><b>'+esc(n)+'</b> '+(u?' · Unit '+esc(u):'')+'<br>'+esc(j)+' · Expires '+esc(e)+'</p>').join('')||'No dated active permit linked to this parcel.')
+}
+function rentalUrl(site,id){
+ return (site==='Vrbo'?'https://www.vrbo.com/':'https://www.airbnb.com/rooms/')+encodeURIComponent(id)
+}
+function estateLinks(urls,title){
+ const counts={}
+ return urls.length?'<h3>'+title+'</h3>'+urls.map(url=>{
+  const host=new URL(url).hostname.replace(/^www\./,'')
+  const name=host==='redfin.com'?'Redfin':host==='realtor.com'?'Realtor':host
+  counts[name]=(counts[name]||0)+1
+  return '<a class="estate" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+(counts[name]>1?' '+counts[name]:'')+' ↗</a>'
+ }).join(' '):''
+}
+function rentalLinks(list){
+ const seen=new Set(),out=[]
+ for(const r of list)for(const [site,id,name,rel] of r.platforms){
+  const url=rentalUrl(site,id)
+  if(seen.has(url))continue
+  seen.add(url)
+  out.push('<div class="rental"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+site+' '+esc(id)+' ↗</a><br><small>Host · '+esc(name||'Not supplied')+(rel?' · '+esc(rel):'')+'</small></div>')
+ }
+ return out.join('')
+}
+function popup(point,html){
+ const size=map.getSize()
+ L.popup({className:'property-card',minWidth:Math.max(120,Math.min(278,size.x-86)),maxWidth:Math.min(350,size.x-64),maxHeight:Math.max(90,Math.min(385,size.y-108)),autoPanPadding:[16,16],offset:[0,-5]})
+  .setLatLng(point).setContent(html).openOn(map)
+}
+const evIds=list=>list.flatMap(r=>r.platforms.map(([site,id])=>site[0]+String(id).replace(/[^0-9].*$/,'')))
+const evButton=list=>window.Evidence?Evidence.button(evIds(list)):''
+function parcelCard(k){
+ const p=data.parcels[k],all=rows.filter(r=>r.pin===k)
+ const direct=[...new Set(all.flatMap(r=>r.urls))]
+ const other=[...new Set([...(p.urls||[]),...all.flatMap(r=>r.other)])].filter(u=>!direct.includes(u))
+ return parcel(p,k)+(all.length?'<h3>Linked rentals</h3>'+rentalLinks(all)+evButton(all):'<p>No linked rentals yet.</p>')+estateLinks(direct,'Matched real estate')+estateLinks(other,'Other listings on this parcel')
+}
+
+function openPanel(html){
+ panel.style.display='block';panel.innerHTML='<button aria-label="Close" class="close" id="close">✕</button>'+html
+ $('close').onclick=clearPanel;$('body').scrollTop=0
+ if(innerWidth<=760)document.querySelector('aside').scrollTop=panel.getBoundingClientRect().top-document.querySelector('aside').getBoundingClientRect().top+document.querySelector('aside').scrollTop
+}
+function clearPanel(){map.closePopup();selection='';focus.clearLayers();panel.style.display='none'}
+function showParcel(k,point){
+ clearPanel()
+ const card=parcelCard(k)
+ popup(point||data.parcels[k].ll,card)
+ openPanel(card+'<button id="find">Show rentals on this parcel</button>')
+ $('find').onclick=()=>{reset(false);$('query').value=k;render()}
+}
+const label=r=>r.platforms[0][0]+' '+r.platforms[0][1]
+function show(r,move=true){
+ clearPanel();selection=r.id
+ let p=data.parcels[r.pin],html=dot(r.status)+' <b>'+names[r.status]+'</b><p>'+esc(r.reason)+'</p><small>'+esc(r.proof.join(' · '))+'</small>'
+ if(r.term)html+='<p><b>'+esc(r.term)+'</b></p><small>Calendar restrictions can change. A 30-day minimum alone does not establish an exemption.</small>'
+ html+=rentalLinks([r])+evButton([r])
+ if(r.shown.length)html+='<p>Displayed · '+esc(r.shown.join(', '))+'</p>'
+ if(p)html+=parcel(p,r.pin)
+ else html+='<p>No confirmed parcel to display.</p>'
+ html+=estateLinks(r.urls,'Matched real estate')+estateLinks([...new Set([...r.other,...(p?.urls||[])])].filter(u=>!r.urls.includes(u)),'Other listings on this parcel')
+ const popupHTML=html
+ const others=rows.filter(x=>x.id!==r.id&&((r.pin&&x.pin===r.pin)||String(x.ll)===String(r.ll)))
+ if(others.length)html+='<h3>Other listings at this pin or parcel</h3>'+others.map(x=>'<button data-other="'+x.id+'">'+label(x)+'</button>').join(' ')
+ openPanel(html)
+ panel.querySelectorAll('[data-other]').forEach(b=>b.onclick=()=>show(rows.find(x=>x.id===b.dataset.other)))
+ L.circleMarker(r.ll,{radius:12,color:'#123a3d',weight:2,fill:false,interactive:false}).addTo(focus)
+ if(p){
+  const col=p.licenses.length?'#077343':colors[r.status]
+  L.polyline([r.ll,p.ll],{color:col,weight:4,interactive:false}).addTo(focus)
+  for(const shape of p.shapes)L.geoJSON(shape,{style:{color:col,weight:3,fillOpacity:.22},interactive:!p.licenses.length}).addTo(focus).on('click',e=>showParcel(r.pin,e.latlng))
+ }
+ if(move){
+  map.fitBounds(L.latLngBounds([r.ll,p?p.ll:r.ll]),{padding:[50,50],maxZoom:18,animate:false})
+  popup(r.ll,popupHTML)
+ }
+}
+function list(){
+ $('list').replaceChildren()
+ for(const r of visible.slice(0,limit)){
+  let b=document.createElement('button');b.className='result'
+  b.innerHTML=dot(r.status)+'<span><b>'+esc(data.parcels[r.pin]?.address||label(r))+'</b><small>'+esc([r.platforms[0][2],r.area,r.platforms.length>1?'Linked rentals':''].filter(Boolean).join(' · '))+'</small></span>'
+  b.onclick=()=>show(r);$('list').append(b)
+ }
+ if(visible.length>limit){let b=document.createElement('button');b.id='more';b.textContent='Show more';b.onclick=()=>{limit+=50;list()};$('list').append(b)}
+}
+function render(zoom=true){
+ clearPanel();points.clearLayers();limit=50
+ const q=$('query').value.trim().toLowerCase(),area=$('area').value
+ let base=rows.filter(r=>(!area||r.area===area)&&(!q||r.search.includes(q)))
+ visible=base.filter(r=>filter==='all'||r.status===filter)
+ $('legend').replaceChildren()
+ for(const [key,name] of Object.entries(names)){
+  let b=document.createElement('button');b.className=key===filter?'active':''
+  b.innerHTML=dot(key)+name+'<b class="count">'+(key==='all'?base.length:base.filter(r=>r.status===key).length)+'</b>'
+  b.onclick=()=>{filter=key;render()};$('legend').append(b)
+ }
+ for(const r of visible){
+  const p=data.parcels[r.pin]
+  if(p)L.polyline([r.ll,p.ll],{color:p.licenses.length?'#078146':colors[r.status],weight:1.5,opacity:.65,interactive:false}).addTo(points)
+ }
+ for(const r of visible.slice().reverse()){
+  L.circleMarker(r.ll,{radius:r.status==='warning'?8:6,weight:r.status==='hidden'?3:1.4,color:{mid:'#592298',hidden:'#ffcd00',pending:'#ac7600',shown:'#075833',warning:'#a11626'}[r.status],fillColor:colors[r.status],fillOpacity:.91}).addTo(points).bindTooltip(esc(label(r))+' · '+names[r.status]).on('click',()=>show(r))
+  if(r.status==='warning')L.marker(r.ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'warn',html:'⚠️',iconSize:[18,18],iconAnchor:[-6,22]})}).addTo(points)
+ }
+ $('results').textContent=visible.length.toLocaleString()+' rentals';list()
+ if(zoom&&visible.length)map.fitBounds(L.latLngBounds(visible.map(r=>r.ll)),{padding:[24,24],maxZoom:17})
+}
+function reset(zoom=true){filter='all';$('area').value='';$('query').value='';render(zoom)}
+async function update(){
+ let res=await fetch('data.json?v='+Math.floor(Date.now()/120000),{cache:'no-cache'})
+ if(!res.ok)throw Error(res.status)
+ let tag=res.headers.get('etag');if(tag&&tag===version)return
+ const previous=selection,area=$('area').value,initial=!data
+ data=await res.json();version=tag;plots.clearLayers()
+ for(const [pin,p] of Object.entries(data.parcels))if(p.licenses.length)for(const shape of p.shapes)
+ L.geoJSON(shape,{style:{color:'#08733c',fillColor:'#22ab5d',weight:1.4,fillOpacity:.44}}).addTo(plots).on('click',e=>showParcel(pin,e.latlng))
+ rows=data.records
+ for(const r of rows){let p=data.parcels[r.pin];r.search=[r.area,r.term,r.pin,r.platforms.flat(),p?.address,p?.owner,p?.licenses.flat(),r.urls].flat(3).join(' ').toLowerCase()}
+ rows.sort((a,b)=>Object.keys(names).indexOf(a.status)-Object.keys(names).indexOf(b.status))
+ $('area').replaceChildren(new Option('All areas',''))
+ for(const a of [...new Set(rows.map(x=>x.area))].sort())$('area').add(new Option(a,a))
+ $('area').value=area||''
+ $('meta').textContent='SAGIS 2025 · Registry snapshots 2026 · '+data.date
+ render(false);const r=rows.find(x=>x.id===previous);if(r)show(r,false)
+}
+$('toggle').onchange=e=>{if(e.target.checked)plots.addTo(map);else plots.remove()}
+$('reset').onclick=()=>reset();$('area').onchange=()=>render()
+let timer;$('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>render(),230)}
+update().catch(()=>$('results').textContent='Could not load the map. Refresh to retry.')
+setInterval(()=>update().catch(console.error),120000)
+</script></body></html>
