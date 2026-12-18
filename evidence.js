@@ -39,7 +39,7 @@
   const ents=await Promise.all(entryIds.map(id=>fetch(base+'evidence/'+id+'.json').then(r=>r.json()).catch(()=>null)))
   body.innerHTML=ents.filter(Boolean).map(en=>{
    const start=all.length;all.push(...en.pairs)
-   return `<h3>${esc(en.rental)} ↔ ${esc(en.property)}</h3><p><a href="${esc(en.url)}" target="_blank" rel="noopener">${esc(en.label)} listing ↗</a> · ${en.matched} matched photo pairs from ${Number(en.compared).toLocaleString()} comparisons · strongest ${en.pairs.length} shown · rental photo on the left</p>`+
+   return `<h3>${esc(en.rental)} ↔ ${esc(en.property)}</h3><p><a href="${esc(en.url)}" target="_blank" rel="noopener">${esc(en.label)} listing ↗</a> · ${en.basis?esc(en.basis)+' · ':''}${en.matched} matched photo pairs from ${Number(en.compared).toLocaleString()} comparisons · strongest ${en.pairs.length} shown · rental photo on the left</p>`+
     en.pairs.map((p,i)=>`<div class="ev-pair"><img loading="lazy" data-i="${start+i}" src="${base+esc(p.img)}" alt="Rental and property photos side by side"><small>${p.n} matching features · ${esc(p.m)} · click for match lines</small></div>`).join('')
   }).join('')||'<p>No photo evidence published for this listing yet.</p>'
   body.querySelectorAll('img[data-i]').forEach(im=>im.onclick=()=>zoom(all,+im.dataset.i,()=>setKeys(e=>{if(e.key==='Escape'){e.stopPropagation();close()}})))
@@ -66,7 +66,7 @@
   const ents=Object.entries(data.entries).sort((a,b)=>a[1].property.localeCompare(b[1].property))
   const sec=document.createElement('section');sec.className='ev-list'
   sec.innerHTML=`<style>.ev-list{border:1px solid #9bb;border-radius:8px;padding:10px 14px;margin:12px 0}.ev-list li{margin:4px 0}.ev-list input{margin:6px 0;padding:6px;width:min(420px,90%)}</style>
-<details><summary><b>Photo evidence · ${ents.length} user-approved matches</b> (every photo compared; strongest pairs with match lines)</summary>
+<details><summary><b>Photo evidence · ${ents.length} matches</b> (photo-review approvals, plus license / parcel matches where at least two photo pairs agree; every photo compared, strongest pairs with match lines)</summary>
 <input placeholder="Filter by address or listing ID"><ul></ul></details>`
   const ul=sec.querySelector('ul'),inp=sec.querySelector('input')
   const draw=()=>{const q=inp.value.toLowerCase();ul.innerHTML=ents.filter(([,e])=>(e.rental+' '+e.property).toLowerCase().includes(q)).slice(0,300)
