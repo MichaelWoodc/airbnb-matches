@@ -17,7 +17,7 @@ aside{display:flex;flex-direction:column;min-height:0;background:white;box-shado
 <label class="key"><input style="width:auto" type="checkbox" checked id="toggle"> Green parcels · licensed plots</label></div>
 <div id="body"><div id="details"></div><div id="results">Loading rental records…</div><div id="list"></div></div>
 <footer>⚠️ A missing registry match needs review. It does not establish a violation. Pins are platform locations and may be offset.<div id="meta"></div></footer></aside><div id="map" aria-label="Rental and parcel map"></div></main>
-<script src="leaflet.js"></script><script src="../evidence.js?v=3"></script><script>
+<script src="leaflet.js"></script><script src="../evidence.js?v=4"></script><script>
 const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const colors={mid:'#9843ef',warning:'#e62d33',pending:'#ffd232',hidden:'#0a9757',shown:'#0a9757'}
 const names={all:'All rentals',warning:'⚠️ Potentially unlicensed',mid:'Mid-term rental',pending:'Awaiting review',hidden:'Licensed · number not found',shown:'Licensed · number shown'}
