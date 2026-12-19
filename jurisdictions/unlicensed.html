@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unlicensed rentals by jurisdiction · Chatham County</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#153738;background:#f7f8f4}
+header{padding:22px 4vw 18px;background:#123a3d;color:white}header small{color:#bcded3;letter-spacing:1.8px;font-weight:700;text-transform:uppercase;font-size:12px}
+h1{font:30px Georgia,serif;margin:4px 0 8px}header a{color:#9fe0cf}main{padding:18px 4vw 40px;max-width:1300px}
+h2{font:22px Georgia,serif;margin:28px 0 8px}table{width:100%;border-collapse:collapse;background:white;box-shadow:0 1px 6px #18343518;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid #e6ebe7;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#446560;background:#f1f5ef;position:sticky;top:0}
+td.n,th.n{text-align:right}.bar{display:inline-block;width:90px;height:7px;background:#f1d3d3;border-radius:4px;vertical-align:middle;margin-left:8px}.bar i{display:block;height:7px;background:#e62d33;border-radius:4px}
+small{color:#607474}a{color:#00675d;font-weight:600}input,select{font:inherit;padding:9px;border:1px solid #cbd6ce;border-radius:7px;background:white}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}input{flex:1;min-width:220px}
+.note{font-size:12px;color:#566e66;margin:8px 0}.pill{display:inline-block;padding:1px 8px;border-radius:10px;background:#eef4f7;color:#2b4f6e;font-size:12px;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f4f8f5}
+@media(max-width:760px){.hide-m{display:none}h1{font-size:22px}}
+</style></head><body>
+<header><small>Chatham County · Georgia</small><h1>⚠️ Unlicensed rentals by jurisdiction</h1>
+<div><a href="map.html">Open the map with jurisdiction outlines →</a></div></header>
+<main>
+<h2>Summary</h2>
+<table id="summary"><thead><tr><th>Jurisdiction</th><th>License list</th><th class="n">⚠️ Unlicensed</th><th class="n">Licensed</th><th class="n">% unlicensed (rentals)</th><th class="n">% unlicensed (properties)</th><th class="n hide-m">Under review</th><th class="n hide-m">Not yet matched</th></tr></thead><tbody></tbody></table>
+<p class="note">Counted: rentals matched to a property, in a place with a license list. % = unlicensed ÷ (unlicensed + licensed). Rentals still under unit review or not yet matched to a property are not in the percentage. Jurisdiction is the SAGIS municipality polygon containing the matched parcel. Thunderbolt’s list holds registered addresses only (no license numbers). Tybee Island has a license list but its rentals are not part of this review. ⚠️ means no license was located in the available records: it needs review and does not by itself establish a violation.</p>
+<h2>Unlicensed rentals <span id="count" class="pill"></span></h2>
+<div class="tools"><input id="q" placeholder="Search address, host, owner, Airbnb / Vrbo ID"><select id="j"><option value="">All jurisdictions</option></select></div>
+<table><thead><tr><th>Property</th><th>Jurisdiction</th><th>Listings</th><th class="hide-m">Owner (2025 digest)</th><th class="hide-m">Why flagged</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="meta"></p>
+</main>
+<script>
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const pct=v=>v==null?'—':v.toFixed(1)+'%'
+const url=(site,id)=>(site==='Vrbo'?'https://www.vrbo.com/':'https://www.airbnb.com/rooms/')+encodeURIComponent(id)
+let data,flagged=[]
+function draw(){
+ const q=$('q').value.trim().toLowerCase(),j=$('j').value
+ const list=flagged.filter(r=>(!j||r.j===j)&&(!q||r.s.includes(q)))
+ $('count').textContent=list.length+' rentals'
+ $('rows').innerHTML=list.map(r=>{const p=data.parcels[r.pin]||{}
+  return '<tr><td><b>'+esc(p.address||'Unknown address')+'</b><br><small>PIN '+esc(r.pin)+'</small></td><td><span class="pill">'+esc(r.j)+'</span></td><td>'+r.platforms.map(([s,id,h,rel])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url(s,id))+'">'+s+' '+esc(id)+' ↗</a><br><small>Host · '+esc(h||'Not supplied')+(rel?' · '+esc(rel):'')+'</small>').join('<br>')+'</td><td class="hide-m">'+esc(p.owner||'')+'</td><td class="hide-m"><small>'+esc(r.reason)+'</small></td></tr>'}).join('')||'<tr><td colspan="5">No rentals match.</td></tr>'
+}
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+ data=d
+ $('summary').tBodies[0].innerHTML=d.jurisdictions.filter(j=>j.total||j.note).map(j=>'<tr class="click" data-j="'+esc(j.name)+'"><td><b>'+esc(j.name)+'</b></td><td><small>'+esc(j.list||j.note||'')+'</small></td><td class="n">'+(j.list?j.unlicensed:'—')+'</td><td class="n">'+(j.list?j.licensed:'—')+'</td><td class="n"><b>'+pct(j.pct)+'</b>'+(j.pct!=null?'<span class="bar"><i style="width:'+Math.min(100,j.pct)+'%"></i></span>':'')+'</td><td class="n">'+pct(j.props_pct)+(j.list?' <small>('+j.props_unlicensed+'/'+(j.props_unlicensed+j.props_licensed)+')</small>':'')+'</td><td class="n hide-m">'+j.review+'</td><td class="n hide-m">'+j.unmatched+'</td></tr>').join('')
+ document.querySelectorAll('#summary tr[data-j]').forEach(tr=>tr.onclick=()=>{$('j').value=tr.dataset.j;draw();$('q').scrollIntoView({behavior:'smooth'})})
+ flagged=d.records.filter(r=>r.status==='warning').map(r=>{const p=d.parcels[r.pin]||{};r.s=[p.address,p.owner,r.pin,r.j,r.platforms.flat()].flat(2).join(' ').toLowerCase();return r})
+ flagged.sort((a,b)=>a.j.localeCompare(b.j)||String((d.parcels[a.pin]||{}).address).localeCompare(String((d.parcels[b.pin]||{}).address)))
+ for(const j of [...new Set(flagged.map(r=>r.j))].sort())$('j').add(new Option(j,j))
+ $('meta').textContent='Data '+d.date+' · SAGIS municipality boundaries · registry snapshots 2026'
+ draw()
+}).catch(()=>$('rows').innerHTML='<tr><td colspan="5">Could not load data. Refresh to retry.</td></tr>')
+$('q').oninput=draw;$('j').onchange=draw
+</script></body></html>
