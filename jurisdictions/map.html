@@ -47,6 +47,7 @@ function estateLinks(urls,title){
 function rentalLinks(list){
  const seen=new Set(),out=[]
  for(const r of list)for(const [site,id,name,rel] of r.platforms){
+  if(!id){out.push('<div class="rental">'+site+' listing on file<br><small>Link and host withheld for potentially unlicensed rentals</small></div>');continue}
   const url=rentalUrl(site,id)
   if(seen.has(url))continue
   seen.add(url)
@@ -65,7 +66,7 @@ function parcelCard(k){
  const p=data.parcels[k],all=rows.filter(r=>r.pin===k)
  const direct=[...new Set(all.flatMap(r=>r.urls))]
  const other=[...new Set([...(p.urls||[]),...all.flatMap(r=>r.other)])].filter(u=>!direct.includes(u))
- return parcel(p,k)+(all.length?'<h3>Linked rentals</h3>'+rentalLinks(all)+evButton(all):'<p>No linked rentals yet.</p>')+estateLinks(direct,'Matched real estate')+estateLinks(other,'Other listings on this parcel')
+ return parcel(p,k)+(all.length?'<h3>Linked rentals</h3>'+rentalLinks(all)+evButton(all.filter(x=>!x.withheld)):'<p>No linked rentals yet.</p>')+estateLinks(direct,'Matched real estate')+estateLinks(other,'Other listings on this parcel')
 }
 
 function openPanel(html){
@@ -81,12 +82,12 @@ function showParcel(k,point){
  openPanel(card+'<button id="find">Show rentals on this parcel</button>')
  $('find').onclick=()=>{reset(false);$('query').value=k;render()}
 }
-const label=r=>r.platforms[0][0]+' '+r.platforms[0][1]
+const label=r=>r.platforms[0][0]+' '+(r.platforms[0][1]||'listing (withheld)')
 function show(r,move=true){
  clearPanel();selection=r.id
  let p=data.parcels[r.pin],html=dot(r.status)+' <b>'+names[r.status]+'</b><div class="jline">Jurisdiction · <b>'+esc(r.j)+'</b><br><small>'+(r.jb==='parcel'?'Matched parcel is inside this SAGIS boundary':'Approximate: from the listing’s map pin (no property match yet)')+'</small>'+(r.status==='warning'&&jrow(r.j)?.list?'<br><small>Checked against · '+esc(jrow(r.j).list)+'</small>':'')+'</div><p>'+esc(r.reason)+'</p><small>'+esc(r.proof.join(' · '))+'</small>'
  if(r.term)html+='<p><b>'+esc(r.term)+'</b></p><small>Calendar restrictions can change. A 30-day minimum alone does not establish an exemption.</small>'
- html+=rentalLinks([r])+evButton([r])
+ html+=rentalLinks([r])+(r.withheld?'':evButton([r]))
  if(r.shown.length)html+='<p>Displayed · '+esc(r.shown.join(', '))+'</p>'
  if(p)html+=parcel(p,r.pin)
  else html+='<p>No confirmed parcel to display.</p>'

@@ -19,7 +19,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f4f8f5}
 <table id="summary"><thead><tr><th>Jurisdiction</th><th>License list</th><th class="n">⚠️ Unlicensed</th><th class="n">Licensed</th><th class="n">% unlicensed (rentals)</th><th class="n">% unlicensed (properties)</th><th class="n hide-m">Under review</th><th class="n hide-m">Not yet matched</th></tr></thead><tbody></tbody></table>
 <p class="note">Counted: rentals matched to a property, in a place with a license list. % = unlicensed ÷ (unlicensed + licensed). Rentals still under unit review or not yet matched to a property are not in the percentage. Jurisdiction is the SAGIS municipality polygon containing the matched parcel. Thunderbolt’s list holds registered addresses only (no license numbers). Tybee Island has a license list but its rentals are not part of this review. ⚠️ means no license was located in the available records: it needs review and does not by itself establish a violation.</p>
 <h2>Unlicensed rentals <span id="count" class="pill"></span></h2>
-<div class="tools"><input id="q" placeholder="Search address, host, owner, Airbnb / Vrbo ID"><select id="j"><option value="">All jurisdictions</option></select></div>
+<div class="tools"><input id="q" placeholder="Search address, owner or PIN"><select id="j"><option value="">All jurisdictions</option></select></div>
 <table><thead><tr><th>Property</th><th>Jurisdiction</th><th>Listings</th><th class="hide-m">Owner (2025 digest)</th><th class="hide-m">Why flagged</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="note" id="meta"></p>
 </main>
@@ -33,7 +33,7 @@ function draw(){
  const list=flagged.filter(r=>(!j||r.j===j)&&(!q||r.s.includes(q)))
  $('count').textContent=list.length+' rentals'
  $('rows').innerHTML=list.map(r=>{const p=data.parcels[r.pin]||{}
-  return '<tr><td><b>'+esc(p.address||'Unknown address')+'</b><br><small>PIN '+esc(r.pin)+'</small></td><td><span class="pill">'+esc(r.j)+'</span></td><td>'+r.platforms.map(([s,id,h,rel])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url(s,id))+'">'+s+' '+esc(id)+' ↗</a><br><small>Host · '+esc(h||'Not supplied')+(rel?' · '+esc(rel):'')+'</small>').join('<br>')+'</td><td class="hide-m">'+esc(p.owner||'')+'</td><td class="hide-m"><small>'+esc(r.reason)+'</small></td></tr>'}).join('')||'<tr><td colspan="5">No rentals match.</td></tr>'
+  return '<tr><td><b>'+esc(p.address||'Unknown address')+'</b><br><small>PIN '+esc(r.pin)+'</small></td><td><span class="pill">'+esc(r.j)+'</span></td><td>'+r.platforms.map(([s,id,h,rel])=>id?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url(s,id))+'">'+s+' '+esc(id)+' ↗</a><br><small>Host · '+esc(h||'Not supplied')+'</small>':s+' listing on file').join('<br>')+'<br><small>Link and host withheld</small>'+'</td><td class="hide-m">'+esc(p.owner||'')+'</td><td class="hide-m"><small>'+esc(r.reason)+'</small></td></tr>'}).join('')||'<tr><td colspan="5">No rentals match.</td></tr>'
 }
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  data=d
