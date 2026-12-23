@@ -1,0 +1,20 @@
+{
+  "retrieved_utc": "2026-12-23T18:25:42.872956+00:00",
+  "retrieved_local": "2026-12-23T13:25:42-05:00",
+  "source": "https://services5.arcgis.com/CEpuXecVrKGiDoOH/ArcGIS/rest/services/STR_Map_and_Parcel_WFL1/FeatureServer",
+  "county_source_data_last_edited_utc": "2026-09-24T14:44:18.056000+00:00",
+  "records_compared": 62034,
+  "comparison": "All feature attributes and geometries in all 10 county layers and tables match the earlier 2026-12-23 01:52 EST retrieval. This is a newer check, not newly edited license data.",
+  "earlier_snapshot": "2026-12-23_01-52-49_EST",
+  "files": {
+    "0_STRStatusFinal3.csv": {
+      "sha256": "90646c64aa1112d0f812b4559ad2e070356e417c3220012a9a5d148f4238898b"
+    },
+    "5_FullRentalscapeDatav2_ExcelToTable.csv": {
+      "sha256": "aafa24714cf803eac837a6357aa91f7a30001350c8129f830b3733d1244a5c3e"
+    },
+    "9_STRSTatus092420262.csv": {
+      "sha256": "534985514b7f8a545a1ea529590213bb6f869a07dcf899e8671a7235c1f9b7a4"
+    }
+  }
+}
