@@ -1,0 +1,18 @@
+{
+  "retrieved_utc": "2026-12-23T06:52:50.138647+00:00",
+  "retrieved_local": "2026-12-23T01:52:50-05:00",
+  "source": "https://services5.arcgis.com/CEpuXecVrKGiDoOH/ArcGIS/rest/services/STR_Map_and_Parcel_WFL1/FeatureServer",
+  "county_source_data_last_edited_utc": "2026-09-24T14:44:18.056000+00:00",
+  "note": "Fresh retrieval, not evidence of a new September license list. Earlier 2026-12-06 county snapshot is preserved. These are public county source records. Other county layers and tables are in the local full-service archive.",
+  "files": {
+    "0_STRStatusFinal3.csv": {
+      "sha256": "24fcba0f36b89f61c3e17028633775ab4a9dcfe523d9224997b135692f543c8f"
+    },
+    "5_FullRentalscapeDatav2_ExcelToTable.csv": {
+      "sha256": "aafa24714cf803eac837a6357aa91f7a30001350c8129f830b3733d1244a5c3e"
+    },
+    "9_STRSTatus092420262.csv": {
+      "sha256": "534985514b7f8a545a1ea529590213bb6f869a07dcf899e8671a7235c1f9b7a4"
+    }
+  }
+}
