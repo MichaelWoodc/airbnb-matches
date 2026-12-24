@@ -1,0 +1,97 @@
+{
+ "flags": {
+  "maps": [
+   "jurisdictions/data.json",
+   "live/data.json"
+  ],
+  "audits": [
+   "licenses/license_audit.json",
+   "licenses/manual_license_audit.json"
+  ],
+  "countyList": [
+   "licenses/map_sources.json"
+  ],
+  "catalogs": [
+   "photo_catalog.json"
+  ]
+ },
+ "files": [
+  {
+   "kind": "map",
+   "path": "jurisdictions/data.json"
+  },
+  {
+   "kind": "map",
+   "path": "live/data.json"
+  },
+  {
+   "kind": "evidence",
+   "path": "evidence.json"
+  },
+  {
+   "kind": "rows",
+   "path": "matches.json"
+  },
+  {
+   "kind": "rows",
+   "path": "manual_matches.json"
+  },
+  {
+   "kind": "rows",
+   "path": "photo_catalog.json"
+  },
+  {
+   "kind": "rows",
+   "path": "licenses/license_audit.json"
+  },
+  {
+   "kind": "rows",
+   "path": "licenses/manual_license_audit.json"
+  },
+  {
+   "kind": "rows",
+   "path": "licenses/map_sources.json"
+  },
+  {
+   "kind": "listings",
+   "path": "licenses/permit_matches.json"
+  },
+  {
+   "kind": "csv",
+   "path": "bin/matches_export.csv"
+  },
+  {
+   "kind": "csv",
+   "path": "licenses/unlicensed.csv"
+  },
+  {
+   "kind": "csv",
+   "path": "licenses/review.csv"
+  },
+  {
+   "kind": "csv",
+   "path": "licenses/outside_scope.csv"
+  },
+  {
+   "kind": "csv",
+   "path": "licenses/license_not_shown.csv"
+  },
+  {
+   "kind": "csv",
+   "path": "licenses/license_shown.csv"
+  },
+  {
+   "kind": "remove",
+   "glob": "evidence/*.json",
+   "by": true
+  },
+  {
+   "kind": "page",
+   "glob": "licenses/evidence/*.html"
+  },
+  {
+   "kind": "remove",
+   "glob": "licenses/reports/*.pdf"
+  }
+ ]
+}

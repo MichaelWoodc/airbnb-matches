@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><script src="../vault.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chatham County · Rental review</title><link rel="stylesheet" href="leaflet.css">
 <style>
 *{box-sizing:border-box}body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#153738;background:#f7f8f4}main{display:grid;grid-template-columns:365px auto;height:100dvh}
@@ -123,8 +123,8 @@ function render(zoom=true){
  $('legend').replaceChildren()
  for(const [key,name] of Object.entries(names)){
   let b=document.createElement('button');b.className=key===filter?'active':''
-  b.innerHTML=dot(key)+name+'<b class="count">'+(key==='all'?base.length:base.filter(r=>r.status===key).length)+'</b>'
-  b.onclick=()=>{filter=key;render()};$('legend').append(b)
+  b.innerHTML=dot(key)+name+'<b class="count">'+(key==='warning'&&data.hidden?'🔒 '+(area?data.hidden.by[area]||0:data.hidden.total):key==='all'?base.length:base.filter(r=>r.status===key).length)+'</b>'
+  b.onclick=()=>{if(key==='warning'&&data.hidden)return StvrVault.show(true);filter=key;render()};$('legend').append(b)
  }
  for(const r of visible){
   const p=data.parcels[r.pin]

@@ -25,3 +25,13 @@ User-confirmed associations can be maintained separately in `manual_matches.json
 `matches.csv` combines the available gallery snapshots and user-confirmed associations. `python tools/build_matches_csv.py` refreshes the export; its `user_verified` field distinguishes confirmed pairs from candidates requiring review. User corrections marked `override_previous` suppress older associations for that listing, and additional property links remain in a separate CSV field.
 
 `python tools/match_registry_parcels.py` audits registry addresses against the entire split parcel digest with `usaddress-scourgify`. It fills missing parcel links only for unique, jurisdiction-consistent matches, permitting a missing directional prefix when there is no conflicting direction. Existing parcel links are preserved, and `licenses/registry/address_match_audit.csv` records the audit. Listing jurisdiction is evaluated from saved real-property coordinates against the SAGIS municipal polygons; an Airbnb's approximate center is not used for this determination. A changed jurisdiction causes its old license association to be marked for review.
+
+## Protected locations
+
+Locations discovered for potentially unlicensed rentals are not published in readable form. Public files leave them out (counts and percentages stay), and the full versions are encrypted in `vault/`. Pages load `vault.js`, which asks for the password once, remembers it in a cookie, and then shows everything.
+
+- `node tools/vault.mjs unlock` puts the full files back in the working folder. Run it before using or editing the data files or running other tools.
+- `node tools/vault.mjs lock` encrypts them again. Run it before every commit, and never commit while unlocked.
+- `node tools/vault.mjs check` reports any managed file with a protected location still readable.
+
+The tool needs Node 20.11 or later. `tools/vault.config.json` lists the managed files. New data files that contain matched locations must be added there.
