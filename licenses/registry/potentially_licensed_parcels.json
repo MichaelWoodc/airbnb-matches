@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-28T15:25:35-05:00",
+  "note": "Parcel candidates from license and saved SAGIS records. Potential status does not verify the property or unit. Conflicting records retain both source and parcel addresses.",
+  "parcels": [
+    {
+      "parcel_pin": "1004401006",
+      "parcel_address": "7024 JOHNNY MERCER BLVD",
+      "parcel_point": [
+        32.0224571,
+        -80.9698282
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-025632-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "7024 #2 JOHNNY MERCER BLVD",
+          "source_unit": "",
+          "unit_note": "#2",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same county permit and unique house/street parcel; source unit #2 retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1005902013",
+      "parcel_address": "217 HILLARY DR",
+      "parcel_point": [
+        32.0209869,
+        -80.9802429
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-025740-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "217 HILLARY RD",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit and unique house number in earlier county parcel record; source Hillary Road and assessor Hillary Drive conflict and require review",
+          "match_evidence": "Same permit and unique house number in earlier county parcel record; source Hillary Road and assessor Hillary Drive conflict and require review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1006601003A",
+      "parcel_address": "1316 WALTHOUR RD",
+      "parcel_point": [
+        31.9990466,
+        -80.9702872
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-025810-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "1316 1/2 WALTHOUR ROAD",
+          "source_unit": "",
+          "unit_note": "1/2",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same permit attached to county parcel; source 1316 1/2, assessor 1316; unit retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1006702003",
+      "parcel_address": "1518 WALTHOUR RD",
+      "parcel_point": [
+        31.9940533,
+        -80.9753776
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-026278-2026",
+          "jurisdiction": "Chatham County",
+          "source_address": "1518 C WALTHOUR RD. - GUEST HOUSE",
+          "source_unit": "",
+          "unit_note": "C; GUEST HOUSE",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same permit and owner linked to base 1518 Walthour parcel; unit C retained but not independently verified"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "10115A02053",
+      "parcel_address": "106 BLOCKADE CT",
+      "parcel_point": [
+        32.0368645,
+        -81.0026506
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-026469-2026",
+          "jurisdiction": "Chatham County",
+          "source_address": "106 S BLOCKADE CT.",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit, house and street; source adds S directional not in parcel record",
+          "match_evidence": "Same permit, house and street; source adds S directional not in parcel record"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1012401004",
+      "parcel_address": "112 OATLAND ISLAND RD #C",
+      "parcel_point": [
+        32.0537601,
+        -81.0133551
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-025686-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "112 OATLAND RD UNIT C",
+          "source_unit": "",
+          "unit_note": "C",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit and unit C; source Oatland Road and assessor Oatland Island Road differ",
+          "match_evidence": "Same permit and unit C; source Oatland Road and assessor Oatland Island Road differ"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1012904019",
+      "parcel_address": "1010 JUANITA AVE",
+      "parcel_point": [
+        32.0462175,
+        -81.0119499
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-025695-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "1012 JUANITA STREET  (GARAGE APARTMENT)",
+          "source_unit": "",
+          "unit_note": "GARAGE APARTMENT",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit and owner; source 1012 Juanita Street, assessor 1010 Juanita Avenue; house/street discrepancy requires review",
+          "match_evidence": "Same permit and owner; source 1012 Juanita Street, assessor 1010 Juanita Avenue; house/street discrepancy requires review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1017601005",
+      "parcel_address": "109 RIVERVIEW RD",
+      "parcel_point": [
+        32.0580755,
+        -81.0180217
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-025599-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "109 RIVERVIEW DRIVE",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit and exact business owner; source says Riverview Drive, assessor says Riverview Road; discrepancy requires review",
+          "match_evidence": "Same permit and exact business owner; source says Riverview Drive, assessor says Riverview Road; discrepancy requires review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "10259E04008",
+      "parcel_address": "8 CATTAIL CT",
+      "parcel_point": [
+        31.9290848,
+        -81.0638627
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-026506-2026",
+          "jurisdiction": "Chatham County",
+          "source_address": "8 CAITTAIL CT",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit and unique parcel; source CAITTAIL and assessor CATTAIL differ by spelling",
+          "match_evidence": "Same permit and unique parcel; source CAITTAIL and assessor CATTAIL differ by spelling"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1030302081",
+      "parcel_address": "1 CARDINAL RD",
+      "parcel_point": [
+        31.987307,
+        -81.0557121
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-025276-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "1A CARDINAL RD",
+          "source_unit": "",
+          "unit_note": "A",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Both county permits and exact owner attached to 1 Cardinal parcel; source unit A retained"
+        },
+        {
+          "permit": "STR-025275-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "1B CARDINAL RD",
+          "source_unit": "",
+          "unit_note": "B",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Both county permits and exact owner attached to 1 Cardinal parcel; source unit B retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1043806008",
+      "parcel_address": "1715 E MONTGOMERY XR",
+      "parcel_point": [
+        31.9900341,
+        -81.0931939
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-025759-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "1715 E MONTGOMERY CROSS ROAD ",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same permit and house; assessor XR abbreviates Cross Road"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1045201035",
+      "parcel_address": "336 ISLAND RD",
+      "parcel_point": [
+        31.9283525,
+        -81.0933077
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-025498-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "336 A ISLAND ROAD (GARAGE APT ONLY)",
+          "source_unit": "",
+          "unit_note": "A; GARAGE APT ONLY",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same permit, house/street and owner; source unit A and garage apartment note retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1049603002",
+      "parcel_address": "8512 WHITEFIELD AVE",
+      "parcel_point": [
+        31.9888748,
+        -81.101973
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "STR-026412-2026",
+          "jurisdiction": "Chatham County",
+          "source_address": "8512 1/2 WHITE FIELD AVE (COTTAGE IN BACK)",
+          "source_unit": "",
+          "unit_note": "1/2; COTTAGE IN BACK",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "County parcel record includes the exact permit and ACHC owner; source fraction/cottage note retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "1099401056",
+      "parcel_address": "2086 GROVE POINT RD",
+      "parcel_point": [
+        31.9741143,
+        -81.2166813
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "STR-025856-2025",
+          "jurisdiction": "Chatham County",
+          "source_address": "2090 GROVE POINT ROAD",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit and owner; source 2090 Grove Point Road, assessor 2086 Grove Point Road; house-number discrepancy requires review",
+          "match_evidence": "Same permit and owner; source 2090 Grove Point Road, assessor 2086 Grove Point Road; house-number discrepancy requires review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2000416009A",
+      "parcel_address": "117 E BAY ST",
+      "parcel_point": [
+        32.0802524,
+        -81.0895923
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "SVR-00382",
+          "jurisdiction": "Savannah",
+          "source_address": "117 EAST BAY ST  SAVANNAH GA 31401",
+          "source_unit": "901",
+          "unit_note": "901",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-00383",
+          "jurisdiction": "Savannah",
+          "source_address": "117 EAST BAY ST  SAVANNAH GA 31401",
+          "source_unit": "902",
+          "unit_note": "902",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-00384",
+          "jurisdiction": "Savannah",
+          "source_address": "117 EAST BAY ST  SAVANNAH GA 31401",
+          "source_unit": "903",
+          "unit_note": "903",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2001408007",
+      "parcel_address": "231 HOUSTON ST",
+      "parcel_point": [
+        32.0740515,
+        -81.0874163
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "SVR-03351",
+          "jurisdiction": "Savannah",
+          "source_address": "231 HOUSTON ST, SAVANNAH, GA, 31401",
+          "source_unit": "A",
+          "unit_note": "A",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-03352",
+          "jurisdiction": "Savannah",
+          "source_address": "231 HOUSTON ST, SAVANNAH, GA, 31401",
+          "source_unit": "B",
+          "unit_note": "B",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2001418056",
+      "parcel_address": "333 E BROAD ST",
+      "parcel_point": [
+        32.0718161,
+        -81.0869929
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "SVR-03353",
+          "jurisdiction": "Savannah",
+          "source_address": "333 E BROAD ST, SAVANNAH, GA, 31401",
+          "source_unit": "331 at ",
+          "unit_note": "331 at ",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2001512012",
+      "parcel_address": "101 W OGLETHORPE AVE #405",
+      "parcel_point": [
+        32.0770134,
+        -81.0940595
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "SVR-03355",
+          "jurisdiction": "Savannah",
+          "source_address": "105 W OGLETHORPE AVE 405, SAVANNAH, GA, 31401",
+          "source_unit": "405",
+          "unit_note": "405",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only; source says 105 W Oglethorpe, APN parcel says 101 W Oglethorpe #405; discrepancy requires review",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only; source says 105 W Oglethorpe, APN parcel says 101 W Oglethorpe #405; discrepancy requires review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2003255010",
+      "parcel_address": "512 TATTNALL ST",
+      "parcel_point": [
+        32.0704981,
+        -81.098164
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "SVR-03340",
+          "jurisdiction": "Savannah",
+          "source_address": "512 TATTNALL ST, SAVANNAH, GA, 31401",
+          "source_unit": "B, Carriage House at",
+          "unit_note": "B, Carriage House at",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-03341",
+          "jurisdiction": "Savannah",
+          "source_address": "512 TATTNALL ST, SAVANNAH, GA, 31401",
+          "source_unit": "A, Main House at",
+          "unit_note": "A, Main House at",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "20032A44008",
+      "parcel_address": "440 BULL ST ##B",
+      "parcel_point": [
+        32.070689,
+        -81.094839
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "SVR-03229",
+          "jurisdiction": "Savannah",
+          "source_address": "440 BULL ST #B SAVANNAH GA 31401",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2004311032",
+      "parcel_address": "512 E WALDBURG ST",
+      "parcel_point": [
+        32.0643241,
+        -81.0910226
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "SVR-02676",
+          "jurisdiction": "Savannah",
+          "source_address": "512.5 EAST WALDBURG ST  SAVANNAH GA 31401",
+          "source_unit": "A",
+          "unit_note": "A",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only; source says 512.5, parcel is addressed 512; discrepancy retained",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only; source says 512.5, parcel is addressed 512; discrepancy retained"
+        },
+        {
+          "permit": "SVR-02677",
+          "jurisdiction": "Savannah",
+          "source_address": "512.5 EAST WALDBURG ST  SAVANNAH GA 31401",
+          "source_unit": "B",
+          "unit_note": "B",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only; source says 512.5, parcel is addressed 512; discrepancy retained",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only; source says 512.5, parcel is addressed 512; discrepancy retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "2004410008",
+      "parcel_address": "123 W GWINNETT ST",
+      "parcel_point": [
+        32.0675534,
+        -81.098439
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "SVR-03345",
+          "jurisdiction": "Savannah",
+          "source_address": "123 W GWINNETT ST, SAVANNAH, GA, 31401",
+          "source_unit": "D",
+          "unit_note": "D",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-03346",
+          "jurisdiction": "Savannah",
+          "source_address": "123 W GWINNETT ST, SAVANNAH, GA, 31401",
+          "source_unit": "E",
+          "unit_note": "E",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-03347",
+          "jurisdiction": "Savannah",
+          "source_address": "123 W GWINNETT ST, SAVANNAH, GA, 31401",
+          "source_unit": "F",
+          "unit_note": "F",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-03348",
+          "jurisdiction": "Savannah",
+          "source_address": "123 W GWINNETT ST, SAVANNAH, GA, 31401",
+          "source_unit": "G",
+          "unit_note": "G",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        },
+        {
+          "permit": "SVR-03349",
+          "jurisdiction": "Savannah",
+          "source_address": "123 W GWINNETT ST, SAVANNAH, GA, 31401",
+          "source_unit": "H",
+          "unit_note": "H",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Exact APN in Savannah license workbook matches saved SAGIS parcel; source unit retained; parcel-level association only"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000211005",
+      "parcel_address": "4 CEDARWOOD DR",
+      "parcel_point": [
+        32.0200024,
+        -80.8451948
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "2025-1033",
+          "jurisdiction": "Tybee Island",
+          "source_address": "4 Cedarwood Avenue",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit, number and owner; source says Cedarwood Avenue, assessor says Cedarwood Drive; discrepancy requires review",
+          "match_evidence": "Same permit, number and owner; source says Cedarwood Avenue, assessor says Cedarwood Drive; discrepancy requires review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000310011",
+      "parcel_address": "1 OCEAN VIEW CT",
+      "parcel_point": [
+        32.0154973,
+        -80.8426754
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "2025-0026",
+          "jurisdiction": "Tybee Island",
+          "source_address": "1 Oceanview Court",
+          "source_unit": "B",
+          "unit_note": "B",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates",
+          "match_evidence": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates"
+        },
+        {
+          "permit": "2025-0027",
+          "jurisdiction": "Tybee Island",
+          "source_address": "1 Oceanview Court",
+          "source_unit": "A",
+          "unit_note": "A",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates",
+          "match_evidence": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000310303",
+      "parcel_address": "7 OCEAN VIEW CT",
+      "parcel_point": [
+        32.0158864,
+        -80.8420788
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "2025-1419",
+          "jurisdiction": "Tybee Island",
+          "source_address": "7 Oceanview Court",
+          "source_unit": "303",
+          "unit_note": "303",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same building address and owner explicitly identifies condo 303; unit 303 retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000310306",
+      "parcel_address": "1 OCEAN VIEW CT",
+      "parcel_point": [
+        32.0156184,
+        -80.8425273
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "2025-0026",
+          "jurisdiction": "Tybee Island",
+          "source_address": "1 Oceanview Court",
+          "source_unit": "B",
+          "unit_note": "B",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates",
+          "match_evidence": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates"
+        },
+        {
+          "permit": "2025-0027",
+          "jurisdiction": "Tybee Island",
+          "source_address": "1 Oceanview Court",
+          "source_unit": "A",
+          "unit_note": "A",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates",
+          "match_evidence": "Two 1 Ocean View parcels match the license address and owner; unit cannot be uniquely assigned, so both parcel points are candidates"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000318003",
+      "parcel_address": "101 FIRST ST",
+      "parcel_point": [
+        32.0127455,
+        -80.8412754
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "2025-0285",
+          "jurisdiction": "Tybee Island",
+          "source_address": "101 1st Street",
+          "source_unit": "2",
+          "unit_note": "2",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same street and number; license-list owner matches parcel owner; unit 2 retained, parcel-level point"
+        },
+        {
+          "permit": "2025-0286",
+          "jurisdiction": "Tybee Island",
+          "source_address": "101 1st Street",
+          "source_unit": "3",
+          "unit_note": "3",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same street and number; license-list owner matches parcel owner; unit 3 retained, parcel-level point"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000609003",
+      "parcel_address": "302 10TH AVE",
+      "parcel_point": [
+        32.0015016,
+        -80.8473434
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "2025-0743",
+          "jurisdiction": "Tybee Island",
+          "source_address": "302 10th Street",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same permit, number and owner; source says 10th Street, assessor says 10th Avenue; discrepancy requires review",
+          "match_evidence": "Same permit, number and owner; source says 10th Street, assessor says 10th Avenue; discrepancy requires review"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4000905043",
+      "parcel_address": "1711 STRAND ST",
+      "parcel_point": [
+        31.9892347,
+        -80.8483475
+      ],
+      "license_association_status": "potentially licensed",
+      "licenses": [
+        {
+          "permit": "2025-1125",
+          "jurisdiction": "Tybee Island",
+          "source_address": "1711 Strand Avenue",
+          "source_unit": "A",
+          "unit_note": "A",
+          "license_association_status": "potentially licensed",
+          "conflict_description": "",
+          "match_evidence": "Same street and number; owner uniquely matches among the two parcels at that address; unit A retained"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4001004010",
+      "parcel_address": "1605 E CHATHAM AVE ##E",
+      "parcel_point": [
+        31.9927979,
+        -80.8535821
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "2025-0410",
+          "jurisdiction": "Tybee Island",
+          "source_address": "1605 Chatham Avenue",
+          "source_unit": "E",
+          "unit_note": "E",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Same street, number and unit E; license-list owner matches parcel owner; GIS adds E directional",
+          "match_evidence": "Same street, number and unit E; license-list owner matches parcel owner; GIS adds E directional"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "5000407016",
+      "parcel_address": "415 W TIETGEN ST",
+      "parcel_point": [
+        32.1149202,
+        -81.2545725
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "PERM-7409",
+          "jurisdiction": "Pooler",
+          "source_address": "415 W TEIGEN ST",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Unique same-number and direction parcel; TEIGEN vs TIETGEN spelling differs; owner not supplied",
+          "match_evidence": "Unique same-number and direction parcel; TEIGEN vs TIETGEN spelling differs; owner not supplied"
+        }
+      ]
+    }
+  ]
+}
