@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T15:25:35-05:00",
+  "generated_at": "2026-12-28T15:36:18-05:00",
   "note": "Parcel candidates from license and saved SAGIS records. Potential status does not verify the property or unit. Conflicting records retain both source and parcel addresses.",
   "parcels": [
     {
@@ -760,6 +760,27 @@
           "license_association_status": "potentially licensed — conflicting record",
           "conflict_description": "Same street, number and unit E; license-list owner matches parcel owner; GIS adds E directional",
           "match_evidence": "Same street, number and unit E; license-list owner matches parcel owner; GIS adds E directional"
+        }
+      ]
+    },
+    {
+      "parcel_pin": "4002116012",
+      "parcel_address": "54 CAPTAINS VIEW",
+      "parcel_point": [
+        32.0253482,
+        -80.8521705
+      ],
+      "license_association_status": "potentially licensed — conflicting record",
+      "licenses": [
+        {
+          "permit": "2025-1334",
+          "jurisdiction": "Tybee Island",
+          "source_address": "56 Captains View",
+          "source_unit": "",
+          "unit_note": "",
+          "license_association_status": "potentially licensed — conflicting record",
+          "conflict_description": "Unique matching license holder on same street; source says 56 Captains View and assessor says 54 Captains View; house-number conflict requires review",
+          "match_evidence": "Unique matching license holder on same street; source says 56 Captains View and assessor says 54 Captains View; house-number conflict requires review"
         }
       ]
     },
