@@ -21,7 +21,7 @@ path=ROOT/'licensed_locations.json';obj=json.loads(path.read_text(encoding='utf8
 found={r['source_id'] for r in obj['records'] if apply(r)}
 if found!=set(by_id):raise ValueError('Registry missing correction IDs: '+str(sorted(set(by_id)-found)))
 path.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')),encoding='utf8')
-for name in ['all_licenses.csv','chatham_county.csv','tybee_island.csv','unresolved_licenses.csv']:
+for name in ['all_licenses.csv','chatham_county.csv','tybee_island.csv','pooler.csv','unresolved_licenses.csv']:
  path=ROOT/name
  with path.open(encoding='utf-8-sig',newline='') as f:
   reader=csv.DictReader(f);columns=reader.fieldnames;rows=list(reader)
