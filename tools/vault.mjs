@@ -42,7 +42,7 @@ function csvRows(t){const out=[];let s=0,q=false;for(let i=0;i<t.length;i++){con
 const LICENSED=/^(license_shown|license_not_shown)$/
 const redact={
  map(b){const d=J(b),hidden={total:0,by:{}},keep=[],gone=new Set
-  for(const r of d.records){if(r.status==='warning'||r.platforms.some(p=>warned.has(digits(p[1])))){hidden.total++;const j=r.j||r.area;hidden.by[j]=(hidden.by[j]||0)+1;if(r.pin)gone.add(r.pin)}else keep.push(r)}
+  for(const r of d.records){if(r.status==='warning'||r.protect||r.platforms.some(p=>warned.has(digits(p[1])))){hidden.total++;const j=r.j||r.area;hidden.by[j]=(hidden.by[j]||0)+1;if(r.pin)gone.add(r.pin)}else keep.push(r)}
   const used=new Set(keep.map(r=>r.pin));for(const p of gone)if(!used.has(p)&&!d.parcels[p]?.licenses.length)delete d.parcels[p]
   d.records=keep;d.hidden=hidden;return JSON.stringify(d)},
  evidence(b){const d=J(b),gone=new Set
@@ -66,7 +66,7 @@ const redact={
 function collect(full){
  const s=cfg.flags,licensed=new Set
  const maps=(s.maps||[]).map(f=>J(full(f)))
- for(const m of maps)for(const r of m.records)if(r.status==='warning'){
+ for(const m of maps)for(const r of m.records)if(r.status==='warning'||r.protect){ // protect: no longer counted as unlicensed, still kept private
   for(const p of r.platforms){const id=digits(p[1]);if(id){flags.ids.add(id);warned.add(id)}}
   if(m.parcels[r.pin])flagStreet(m.parcels[r.pin].address)}
  for(const m of maps)for(const r of m.records)if(['shown','hidden','mid'].includes(r.status))for(const p of r.platforms){const id=digits(p[1]);if(id&&!warned.has(id))licensed.add(id)}

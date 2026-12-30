@@ -1,5 +1,19 @@
 [
  {
+  "key": "user-confirmed-44534257-415-w-tietgen",
+  "airbnb": "44534257",
+  "address": "415 W Tietgen St, Pooler, GA 31322",
+  "airbnb_url": "https://www.airbnb.com/rooms/44534257",
+  "realtor_url": "https://www.realtor.com/realestateandhomes-detail/415-W-Tietgen-St_Pooler_GA_31322_M65143-75224",
+  "verified": true,
+  "score": null,
+  "inliers": null,
+  "discovered_unix": 1795916525.6880665,
+  "correspondence": [],
+  "photos": [],
+  "verification_note": "Property association confirmed by user."
+ },
+ {
   "key": "user-confirmed-1194150967510094301-402-cardinal",
   "airbnb": "1194150967510094301",
   "address": "402 Cardinal Street, Pooler, GA 31322",
@@ -15,6 +29,23 @@
   "verification_note": "Address and Booking.com association supplied by user."
  },
  {
+  "key": "user-confirmed-1391685983228049736",
+  "airbnb": "1391685983228049736",
+  "address": "527 Governor Treutlen Cir, Pooler, GA 31322",
+  "airbnb_url": "https://www.airbnb.com/rooms/1391685983228049736",
+  "realtor_url": "https://www.google.com/maps/search/?api=1&query=527%20Governor%20Treutlen%20Cir%2C%20Pooler%2C%20GA%2031322",
+  "property_label": "Google Maps",
+  "additional_property_links": [],
+  "verified": true,
+  "score": null,
+  "inliers": null,
+  "discovered_unix": 1795942525.9136555,
+  "correspondence": [],
+  "photos": [],
+  "verification_note": "Address association confirmed by user.",
+  "override_previous": true
+ },
+ {
   "key": "user-confirmed-886719195138905024",
   "airbnb": "886719195138905024",
   "address": "482 Garden Acres Way, Pooler, GA 31322",
@@ -24,6 +55,28 @@
   "additional_property_links": [
    {
     "url": "https://www.realtor.com/realestateandhomes-detail/482-Garden-Acres-Way_Pooler_GA_31322_M67926-90581",
+    "label": "Realtor"
+   }
+  ],
+  "verified": true,
+  "score": null,
+  "inliers": null,
+  "discovered_unix": 1795942525.9136555,
+  "correspondence": [],
+  "photos": [],
+  "verification_note": "Address association confirmed by user.",
+  "override_previous": true
+ },
+ {
+  "key": "user-confirmed-1603231469099722811",
+  "airbnb": "1603231469099722811",
+  "address": "313 Carver St, Pooler, GA 31322",
+  "airbnb_url": "https://www.airbnb.com/rooms/1603231469099722811",
+  "realtor_url": "https://www.redfin.com/GA/Pooler/313-Carver-St-31322/home/121655969",
+  "property_label": "Redfin",
+  "additional_property_links": [
+   {
+    "url": "https://www.realtor.com/realestateandhomes-detail/313-Carver-St_Pooler_GA_31322_M61745-20406",
     "label": "Realtor"
    }
   ],
