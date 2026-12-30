@@ -1394,6 +1394,24 @@
    ]
   },
   {
+   "key": "7d764e820a312671526701a9",
+   "airbnb": "1577097349989679997",
+   "address": "114 CHIME CREEK DR_POOLER_31322",
+   "airbnb_url": "https://www.airbnb.com/rooms/1577097349989679997",
+   "realtor_url": "https://www.realtor.com/realestateandhomes-detail/114-Chime-Creek-Dr_Pooler_GA_31322_M98721-33071",
+   "verified": true,
+   "score": 0,
+   "inliers": 0,
+   "discovered_unix": 1795071914.5809877,
+   "photos": [
+    [
+     "assets/fix114_rental.jpg",
+     "assets/fix114_property.jpg"
+    ]
+   ],
+   "note": "Corrected 2026-12-29: first matched to 147 Cross Creek Dr, a home with the same floor plan. The cabinets, floors and stairs are those of 114 Chime Creek Dr."
+  },
+  {
    "key": "677f227567e87cd40dc81e27",
    "airbnb": "1770515490004764705",
    "address": "18 SHEFTALL CV_SAVANNAH_31410",
